@@ -1,0 +1,307 @@
+paths:
+    '/v2/tables':
+        post:
+            deprecated: true 
+            description: |            
+                This API will be used to get Stakeholders table details
+
+                **Change Log**
+                 <details>
+                 <summary>**10/09/2024 - US25836 Implement Inherited Custom Joi Validation **</summary>
+
+                | Date       | Description                                                      | Changes                                             |
+                | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+                | 10/09/2024 | Made changes for joi validation to restrict various patterns     | Implementedcustom joi validation from common library|
+
+                </details>
+                <details>
+                <summary>**11/06/2024 - ADHOC 17837 SG table/ details API changes.**</summary>
+
+                | Date       | Description                         | Changes                                          |
+                | ---------- | ----------------------------------- | ------------------------------------------------ |
+                | 11/06/2024 | Changes in key name for numberOf    | Updated key name of response parameters: <br>  - `numOfEmployess` -> `noOfEmployees`|
+
+                </details>
+                <details>
+                <summary>**31/05/2024 - Adhoc 16782 Stakeholder Table Schema.**</summary>
+
+                | Date       | Description                         | Changes                                          |
+                | ---------- | ----------------------------------- | ------------------------------------------------ |
+                | 31/05/2024 | Made changes for key consistency    | Updated key name of response parameters: <br>  - `orgLevel4` -> `level04` <br> - `level04Group` -> `name` <br> - `level04Id` -> `id` |
+
+                </details>
+                <details>
+                <summary>**29/05/2024 - US16231 Key name consistency for stakeholder APIs.**</summary>
+
+                | Date       | Description                         | Changes                                          |
+                | ---------- | ----------------------------------- | ------------------------------------------------ |
+                | 29/05/2024 | Made changes for key consistency    | Updated key name of request parameters: <br> - `stakeholderIds` -> `level04Ids` <br> - `bph1Ids` -> `businessProcessLevel1Ids` <br> - `bph2Ids` -> `businessProcessLevel2Ids` <br> - `bph3Ids` -> `businessProcessLevel3Ids` <br><br> Updated key name of response parameters: <br>  - `dataByStakeholder` -> `dataByLevel04` <br> - `personaId` -> `personaIds` <br> - `personaDetail` -> `personaGroup` <br> - `stakeholder` -> `level04Group` <br> - `stakeholderId` -> `level04Id` <br> - `locationLvl1` -> `location`(same for location 2 & 3) |
+
+                </details>
+                <details>
+                <summary>**30/04/2024 - US14284 All the API responses should follow the camel casing standard for all the keys.**</summary>
+
+                | Date       | Description                         | Changes                                          |
+                | ---------- | ----------------------------------- | ------------------------------------------------ |
+                | 30/04/2024 | Made changes for key consistency    | Updated key name of request parameters: <br> - `workstreams` -> `workstreamIds` <br>  - `stakeholders` -> `stakeholderIds` <br> - `location1` -> `location1Ids` <br> - `location2` -> `location2Ids` <br> - `location3` -> `location3Ids` <br> - `bph1` -> `bph1Ids` <br> - `bph2` -> `bph2Ids` <br> - `bph3` -> `bph3Ids` <br><br>  Updated response key name parameters: <br> - `stakeholderUid` -> `stakeholderId` <br> - `organization` -> `name`, `organizationUid` -> `id` <br> - `businessArea` -> `name`, `businessAreaUid` -> `id`, `subBusinessArea` -> `name`, `subBusinessAreaUid` -> `id` <br> - `persona` -> `personas` <br> - `personaUid` -> `id`, `persona` -> `name` <br> - `location1Uid` -> `id`, `location1` -> `name` (same for locationLvl1 2 & 3) <br> - `workstream` -> `workstreams`, `workstreamUid` -> `id`|
+
+                </details>
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: string
+                                    format: uuid
+                                    description: This can accept multiple ID comma separated [projectUid/programUid]
+                                level:
+                                    type: string
+                                    enum:
+                                        - PROJECT
+                                        - PROGRAM
+                                page:
+                                    description: page is optional if no value default is 1. 0 is not allowed
+                                    type: integer
+                                size:
+                                    description: size is optional if no value default is 15. Max is 100. 0 is not allowed
+                                    type: integer
+                                workstreamIds:
+                                    type: array
+                                    items:
+                                        type: string
+                                        format: uuid
+                                level04Ids:
+                                    type: array
+                                    items:
+                                        type: string
+                                        format: uuid
+                                location1Ids:
+                                    type: array
+                                    items:
+                                        type: string
+                                        format: uuid
+                                location2Ids:
+                                    type: array
+                                    items:
+                                        type: string
+                                        format: uuid
+                                location3Ids:
+                                    type: array
+                                    items:
+                                        type: string
+                                        format: uuid
+                                businessProcessLevel1Ids:
+                                    type: array
+                                    items:
+                                        type: string
+                                        format: uuid
+                                businessProcessLevel2Ids:
+                                    type: array
+                                    items:
+                                        type: string
+                                        format: uuid
+                                businessProcessLevel3Ids:
+                                    type: array
+                                    items:
+                                        type: string
+                                        format: uuid
+                                    required:
+                                        - id
+                                        - level
+            responses:
+                '200':
+                    description: 'Response contains level04 group information'
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    success:
+                                        type: boolean
+                                    data:
+                                        type: array
+                                        items:
+                                            type: object
+                                            properties:
+                                                level04:
+                                                    type: object
+                                                    properties:
+                                                        name:
+                                                            type: string
+                                                        id:
+                                                            type: string
+                                                            format: uuid
+                                                    required:
+                                                        - name
+                                                        - id
+                                                id:
+                                                    type: string
+                                                noOfEmployees:
+                                                    $ref: '#/components/schemas/est-no-of-employees'
+                                                influence:
+                                                    $ref: '#/components/schemas/influence-level'
+                                                involvement:
+                                                    $ref: '#/components/schemas/involvement-level'
+                                                ciPeople:
+                                                    $ref: '#/components/schemas/category'
+                                                    nullable: true
+                                                ciProcess:
+                                                    $ref: '#/components/schemas/category'
+                                                    nullable: true
+                                                ciTechnology:
+                                                    $ref: '#/components/schemas/category'
+                                                    nullable: true
+                                                orgLevel1:
+                                                    type: array
+                                                    items:
+                                                        type: object
+                                                        properties:
+                                                            name:
+                                                                type: string
+                                                            id:
+                                                                type: string
+                                                                format: uuid
+                                                        required:
+                                                            - name
+                                                            - id
+                                                    nullable: true
+                                                orgLevel2:
+                                                    type: array
+                                                    items:
+                                                        type: object
+                                                        properties:
+                                                            name:
+                                                                type: string
+                                                            id:
+                                                                type: string
+                                                                format: uuid
+                                                        required:
+                                                            - name
+                                                            - id
+                                                    nullable: true
+                                                orgLevel3:
+                                                    type: array
+                                                    items:
+                                                        type: object
+                                                        properties:
+                                                            name:
+                                                                type: string
+                                                            id:
+                                                                type: string
+                                                                format: uuid
+                                                        required:
+                                                            - name
+                                                            - id
+                                                    nullable: true
+                                                personas:
+                                                    type: array
+                                                    items:
+                                                        type: object
+                                                        properties:
+                                                            id:
+                                                                type: string
+                                                                format: uuid
+                                                            name:
+                                                                type: string
+                                                        required:
+                                                            - id
+                                                            - name
+                                                    nullable: true
+                                                description:
+                                                    type: string
+                                                motValueDrivers:
+                                                    type: string
+                                                barriers:
+                                                    type: string
+                                                location1:
+                                                    type: array
+                                                    items:
+                                                        type: object
+                                                        properties:
+                                                            id:
+                                                                type: string
+                                                                format: uuid
+                                                            name:
+                                                                type: string
+                                                        required:
+                                                            - id
+                                                            - name
+                                                    nullable: true
+                                                location2:
+                                                    type: array
+                                                    items:
+                                                        type: object
+                                                        properties:
+                                                            id:
+                                                                type: string
+                                                                format: uuid
+                                                            name:
+                                                                type: string
+                                                        required:
+                                                            - id
+                                                            - name
+                                                    nullable: true
+                                                location3:
+                                                    type: array
+                                                    items:
+                                                        type: object
+                                                        properties:
+                                                            id:
+                                                                type: string
+                                                                format: uuid
+                                                            name:
+                                                                type: string
+                                                        required:
+                                                            - id
+                                                            - name
+                                                    nullable: true
+                                                link:
+                                                    type: string
+                                                    nullable: true
+                                                zoneMap:
+                                                    type: string
+                                                    nullable: true
+                                                noOfLinkedCI:
+                                                    type: integer
+                                                    nullable: true
+                                                noOfLinkedComms:
+                                                    type: integer
+                                                    nullable: true
+                                                teamPerformance:
+                                                    type: string
+                                                    nullable: true
+                                                workstreams:
+                                                    type: array
+                                                    items:
+                                                        type: object
+                                                        properties:
+                                                            name:
+                                                                type: string
+                                                            id:
+                                                                type: string
+                                                                format: uuid
+                                                        required:
+                                                            - name
+                                                            - id
+                                                    nullable: true
+                                        required:
+                                            - level04
+                                            - noOfEmployees
+                                            - influence
+                                            - involvement
+                                            - description
+                                            - motValueDrivers
+                                            - barriers
+                                        nullable: true
+                                required:
+                                    - success
+                '400':
+                    $ref: '#/components/responses/bad-request'
+                '401':
+                    $ref: '#/components/responses/unauthorized'
+                '403':
+                    $ref: '#/components/responses/forbidden'
+                '500':
+                    $ref: '#/components/responses/server-error'

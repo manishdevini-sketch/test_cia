@@ -1,0 +1,128 @@
+paths:
+  /v1/summary:
+    post:
+      deprecated: true
+      description: |
+        
+        This API will be used to get summary of each stakeholder
+        **Change Log**
+        <details>
+          <summary>**12/07/2024 - AdhocTask 20354 percentage dataType Changes**</summary>
+          | Date       | Description                                     | Changes                                          |
+          | ---------- | ------------------------------------------------| ------------------------------------------------ |
+          | 12/07/2024 | AdhocTask 20354 percentage dataType Changes     | Updated the percentage type string to number     |
+        </details>
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids:
+                  type: string
+                  format: uuid
+                  description: This can accept multiple ID comma separated [projectUid/programUid]
+                level:
+                  type: string
+                  enum:
+                    - PROJECT
+                    - PROGRAM
+                workstreams:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                stakeholders:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location1:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location2:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location3:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph1:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph2:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph3:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+              required:
+                - ids
+                - level
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - type: object
+                          properties:
+                            label:
+                              type: string
+                              enum:
+                                - People
+                                - Process
+                                - Technology
+                            count:
+                              type: integer
+                            averageScore:
+                              type: number
+                            impactLevel:
+                              $ref: '#/components/schemas/impact'
+                            percentage:
+                              type: number
+                          required:
+                            - label
+                            - count
+                            - averageScore
+                            - impactLevel
+                            - percentage
+                        - type: object
+                          properties:
+                            totalCICount:
+                              type: integer
+                          required:
+                            - totalCICount
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          description: If unknown data provided in request body
+          content:
+            application/json:
+              example:
+                success: false
+                error: Unknown data provided
+        '500':
+          $ref: '#/components/responses/server-error'

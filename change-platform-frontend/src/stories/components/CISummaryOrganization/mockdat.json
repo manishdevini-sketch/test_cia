@@ -1,0 +1,746 @@
+{
+  "category": {},
+  "Organization": {
+    "L1": [
+      {
+        "l1Id": "1001",
+        "l1name": "name",
+        "cicount": 100,
+        "commscount": 10,
+        "perception": "String",
+        "employees": 90,
+        "totalavg": 0,
+        "peopleavg": 0,
+        "processavg": 0,
+        "technologyavg": 0,
+        "peoplesubcategories": {
+          "Employee experience": 0.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 0.0,
+          "Learning/Skilling": 0.0,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 0.0,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 0.0,
+          "Ways of Working": 0.0,
+          "Governance": 0.0,
+          "Sustainability": 0.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 0.0,
+          "Insights & Reporting": 0.0,
+          "Security": 0.0,
+          "Systems & Platforms": 0.0,
+          "Tools & Templates": 0.0
+        }
+      }
+    ],
+
+    "L2": [
+      {
+        "l2Id": "1002",
+        "l2name": "name",
+        "cicount": 100,
+        "commscount": 10,
+        "perception": "String",
+        "employees": 90,
+        "totalavg": 0,
+        "peopleavg": 0,
+        "processavg": 0,
+        "technologyavg": 0,
+        "peoplesubcategories": {
+          "Employee experience": 0.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 0.0,
+          "Learning/Skilling": 0.0,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 0.0,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 0.0,
+          "Ways of Working": 0.0,
+          "Governance": 0.0,
+          "Sustainability": 0.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 0.0,
+          "Insights & Reporting": 0.0,
+          "Security": 0.0,
+          "Systems & Platforms": 0.0,
+          "Tools & Templates": 0.0
+        }
+      }
+    ],
+
+    "L3": [
+      {
+        "l3Id": "1003",
+        "l3name": "name",
+        "cicount": 100,
+        "commscount": 10,
+        "perception": "String",
+        "employees": 90,
+        "totalavg": 0,
+        "peopleavg": 0,
+        "processavg": 0,
+        "technologyavg": 0,
+        "peoplesubcategories": {
+          "Employee experience": 0.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 0.0,
+          "Learning/Skilling": 0.0,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 0.0,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 0.0,
+          "Ways of Working": 0.0,
+          "Governance": 0.0,
+          "Sustainability": 0.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 0.0,
+          "Insights & Reporting": 0.0,
+          "Security": 0.0,
+          "Systems & Platforms": 0.0,
+          "Tools & Templates": 0.0
+        }
+      }
+    ],
+
+    "L4": [
+      {
+        "l4Id": "1004",
+        "l4name": "Stakeholder group namsddsaman",
+        "cicount": 100,
+        "commscount": 10,
+        "perception": "String",
+        "employees": 90,
+        "totalavg": 4.5,
+        "peopleavg": 0,
+        "processavg": 2,
+        "technologyavg": 3,
+        "peoplesubcategories": {
+          "Employee experience": 0.1,
+          "Leadership": 1.1,
+          "Culture and Behavior Change": 2.1,
+          "Learning/Skilling": 3.1,
+          "IDE": 4.1
+        },
+        "processsubcategories": {
+          "Op model": 0,
+          "Process & Procedures": 1,
+          "Org design": 2,
+          "Roles & Responsibilities": 3,
+          "Ways of Working": 4,
+          "Governance": 5,
+          "Sustainability": 6
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 1,
+          "Insights & Reporting": 2,
+          "Security": 3,
+          "Systems & Platforms": 2,
+          "Tools & Templates": 1
+        }
+      },
+      {
+        "l4Id": "1005",
+        "l4name": "stakeholder2",
+        "cicount": 110,
+        "commscount": 15,
+        "perception": "String",
+        "employees": 95,
+        "totalavg": 4.0,
+        "peopleavg": 3.0,
+        "processavg": 2.5,
+        "technologyavg": 3.5,
+        "peoplesubcategories": {
+          "Employee experience": 3.5,
+          "Leadership": 2.0,
+          "Culture and Behavior Change": 1.5,
+          "Learning/Skilling": 0.5,
+          "IDE": 2.0
+        },
+        "processsubcategories": {
+          "Op model": 3.0,
+          "Process & Procedures": 2.5,
+          "Org design": 2.0,
+          "Roles & Responsibilities": 1.5,
+          "Ways of Working": 1.0,
+          "Governance": 0.5,
+          "Sustainability": 4.5
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 1.5,
+          "Insights & Reporting": 2.5,
+          "Security": 3.5,
+          "Systems & Platforms": 2.5,
+          "Tools & Templates": 1.5
+        }
+      },
+      {
+        "l4Id": "1006",
+        "l4name": "Stakeholder3",
+        "cicount": 120,
+        "commscount": 20,
+        "perception": "String",
+        "employees": 100,
+        "totalavg": 3.5,
+        "peopleavg": 2.5,
+        "processavg": 3.0,
+        "technologyavg": 4.0,
+        "peoplesubcategories": {
+          "Employee experience": 3.0,
+          "Leadership": 1.5,
+          "Culture and Behavior Change": 2.0,
+          "Learning/Skilling": 1.0,
+          "IDE": 1.5
+        },
+        "processsubcategories": {
+          "Op model": 2.5,
+          "Process & Procedures": 3.0,
+          "Org design": 1.5,
+          "Roles & Responsibilities": 2.0,
+          "Ways of Working": 1.5,
+          "Governance": 1.0,
+          "Sustainability": 4.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 2.0,
+          "Insights & Reporting": 3.0,
+          "Security": 4.0,
+          "Systems & Platforms": 3.0,
+          "Tools & Templates": 2.0
+        }
+      },
+      {
+        "l4Id": "1007",
+        "l4name": "Stakeholder4",
+        "cicount": 130,
+        "commscount": 25,
+        "perception": "String",
+        "employees": 105,
+        "totalavg": 3.0,
+        "peopleavg": 2.0,
+        "processavg": 3.5,
+        "technologyavg": 4.5,
+        "peoplesubcategories": {
+          "Employee experience": 2.5,
+          "Leadership": 1.0,
+          "Culture and Behavior Change": 2.5,
+          "Learning/Skilling": 1.5,
+          "IDE": 1.0
+        },
+        "processsubcategories": {
+          "Op model": 2.0,
+          "Process & Procedures": 3.5,
+          "Org design": 1.0,
+          "Roles & Responsibilities": 2.5,
+          "Ways of Working": 2.0,
+          "Governance": 1.5,
+          "Sustainability": 3.5
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 2.5,
+          "Insights & Reporting": 3.5,
+          "Security": 4.5,
+          "Systems & Platforms": 3.5,
+          "Tools & Templates": 2.5
+        }
+      },
+      {
+        "l4Id": "1008",
+        "l4name": "Stakeholder5",
+        "cicount": 140,
+        "commscount": 30,
+        "perception": "String",
+        "employees": 110,
+        "totalavg": 2.5,
+        "peopleavg": 1.5,
+        "processavg": 4.0,
+        "technologyavg": 5.0,
+        "peoplesubcategories": {
+          "Employee experience": 2.0,
+          "Leadership": 0.5,
+          "Culture and Behavior Change": 3.0,
+          "Learning/Skilling": 2.0,
+          "IDE": 0.5
+        },
+        "processsubcategories": {
+          "Op model": 1.5,
+          "Process & Procedures": 4.0,
+          "Org design": 0.5,
+          "Roles & Responsibilities": 3.0,
+          "Ways of Working": 2.5,
+          "Governance": 2.0,
+          "Sustainability": 3.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 3.0,
+          "Insights & Reporting": 4.0,
+          "Security": 5.0,
+          "Systems & Platforms": 4.0,
+          "Tools & Templates": 3.0
+        }
+      },
+      {
+        "l4Id": "1009",
+        "l4name": "SG6",
+        "cicount": 150,
+        "commscount": 35,
+        "perception": "String",
+        "employees": 115,
+        "totalavg": 2.0,
+        "peopleavg": 1.0,
+        "processavg": 4.5,
+        "technologyavg": 5.5,
+        "peoplesubcategories": {
+          "Employee experience": 1.5,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 3.5,
+          "Learning/Skilling": 2.5,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 1.0,
+          "Process & Procedures": 4.5,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 3.5,
+          "Ways of Working": 3.0,
+          "Governance": 2.5,
+          "Sustainability": 2.5
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 3.5,
+          "Insights & Reporting": 4.5,
+          "Security": 5.5,
+          "Systems & Platforms": 4.5,
+          "Tools & Templates": 3.5
+        }
+      },
+      {
+        "l4Id": "1010",
+        "l4name": "SG7",
+        "cicount": 160,
+        "commscount": 40,
+        "perception": "String",
+        "employees": 120,
+        "totalavg": 1.5,
+        "peopleavg": 0.5,
+        "processavg": 5.0,
+        "technologyavg": 6.0,
+        "peoplesubcategories": {
+          "Employee experience": 1.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 4.0,
+          "Learning/Skilling": 3.0,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.5,
+          "Process & Procedures": 5.0,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 4.0,
+          "Ways of Working": 3.5,
+          "Governance": 3.0,
+          "Sustainability": 2.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 4.0,
+          "Insights & Reporting": 5.0,
+          "Security": 6.0,
+          "Systems & Platforms": 5.0,
+          "Tools & Templates": 4.0
+        }
+      },
+      {
+        "l4Id": "1011",
+        "l4name": "SG8",
+        "cicount": 170,
+        "commscount": 45,
+        "perception": "String",
+        "employees": 125,
+        "totalavg": 1.0,
+        "peopleavg": 0.0,
+        "processavg": 5.5,
+        "technologyavg": 6.5,
+        "peoplesubcategories": {
+          "Employee experience": 0.5,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 4.5,
+          "Learning/Skilling": 3.5,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 5.5,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 4.5,
+          "Ways of Working": 4.0,
+          "Governance": 3.5,
+          "Sustainability": 1.5
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 4.5,
+          "Insights & Reporting": 5.5,
+          "Security": 6.5,
+          "Systems & Platforms": 5.5,
+          "Tools & Templates": 4.5
+        }
+      },
+      {
+        "l4Id": "1012",
+        "l4name": "SG9",
+        "cicount": 180,
+        "commscount": 50,
+        "perception": "String",
+        "employees": 130,
+        "totalavg": 0.5,
+        "peopleavg": 0.0,
+        "processavg": 6.0,
+        "technologyavg": 7.0,
+        "peoplesubcategories": {
+          "Employee experience": 0.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 5.0,
+          "Learning/Skilling": 4.0,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 6.0,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 5.0,
+          "Ways of Working": 4.5,
+          "Governance": 4.0,
+          "Sustainability": 1.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 5.0,
+          "Insights & Reporting": 6.0,
+          "Security": 7.0,
+          "Systems & Platforms": 6.0,
+          "Tools & Templates": 5.0
+        }
+      },
+      {
+        "l4Id": "1013",
+        "l4name": "SG10",
+        "cicount": 190,
+        "commscount": 55,
+        "perception": "String",
+        "employees": 135,
+        "totalavg": 0.0,
+        "peopleavg": 0.0,
+        "processavg": 6.5,
+        "technologyavg": 7.5,
+        "peoplesubcategories": {
+          "Employee experience": 0.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 5.5,
+          "Learning/Skilling": 4.5,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 6.5,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 5.5,
+          "Ways of Working": 5.0,
+          "Governance": 4.5,
+          "Sustainability": 0.5
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 5.5,
+          "Insights & Reporting": 6.5,
+          "Security": 7.5,
+          "Systems & Platforms": 6.5,
+          "Tools & Templates": 5.5
+        }
+      },
+      {
+        "l4Id": "1014",
+        "l4name": "SG11",
+        "cicount": 200,
+        "commscount": 60,
+        "perception": "String",
+        "employees": 140,
+        "totalavg": 0.0,
+        "peopleavg": 0.0,
+        "processavg": 7.0,
+        "technologyavg": 8.0,
+        "peoplesubcategories": {
+          "Employee experience": 0.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 6.0,
+          "Learning/Skilling": 5.0,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 7.0,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 6.0,
+          "Ways of Working": 5.5,
+          "Governance": 5.0,
+          "Sustainability": 0.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 6.0,
+          "Insights & Reporting": 7.0,
+          "Security": 8.0,
+          "Systems & Platforms": 7.0,
+          "Tools & Templates": 6.0
+        }
+      },
+      {
+        "l4Id": "1015",
+        "l4name": "SG12",
+        "cicount": 210,
+        "commscount": 65,
+        "perception": "String",
+        "employees": 145,
+        "totalavg": 0.0,
+        "peopleavg": 0.0,
+        "processavg": 7.5,
+        "technologyavg": 8.5,
+        "peoplesubcategories": {
+          "Employee experience": 0.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 6.5,
+          "Learning/Skilling": 5.5,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 7.5,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 6.5,
+          "Ways of Working": 6.0,
+          "Governance": 5.5,
+          "Sustainability": 0.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 6.5,
+          "Insights & Reporting": 7.5,
+          "Security": 8.5,
+          "Systems & Platforms": 7.5,
+          "Tools & Templates": 6.5
+        }
+      },
+      {
+        "l4Id": "1016",
+        "l4name": "SG13",
+        "cicount": 220,
+        "commscount": 70,
+        "perception": "String",
+        "employees": 150,
+        "totalavg": 0.0,
+        "peopleavg": 0.0,
+        "processavg": 8.0,
+        "technologyavg": 9.0,
+        "peoplesubcategories": {
+          "Employee experience": 0.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 7.0,
+          "Learning/Skilling": 6.0,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 8.0,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 7.0,
+          "Ways of Working": 6.5,
+          "Governance": 6.0,
+          "Sustainability": 0.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 7.0,
+          "Insights & Reporting": 8.0,
+          "Security": 9.0,
+          "Systems & Platforms": 8.0,
+          "Tools & Templates": 7.0
+        }
+      },
+      {
+        "l4Id": "1017",
+        "l4name": "SG14",
+        "cicount": 230,
+        "commscount": 75,
+        "perception": "String",
+        "employees": 155,
+        "totalavg": 0.0,
+        "peopleavg": 0.0,
+        "processavg": 8.5,
+        "technologyavg": 9.5,
+        "peoplesubcategories": {
+          "Employee experience": 0.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 7.5,
+          "Learning/Skilling": 6.5,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 8.5,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 7.5,
+          "Ways of Working": 7.0,
+          "Governance": 6.5,
+          "Sustainability": 0.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 7.5,
+          "Insights & Reporting": 8.5,
+          "Security": 9.5,
+          "Systems & Platforms": 8.5,
+          "Tools & Templates": 7.5
+        }
+      },
+      {
+        "l4Id": "1018",
+        "l4name": "SG15",
+        "cicount": 240,
+        "commscount": 80,
+        "perception": "String",
+        "employees": 160,
+        "totalavg": 0.0,
+        "peopleavg": 0.0,
+        "processavg": 9.0,
+        "technologyavg": 10.0,
+        "peoplesubcategories": {
+          "Employee experience": 0.0,
+          "Leadership": 0.0,
+          "Culture and Behavior Change": 8.0,
+          "Learning/Skilling": 7.0,
+          "IDE": 0.0
+        },
+        "processsubcategories": {
+          "Op model": 0.0,
+          "Process & Procedures": 9.0,
+          "Org design": 0.0,
+          "Roles & Responsibilities": 8.0,
+          "Ways of Working": 7.5,
+          "Governance": 7.0,
+          "Sustainability": 0.0
+        },
+        "technologysubcategories": {
+          "Data & Analytics": 8.0,
+          "Insights & Reporting": 9.0,
+          "Security": 10.0,
+          "Systems & Platforms": 9.0,
+          "Tools & Templates": 8.0
+        }
+      }
+    ]
+  },
+  "Personas": [
+    {
+      "personaID": "uuid",
+      "personaName": "name",
+      "cicount": 100,
+      "totalavg": 0,
+      "peopleavg": 0,
+      "processavg": 0,
+      "technologyavg": 0,
+      "peoplesubcategories": {
+        "Employee experience": 0.0,
+        "Leadership": 0.0,
+        "Culture and Behavior Change": 0.0,
+        "Learning/Skilling": 0.0,
+        "IDE": 0.0
+      },
+      "processsubcategories": {
+        "Op model": 0.0,
+        "Process & Procedures": 0.0,
+        "Org design": 0.0,
+        "Roles & Responsibilities": 0.0,
+        "Ways of Working": 0.0,
+        "Governance": 0.0,
+        "Sustainability": 0.0
+      },
+      "technologysubcategories": {
+        "Data & Analytics": 0.0,
+        "Insights & Reporting": 0.0,
+        "Security": 0.0,
+        "Systems & Platforms": 0.0,
+        "Tools & Templates": 0.0
+      },
+      "sgdetails": [
+        {
+          "SGUID": "1001",
+          "SGname": "Stakeholder1",
+          "impactlevel": "High",
+          "impact": 5.0,
+          "perception": "negative",
+          "cicount": 20
+        },
+        {
+          "SGUID": "1002",
+          "SGname": "Stakeholder2",
+          "impactlevel": "Medium",
+          "impact": 3.0,
+          "perception": "positive",
+          "cicount": 10
+        },
+        {
+          "SGUID": "1003",
+          "SGname": "Stakeholder3",
+          "impactlevel": "Low",
+          "impact": 1.0,
+          "perception": "neutral",
+          "cicount": 5
+        },
+        {
+          "SGUID": "1004",
+          "SGname": "Stakeholder4",
+          "impactlevel": "High",
+          "impact": 4.5,
+          "perception": "positive",
+          "cicount": 15
+        },
+        {
+          "SGUID": "1005",
+          "SGname": "Stakeholder5",
+          "impactlevel": "Medium",
+          "impact": 3.5,
+          "perception": "negative",
+          "cicount": 12
+        },
+        {
+          "SGUID": "1006",
+          "SGname": "Stakeholder6",
+          "impactlevel": "Low",
+          "impact": 2.5,
+          "perception": "neutral",
+          "cicount": 8
+        },
+        {
+          "SGUID": "1007",
+          "SGname": "Stakeholder7",
+          "impactlevel": "High",
+          "impact": 5.0,
+          "perception": "positive",
+          "cicount": 18
+        },
+        {
+          "SGUID": "1008",
+          "SGname": "Stakeholder8",
+          "impactlevel": "Medium",
+          "impact": 3.0,
+          "perception": "negative",
+          "cicount": 10
+        }
+      ]
+    }
+  ]
+}

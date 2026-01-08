@@ -1,0 +1,73 @@
+paths:
+  /v1/userinfo-template:
+    get:
+      description: This API will be used to get user info data template
+      parameters:
+        - name: queryType
+          in: query
+          description: queryType should be raw or excel. Default is excel
+          schema:
+            type: 'string'
+            enum:
+              - raw
+              - excel
+        - name: clientId
+          in: query
+          description: clientId should be a client UUID
+          required: true
+          schema:
+            type: 'string'
+            format: 'uuid'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      properties:
+                        Name:
+                          type: string
+                        Enterprise ID:
+                          type: string
+                        Email:
+                          type: string
+                        Role:
+                          type: string
+                        Access:
+                          type: string
+                          enum:
+                            - Create
+                            - View
+                        Program:
+                          type: string
+                          nullable: true
+                        Project:
+                          type: string
+                          nullable: true
+                        Status:
+                          type: string
+                          enum:
+                            - Activate
+                            - Deactivate
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+                description: Excel file containing the user info template data
+        '400':
+          $ref: "#/components/responses/bad-request"
+        '401':
+          $ref: "#/components/responses/unauthorized"
+        '403':
+          $ref: "#/components/responses/forbidden"
+        '500':
+          $ref: "#/components/responses/server-error"

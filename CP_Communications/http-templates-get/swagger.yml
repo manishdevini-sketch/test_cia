@@ -1,0 +1,172 @@
+paths:
+  /v1/templates:
+    get:
+      deprecated: true
+      description: This API will be used to get comms template 
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: 'string'
+            format: 'uuid'
+        - name: level
+          in: query
+          description: level should be PROJECT or PROGRAM. level is required if queryType is raw
+          schema:
+            type: 'string'
+            enum:
+              - PROJECT
+              # removed PROGRAM until having addressed the following stories
+              # https://dev.azure.com/Ava-myRnD/240686_ChangePlatform/_workitems/edit/13415
+              # https://dev.azure.com/Ava-myRnD/240686_ChangePlatform/_workitems/edit/13417
+              # - PROGRAM
+            default: PROJECT
+        - name: queryType
+          in: query
+          description: queryType should be raw or excel. Default is raw
+          schema:
+            type: 'string'
+            enum:
+              - raw
+              - excel
+            default: raw
+        - name: clientId
+          in: query
+          description: if queryType is excel clientId is required
+          schema:
+            type: 'string'
+            format: 'uuid'
+        - name: projectName
+          in: query
+          description: if queryType is excel projectName is required
+          schema:
+            type: 'string'
+      responses:
+        '200':
+          description: 'Return list of communication details for template'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    nullable: true
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        communicationId:
+                          type: string
+                          format: uuid
+                        title:
+                          type: string
+                        description:
+                          type: string
+                        status:
+                          $ref: '#/components/schemas/status'
+                        channel:
+                          type: string
+                        content:
+                          type: string
+                          description: pipe separated values
+                        level04:
+                          type: string
+                          description: pipe separated values
+                        workstreams:
+                          nullable: true
+                          type: string
+                          format: uuid
+                          description: pipe separated values
+                        startDate:
+                          type: string
+                          format: date
+                          description: YYYY-MM-DD
+                        endDate:
+                          type: string
+                          nullable: true
+                          format: date
+                          description: YYYY-MM-DD
+                        priority:
+                          nullable: true
+                          type: string
+                          enum: [Yes, No]
+                        location1:
+                          nullable: true
+                          type: string
+                          description: pipe separated values
+                        location2:
+                          nullable: true
+                          type: string
+                          description: pipe separated values
+                        location3:
+                          nullable: true
+                          type: string
+                          description: pipe separated values
+                        changeImpacts:
+                          nullable: true
+                          type: string
+                          description: pipe separated values
+                        frequency:
+                          nullable: true
+                          $ref: '#/components/schemas/frequency'
+                        owner:
+                          nullable: true
+                          type: string
+                        approver:
+                          nullable: true
+                          type: string
+                        sender:
+                          type: string
+                        legalContact:
+                          nullable: true
+                          type: string
+                        internalOrExternal:
+                          nullable: true
+                          $ref: '#/components/schemas/internal-external'
+                        languages:
+                          nullable: true
+                          type: string
+                          description: pipe separated values
+                        contentSources:
+                          nullable: true
+                          type: string
+                        engagementLevel:
+                          nullable: true
+                          type: integer
+                        projectId:
+                          type: string
+                          format: uuid
+                        projectName:
+                          type: string
+                      required:
+                        - communicationId
+                        - title
+                        - description
+                        - status
+                        - channel
+                        - content
+                        - level04
+                        - startDate
+                        - sender
+                        - projectId
+                        - projectName
+                required:
+                  - success
+                  - data
+            application/vnd.ms-excel:
+              schema:
+                type: string
+                description: encoded string
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

@@ -1,0 +1,17 @@
+export enum ProgramType {
+  'Platform Based Implementation - SAP' = 'Platform Based Implementation - SAP',
+  'Platform Based Implementation - Workday' = 'Platform Based Implementation - Workday',
+  'Platform Based Implementation - Oracle' = 'Platform Based Implementation - Oracle',
+  'Platform Based Implementation - Salesforce' = 'Platform Based Implementation - Salesforce',
+  'Platform Based Implementation - Microsoft' = 'Platform Based Implementation - Microsoft',
+  'Platform Based Implementation - Adobe' = 'Platform Based Implementation - Adobe',
+  'Platform Based Implementation - Others' = 'Platform Based Implementation - Others',
+  'Merger & Acquisition' = 'Merger & Acquisition',
+  'Managed Services Setup' = 'Managed Services Setup',
+  'Business Transformation' = 'Business Transformation',
+  'Talent Transformation' = 'Talent Transformation',
+  'ERP Implementation' = 'ERP Implementation',
+  'Cloud Migration' = 'Cloud Migration',
+  'ESG Transformation' = 'ESG Transformation',
+  'Other' = 'Other',
+}

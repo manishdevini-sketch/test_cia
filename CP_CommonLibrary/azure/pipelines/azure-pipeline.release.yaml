@@ -1,0 +1,71 @@
+trigger:
+  branches:
+    exclude:
+      - '*'
+
+parameters:
+  - name: releaseType
+    displayName: Select Release Type
+    type: string
+    default: patch
+    values:
+      - major
+      - minor
+      - patch
+
+variables:
+  - group: npm-registry
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+name: $(date:yyyyMMdd)$(rev:.r)
+
+steps:
+  - checkout: self
+    displayName: 'Clone repository'
+    fetchDepth: 1 # Shallow clone
+    clean: true # Ensures that the working directory is clean before checkout
+    persistCredentials: true # Allow the pipeline to access the OAuth token to perform Git operations later
+
+# set the git user, so that the commit can be pushed
+  - script: |
+      git config user.email "aeh-packager@accenture.com"
+      git config user.name "AEH Packager"
+    displayName: 'Set git user'
+
+  - task: NodeTool@0
+    displayName: 'Install Node 20.x'
+    inputs:
+      versionSpec: '20.x'
+
+  - task: Npm@1
+    displayName: 'Install dependencies'
+    inputs:
+      command: ci
+      customRegistry: useFeed
+      customFeed: '$(npmFeedId)'
+      verbose: false
+
+  - task: Npm@1
+    displayName: 'Bump version'
+    inputs:
+      command: custom
+      customCommand: 'version ${{ parameters.releaseType }}'
+      verbose: false
+
+  - script: |
+      git push origin HEAD:$(Build.SourceBranch) --no-verify
+    displayName: 'Push bumped version to git'
+
+  - task: Npm@1
+    displayName: 'Publish package'
+    inputs:
+      command: publish
+      publishRegistry: useFeed
+      publishFeed: '$(npmFeedId)'
+      verbose: false
+
+  - script: |
+      echo "published version $(node -p "require('./package.json').version")"
+    displayName: 'Published ${{ parameters.releaseType }} package'

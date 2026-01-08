@@ -1,0 +1,45 @@
+paths:
+  /v1/versions:
+    get:
+      description: |
+        This API will be used to Get Latest Release Version
+        **Change Log**
+        <details>
+           <summary>**05/11/2024 - US: #### Version API- Fetch Latest release Version**</summary>
+
+           | Date       | Description                      | Changes                                          
+           | ---------- | -------------------------------- | ------------------------------------------------ 
+           | 05/11/2024 | Fetch Latest release Version      | Fetch Latest release Version                        
+
+         </details>
+      responses:
+        "200":
+          description: "Return latest release version"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      version:
+                        type: string
+                      releaseDate:
+                        type: string
+                    required:
+                      - version
+                      - releaseDate
+        "400":
+          $ref: "#/components/responses/bad-request"
+        "401":
+          $ref: "#/components/responses/unauthorized"
+        "403":
+          $ref: "#/components/responses/forbidden"
+        "404":
+          $ref: "#/components/responses/not-found"
+        "500":
+          $ref: "#/components/responses/server-error"

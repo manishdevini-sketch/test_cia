@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build">
+  <Sdk Name="Microsoft.Build.Sql" Version="0.1.12-preview" />
+  <PropertyGroup>
+    <Name>DatabaseProjectchangeplatform</Name>
+    <ProjectGuid>{1C939798-3767-4594-9AA4-EF37FFFBBD34}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.SqlAzureV12DatabaseSchemaProvider</DSP>
+    <ModelCollation>1033, CI</ModelCollation>
+  </PropertyGroup>
+  <ItemGroup>
+    <PostDeploy Include="CP.PostDeployment.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PreDeploy Include="CP.PreDeployment.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ChangeplatformProfile.publish.publish.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Remove="dbo\Functions\fn_diagramobjects.sql" />
+    <Build Remove="dbo\StoredProcedures\sp_alterdiagram.sql" />
+    <Build Remove="dbo\StoredProcedures\sp_creatediagram.sql" />
+    <Build Remove="dbo\StoredProcedures\sp_dropdiagram.sql" />
+    <Build Remove="dbo\StoredProcedures\sp_helpdiagramdefinition.sql" />
+    <Build Remove="dbo\StoredProcedures\sp_helpdiagrams.sql" />
+    <Build Remove="dbo\StoredProcedures\sp_renamediagram.sql" />
+    <Build Remove="dbo\StoredProcedures\sp_upgraddiagrams.sql" />
+     <Build Remove="dbo\Tables\Location1.sql" />
+     <Build Remove="dbo\Tables\Location2.sql" />
+     <Build Remove="dbo\Tables\Location3.sql" />
+     <Build Remove="dbo\Tables\Level04LocationMap.sql" />
+     <Build Remove="dbo\Tables\Level01.sql" />
+     <Build Remove="dbo\Tables\Level02.sql" />
+     <Build Remove="dbo\Tables\Level03.sql" />
+    <Build Remove="local\**\*.*"  />
+  </ItemGroup>
+  <Target Name="BeforeBuild">
+    <Delete Files="$(BaseIntermediateOutputPath)\project.assets.json" />
+  </Target>
+</Project>

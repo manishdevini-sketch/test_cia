@@ -1,0 +1,76 @@
+CREATE TABLE [dbo].[Level04] (
+    [Level04UId]            UNIQUEIDENTIFIER DEFAULT (newid()) NOT NULL,
+    [Level04Id]             INT              IDENTITY (1, 1) NOT NULL,
+    [Name]                  NVARCHAR (256)   NOT NULL,
+    [EstimateNoOfEmployees] NVARCHAR (256)   NULL,
+    [InfluenceLevel]        INT              NULL,
+    [Involvement]           INT              NULL,
+    [RowStatusUId]          UNIQUEIDENTIFIER DEFAULT ('00100000-0000-0000-0000-000000000000') NOT NULL,
+    [CorrelationUId]        UNIQUEIDENTIFIER DEFAULT ('00000000-0000-0000-0000-000000000000') NOT NULL,
+    [CreatedBy]             UNIQUEIDENTIFIER NULL,
+    [CreatedOn]             DATETIME         DEFAULT (getdate()) NOT NULL,
+    [ModifiedBy]            UNIQUEIDENTIFIER NULL,
+    [ModifiedOn]            DATETIME         DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Level04UId] ASC),
+    CHECK ([RowStatusUId]='00200000-0000-0000-0000-000000000000' OR [RowStatusUId]='00100000-0000-0000-0000-000000000000' OR [RowStatusUId]='00300000-0000-0000-0000-000000000000'),
+    FOREIGN KEY ([CreatedBy]) REFERENCES [dbo].[UserInfo] ([UserInfoUId]),
+    FOREIGN KEY ([ModifiedBy]) REFERENCES [dbo].[UserInfo] ([UserInfoUId])
+);
+
+
+GO
+
+CREATE NONCLUSTERED INDEX IX_Level04_NLR
+ON Level04 (RowStatusUId,Name,Level04UId);
+
+GO
+
+CREATE NONCLUSTERED INDEX [level04_fk_filtered]
+    ON [dbo].[Level04]([Level04UId] ASC, [RowStatusUId] ASC);
+GO
+
+
+CREATE NONCLUSTERED INDEX [IX_Level04_RowStatusUId]
+    ON [dbo].[Level04]([RowStatusUId] ASC, [Level04UId] ASC)
+    INCLUDE([ModifiedOn]);
+GO
+
+
+CREATE NONCLUSTERED INDEX [IX_Level04_Level04UId_RowStatusUId]
+    ON [dbo].[Level04]([Level04UId] ASC, [RowStatusUId] ASC);
+GO
+
+
+CREATE NONCLUSTERED INDEX [idx_level04_level04uid_rowstatusuid] ON [dbo].[Level04]
+(
+	[Level04UId] ASC,
+	[RowStatusUId] ASC
+)WITH (STATISTICS_NORECOMPUTE = OFF, DROP_EXISTING = OFF, ONLINE = OFF, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+
+CREATE NONCLUSTERED INDEX [idx_level04_rowstatusuid] ON [dbo].[Level04]
+(
+	[RowStatusUId] ASC
+)WITH (STATISTICS_NORECOMPUTE = OFF, DROP_EXISTING = OFF, ONLINE = OFF, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+
+CREATE NONCLUSTERED INDEX [IX_L4_level04UId_RowStatusUId] ON [dbo].[Level04]
+(
+	[Level04UId] ASC
+)
+INCLUDE([RowStatusUId]) WITH (STATISTICS_NORECOMPUTE = OFF, DROP_EXISTING = OFF, ONLINE = OFF, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+
+CREATE NONCLUSTERED INDEX [IX_Level04_Name_RowStatus] ON [dbo].[Level04]
+(
+	[Name] ASC,
+	[RowStatusUId] ASC
+)WITH (STATISTICS_NORECOMPUTE = OFF, DROP_EXISTING = OFF, ONLINE = OFF, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+
+CREATE NONCLUSTERED INDEX [Level04_Rowstatus] ON [dbo].[Level04]
+(
+	[RowStatusUId] ASC
+)
+INCLUDE([Name]) WITH (STATISTICS_NORECOMPUTE = OFF, DROP_EXISTING = OFF, ONLINE = OFF, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO

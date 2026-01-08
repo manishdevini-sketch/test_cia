@@ -1,0 +1,47 @@
+paths:
+  /v1/clients:
+    get:  
+      deprecated: true 
+      description: This API will be used to get all client details
+      responses:
+        '200':
+          description: 'Return client details'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:                        
+                        clients:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              clientName:
+                                type: string
+                              clientUuid:
+                                type: string
+                                format: uuid
+                            required:
+                              - clientName
+                              - clientUuid                      
+                            nullable: true                        
+                      required:
+                        - clients                                               
+                      nullable: true
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

@@ -1,0 +1,73 @@
+paths:
+  /v1/client-labels:
+    get:
+      description: This API will be used to get label details for client
+      parameters:
+        - name: clientId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuidv4
+      responses:
+        '200':
+          description: 'Return list of client label'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    items:
+                      type: object
+                    properties:
+                      location1:
+                        type: string
+                      location2:
+                        type: string
+                      location3:
+                        type: string
+                      level01:
+                        type: string
+                      level02:
+                        type: string
+                      level03:
+                        type: string
+                      level04:
+                        type: string
+                      processLevel1:
+                        type: string
+                      processLevel2:
+                        type: string
+                      processLevel3:
+                        type: string
+                    required:
+                      - location1
+                      - location2
+                      - location3
+                      - level01
+                      - level02
+                      - level03
+                      - level04
+                      - processLevel1
+                      - processLevel2
+                      - processLevel3
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'
+        '500':
+          $ref: '#/components/responses/server-error'

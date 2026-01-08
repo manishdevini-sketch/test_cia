@@ -1,0 +1,113 @@
+paths:
+  /v2/bulk-upload:
+    post:
+      description: |
+        This API will be used to upload communication data in bulk
+        
+        **Change Log**
+        <details>
+          <summary>**10/10/2024 - US25836 Implement Inherited Custom Joi Validation **</summary>
+
+           | Date       | Description                                                      | Changes                                              |
+           | ---------- | -----------------------------------------------------------------|------------------------------------------------------|
+           | 10/10/2024 | Made changes for joi validation to restrict various patterns     | Implemented custom joi validation from common library|
+
+        </details>
+        <details>
+          <summary>**09/08/2024 -US: 21759 Comms Repo - Swagger and API endpoints validation.**</summary>
+
+          | Date       | Description                   | Changes                                                                                         |
+          | ---------- | ----------------------------- | ------------------------------|
+          | 09/08/2024 | Added 404 and 422 error codes | Added 404 and 422 error codes |
+
+        </details>
+        <details>
+          <summary>**23/07/2024 -US: 14294 Comms Template-Insert all valid records**</summary>
+
+          | Date       | Description                                                                    | Changes                                                                                         |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------|
+          | 12/07/2024 | Comms Template-Insert all valid records                                        | all valid reords will be inserted in database |
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extention that exist in the blob storage
+                clientId:
+                  type: string
+                  format: uuid
+                projectId:
+                  type: string
+                  description: Accpet guid of projectUId
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+                - projectId
+
+      responses:
+        '200':
+          description: When at least one record is inserted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      totalRecordToBeInserted:
+                        type: number
+                        example: 2
+                      totalRecordInserted:
+                        type: number
+                        example: 1
+                      totalFailedInserted:
+                        type: number
+                        example: 1
+                      errorFileName:
+                        type: string
+                        example: 'error-file-name.csv'
+                        nullable: true
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'
+        '404':
+          description: If file not found on blob
+          content:
+            application/json:
+              example:
+                success: false
+                error: File not found
+        '422':
+          description: 'Invalid params, payload, file format'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  error:
+                    type: string
+                    example: Invalid file Format
+                required:
+                  - success
+                  - error

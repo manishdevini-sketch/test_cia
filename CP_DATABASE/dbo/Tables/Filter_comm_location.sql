@@ -1,0 +1,27 @@
+create table Filter_comm_location
+(
+Location1UId	uniqueidentifier,
+LocationLevel1Name	nvarchar(max),
+Location1type int,
+Location2UId	uniqueidentifier,
+LocationLevel2Name	nvarchar(max),
+Location2type int,
+Location3UId	uniqueidentifier,
+LocationLevel3Name	nvarchar(max),
+Location3type int,
+Level04UId	uniqueidentifier,
+Level04Name	nvarchar(max),
+Level01UId	uniqueidentifier,
+Level01Name	nvarchar(max),
+Level02UId	uniqueidentifier,
+Level02Name	nvarchar(max),
+Level03UId	uniqueidentifier,
+Level03Name	nvarchar(max),
+PageType nvarchar(max),
+ClientUId uniqueidentifier,
+Projectuid uniqueidentifier,
+Programuid uniqueidentifier,
+CreatedOn	datetime,
+ModifiedOn	datetime,
+To_be_removed int
+)

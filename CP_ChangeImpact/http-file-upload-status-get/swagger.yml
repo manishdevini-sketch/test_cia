@@ -1,0 +1,101 @@
+paths:
+  /v1/file-status:
+    get:
+      description: This API will be used to get the file upload status
+      parameters:
+        - name: projectId
+          in: query
+          description: ProjectUId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    description: "Status is Draft/InProgress/Completed"
+                    properties:
+                      success:
+                        type: boolean
+                      data:
+                        type: object
+                        properties:
+                          totalRecords:
+                            type: integer
+                          fileName:
+                            type: string
+                            nullable: true
+                          status:
+                            type: string
+                            enum: [InProgress, Completed, Draft]
+                          errorMessage:
+                            type: string
+                            nullable: true
+                          fileProcessingDetailUId:
+                            type: string
+                            nullable: true
+                  - type: object
+                    description: "Status is Failed due to a Stored Procedure Error"
+                    properties:
+                      success:
+                        type: boolean
+                      data:
+                        type: object
+                        properties:
+                          successRecordCount:
+                            type: integer
+                          failedRecordCount:
+                            type: integer
+                          fileName:
+                            type: string
+                            nullable: true
+                          status:
+                            type: string
+                            enum: [Failed]
+                          errorMessage:
+                            type: string
+                            nullable: true
+                          fileProcessingDetailUId:
+                            type: string
+                            nullable: true
+                  - type: object
+                    description: "Status is Failed due to Validation Error"
+                    properties:
+                      success:
+                        type: boolean
+                      data:
+                        type: object
+                        properties:
+                          successRecordCount:
+                            type: integer
+                          failedRecordCount:
+                            type: integer
+                          fileName:
+                            type: string
+                          status:
+                            type: string
+                            enum: [Failed]
+                          errorMessage:
+                            type: string
+                            nullable: true
+                          fileProcessingDetailUId:
+                            type: string
+                            nullable: true             
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          description: If unknown data provided in request body
+          content:
+            application/json:
+              example:
+                success: false
+                error: Unknown data provided
+        '500':
+          $ref: '#/components/responses/server-error'

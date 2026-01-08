@@ -1,0 +1,41 @@
+{
+  "presets": [
+    [
+      "next/babel",
+      {
+        "preset-env": {
+          "modules": false,
+          "useBuiltIns": "entry",
+          "corejs": 3
+        },
+        "transform-runtime": {},
+        "styled-jsx": {
+          "optimizeForSpeed": true
+        },
+        "class-properties": {}
+      }
+    ]
+  ],
+  "plugins": [
+    [
+      "babel-plugin-transform-imports",
+      {
+        "@material-ui/core": {
+          "transform": "@material-ui/core/esm/${member}",
+          "preventFullImport": true
+        },
+        "@mui-material": {
+          "transform": "@mui-material/${member}",
+          "preventFullImport": true
+        },
+        "lodash": {
+          "transform": "lodash/${member}",
+          "preventFullImport": true
+        }
+      }
+    ],
+    "@babel/plugin-transform-runtime"
+  ],
+  // generate compact and minified output when transpiling your code with Babel
+  "compact": true
+}

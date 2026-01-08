@@ -1,0 +1,144 @@
+paths:
+  /v1/delete:
+    post:
+      description: Delete a stakeholder
+      parameters:
+        - name: type
+          in: query
+          description: The type of deletion action
+          required: true
+          schema:
+            type: string
+            enum:
+              - validation
+              - delete
+              - reassign
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/ValidationRequest'
+                - $ref: '#/components/schemas/DeleteRequest'
+                - $ref: '#/components/schemas/ReassignRequest'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ValidationResponse'
+                  - $ref: '#/components/schemas/DeleteAndReassignResponse'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          $ref: '#/components/responses/unprocessable-entity'
+        '500':
+          $ref: '#/components/responses/server-error'
+components:
+  schemas:
+    ValidationRequest:
+      type: object
+      properties:
+        projectId:
+          type: string
+          format: uuid
+        stakeholderId:
+          type: string
+          format: uuid
+    DeleteRequest:
+      type: object
+      properties:
+        projectId:
+          type: string
+          format: uuid
+        stakeholderId:
+          type: string
+          format: uuid
+    ReassignRequest:
+      type: object
+      properties:
+        projectId:
+          type: string
+          format: uuid
+        stakeholderId:
+          type: string
+          format: uuid
+        newStakeholderId:
+          type: string
+          format: uuid
+    ValidationResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            hasUniqueAssociation:
+              type: boolean
+            impactedChangeImpacts:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  name:
+                    type: string 
+              nullable: true
+            impactedCommunications:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                    name:
+                      type: string
+                nullable: true
+            stakeholders:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                    name:
+                      type: string 
+                nullable: true
+          required:
+          - hasUniqueAssociation
+      required:
+        - success
+        - data
+    DeleteAndReassignResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            name:
+              type: string 
+          required:
+          - id
+          - name
+      required:
+        - success 
+        - data 
+      
+  

@@ -1,0 +1,82 @@
+paths:
+    /v1/file-status:
+      get:
+        description: |
+          This API will be used to get the file status for a given project.
+
+          **Change Log**
+          <details>
+            <summary>**20/12/2024 - US28096 Communication Template-Bulk Upload Status and Error File Download**</summary>
+
+            | Date       | Description                         | Changes                                          |
+            | ---------- | ----------------------------------- | ------------------------------------------------ |
+            | 20/12/2024 | Initial creation                    | Added endpoint to get file status for a project  |
+
+          </details>
+
+        parameters:
+          - in: query
+            name: projectId
+            required: true
+            schema:
+              type: string
+              format: uuid
+            description: The UUID of the project
+          - in: query
+            name: topic
+            required: true
+            schema:
+              type: string
+              enum: [COMMUNICATION]
+            description: The topic of the request
+
+        responses:
+          '200':
+            description: 'Return file status'
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    success:
+                      type: boolean
+                    data:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                        file:
+                          type: object
+                          properties:
+                            status:
+                              type: string
+                      required:
+                        - status
+                        - file
+                  required:
+                    - success
+                    - data
+          '400':
+            $ref: '#/components/responses/bad-request'
+          '401':
+            $ref: '#/components/responses/unauthorized'
+          '403':
+            $ref: '#/components/responses/forbidden'
+          '404':
+            $ref: '#/components/responses/not-found'
+          '422':
+            description: 'Unprocessable Entity'
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    success:
+                      type: boolean
+                    error:
+                      type: string
+                  required:
+                    - success
+                    - error
+          '500':
+            $ref: '#/components/responses/server-error'

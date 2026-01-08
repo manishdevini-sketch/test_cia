@@ -1,0 +1,74 @@
+paths:
+  /v1/file-status:
+    get:
+      description: This API will be used to get status of uploaded file
+      parameters:
+        - name: projectId
+          in: query
+          description: projectId should be a projectId UUID
+          required: true
+          schema:
+            type: 'string'
+            format: 'uuid'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      stakeholder:
+                        type: object
+                        properties:
+                          status:
+                            type: string
+                            default: 'Seen'
+                          fileProcessingDetailId:
+                            type: string
+                            format: 'uuid'
+                            default: '47A3CA57-5E5F-485B-A8A7-2BA76FEC0230'
+                      changeimpact:
+                        type: object
+                        properties:
+                          status:
+                            type: string
+                            default: 'Seen'
+                          fileProcessingDetailId:
+                            type: string
+                            format: 'uuid'
+                            default: '47A3CA57-5E5F-485B-A8A7-2BA76FEC0230'
+                      communications:
+                        type: object
+                        properties:
+                          status:
+                            type: string
+                            default: 'Seen'
+                          fileProcessingDetailId:
+                            type: string
+                            format: 'uuid'
+                            default: '47A3CA57-5E5F-485B-A8A7-2BA76FEC0230'
+            application/vnd.ms-excel:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: If projectId not found
+          content:
+            application/json:
+              example:
+                success: false
+                error: Not Found
+        '500':
+          $ref: '#/components/responses/server-error'

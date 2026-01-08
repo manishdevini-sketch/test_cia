@@ -1,0 +1,233 @@
+paths:
+  /v2/communication-table:
+    post:
+      description: |
+        This API will be used to get data of all communication data for table view.
+
+        **Change Log**
+        <details>
+          <summary>**04/12/2024 - US28643 Implement endpoint for communication table view**</summary>
+
+          | Date       | Description                                                     | Changes                                                |
+          | ---------- | --------------------------------------------------------------- | ------------------------------------------------------ |
+          | 04/12/2024 | Created endpoint for getting all communication data             | Created endpoint for communication table view          |
+        </details>
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - level
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                level:
+                  type: string
+                  enum:
+                    - PROJECT
+                    - PROGRAM
+
+      responses:
+        "200":
+          description: "Return communication list"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                  - tableConfig
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - name
+                        - description
+                        - startDate
+                        - status
+                        - channel
+                        - content
+                        - level04Ids
+                        - priority
+                        - sender
+                        - owner
+                        - frequency
+                        - changeImpactIds
+                        - approver
+                        - location1Ids
+                        - workstreams
+                        - internalOrExternal
+                        - legalContact
+                        - contentSources
+                        - engagementLevel
+                        - languageIds
+                        - personas
+                        - projectId
+                        - projectName
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        communicationId:
+                          type: string
+                        name:
+                          type: string
+                        description:
+                          type: string
+                        status:
+                          $ref: "#/components/schemas/status"
+                        startDate:
+                          format: date-time
+                          type: string
+                          description: "ISO 8601 Standard: YYYY-MM-DDTHH:MM:SS | YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS.SSZ"
+                        endDate:
+                          format: date-time
+                          type: string
+                          description: "ISO 8601 Standard: YYYY-MM-DDTHH:MM:SS | YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS.SSZ | endDate should be more than startDate"
+                          nullable: true
+                        channel:
+                          $ref: "#/components/schemas/channel"
+                        content:
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - Audio
+                              - Video
+                              - Presentation
+                              - Article
+                              - Announcement
+                              - FAQs / Job Aid
+                              - Newsletter
+                              - 1:1 Meeting
+                              - Small Group Meeting
+                              - Townhall
+                              - Other
+                        owner:
+                          type: string
+                          nullable: true
+                        frequency:
+                          type: string
+                          nullable: true
+                        level04Ids:
+                          type: array
+                          items:
+                            type: string
+                            format: uuid
+                        changeImpactIds:
+                          type: array
+                          nullable: true
+                          items:
+                            type: string
+                            format: uuid
+                        priority:
+                          type: string
+                          enum:
+                            - Yes
+                            - No
+                        approver:
+                          type: string
+                          nullable: true
+                        sender:
+                          type: string
+                        location1Ids:
+                          type: array
+                          nullable: true
+                          items:
+                            type: string
+                            format: uuid
+                        workstreams:
+                          type: array
+                          nullable: true
+                          items:
+                            type: object
+                            required:
+                              - name
+                              - id
+                            properties:
+                              name:
+                                type: string
+                              id:
+                                type: string
+                                format: uuid
+                        internalOrExternal:
+                          type: string
+                          nullable: true
+                        legalContact:
+                          type: string
+                          nullable: true
+                        contentSources:
+                          type: string
+                          nullable: true
+                        engagementLevel:
+                          type: number
+                          nullable: true
+                        languageIds:
+                          type: array
+                          nullable: true
+                          items:
+                            type: string
+                            format: uuid
+                        personas:
+                          type: array
+                          nullable: true
+                          items:
+                            type: object
+                            required:
+                              - name
+                              - id
+                            properties:
+                              name:
+                                type: string
+                              id:
+                                type: string
+                                format: uuid
+                        projectId:
+                          type: string
+                          format: uuid
+                        projectName:
+                          type: string
+                  tableConfig:
+                    nullable: true
+                    type: object
+                    required:
+                      - activeColumns
+                      - sortBy
+                      - sortDir
+                    properties:
+                      activeColumns:
+                        type: array
+                        items:
+                          type: string
+                      sortBy:
+                        type: string
+                      sortDir:
+                        type: string
+                        enum:
+                          - asc
+                          - desc
+        "400":
+          $ref: "#/components/responses/bad-request"
+
+        "401":
+          $ref: "#/components/responses/unauthorized"
+
+        "403":
+          $ref: "#/components/responses/forbidden"
+
+        "404":
+          $ref: "#/components/responses/not-found"
+
+        "500":
+          $ref: "#/components/responses/server-error"

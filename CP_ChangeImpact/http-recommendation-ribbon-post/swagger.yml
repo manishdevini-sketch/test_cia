@@ -1,0 +1,224 @@
+paths:
+  /v1/recommendation-ribbon:
+    post:
+      description: |
+        This API will be used to get CI Recommendations
+      parameters:
+        - name: id
+          in: query
+          description: id should be projectUID or programUID
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: level
+          in: query
+          description: level should be PROJECT or PROGRAM
+          required: true
+          schema:
+            type: string
+            enum:
+              - PROGRAM
+              - PROJECT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                people:
+                  type: object
+                  properties:
+                    cultureBehaviorChange:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    employeeExperience:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    ide:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    leadership:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    learningSkilling:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    scale:
+                      type: string
+                  nullable: true
+                process:
+                  type: object
+                  properties:
+                    governance:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    opModel:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    orgDesign:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    processProcedure:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    rolesResponsibilities:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    sustainability:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    workingWays:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    scale:
+                      type: string
+                  nullable: true
+                technology:
+                  type: object
+                  properties:
+                    dataAnalytics:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    insightsReporting:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    security:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    systemPlatform:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    toolsTemplate:
+                      type: object
+                      properties:
+                        scale:
+                          type: string
+                      nullable: true
+                    scale:
+                      type: string
+                  nullable: true
+                  required:
+                    - people
+                    - process
+                    - technology
+      responses:
+        "200":
+          description: "Return Recommendations details"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        title:
+                          type: string
+                        recommendations:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              title:
+                                type: string
+                              description:
+                                type: string
+                              whyUseIt:
+                                type: string
+                              link:
+                                type: string
+                                format: uri
+                              shortFramedActivities:
+                                type: array
+                                items:
+                                  type: string
+                              longFramedActivities:
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    label:
+                                      type: string
+                                    description:
+                                      type: array
+                                      items:
+                                        type: string
+                              contact:
+                                type: string
+                              attributesNumericScore:
+                                type: integer
+                              rank:
+                                type: integer
+                              attributes:
+                                type: object
+                                additionalProperties:
+                                  type: array
+                                  items:
+                                    type: string
+                required:
+                  - success
+                  - data
+        "400":
+          $ref: "#/components/responses/bad-request"
+        "401":
+          $ref: "#/components/responses/unauthorized"
+        "403":
+          $ref: "#/components/responses/forbidden"
+        "404":
+          $ref: "#/components/responses/not-found"
+        "500":
+          $ref: "#/components/responses/server-error"

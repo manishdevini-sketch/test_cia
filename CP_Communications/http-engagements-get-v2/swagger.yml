@@ -1,0 +1,220 @@
+paths:
+  /v2/engagements:
+    get:
+      description: |
+        This API will be used to get communication Engagement details
+        
+        **Change Log**
+        <details>
+          <summary>**09/08/2024 -US: 21759 Comms Repo - Swagger and API endpoints validation.**</summary>
+
+          | Date       | Description                                | Changes                                                                                         |
+          | ---------- | -------------------------------------------| ------------------------------------------------------------------|
+          | 09/08/2024 | Changed the format of startDate and endDate|Changed the format of startDate and endDate from date to date-time |
+
+        </details>
+        <details>
+          <summary>**29/04/2024 -US: 14285 Comms Repo-Separation Character - ambiguous for concatenated strings from array**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 29/04/2024 | Made key consistent across APIs     | Update key in response parameter: <br> - `title` -> `name` |
+
+        </details>
+        <details>
+          <summary>**03/05/2024 -US: 14914 Field name 'InternalOrExternal' mentioned wrong.**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 03/05/2024 | Spelling mistake correction         | Update key in response parameter: <br> - `internalExternal` -> `internalOrExternal` |
+
+        </details>
+        <details>
+          <summary>**28/05/2024 -US: 16181 Key consistentency for comms API**</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------        | ------------------------------------------------ |
+          | 28/05/2024 | Made changes in key for consistentency         | Update key in response parameter: <br> - `stakeholderGroups` -> `level04` |
+
+        </details>
+      parameters:
+        - name: id
+          in: query
+          description: id should be projectUID or programUID
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: eventId
+          in: query
+          description: eventId should be communicationUID
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: level
+          in: query
+          description: level should be PROJECT or PROGRAM
+          required: true
+          schema:
+            type: string
+            enum:
+              - PROGRAM
+              - PROJECT
+      responses:
+        "200":
+          description: "Return list of Communication Engagement"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                      name:
+                        type: string
+                      description:
+                        type: string
+                      status:
+                        $ref: "#/components/schemas/status"
+                      channel:
+                        type: string
+                      content:
+                        type: string
+                        description: comma separated values
+                      owner:
+                        nullable: true
+                        type: array
+                        items:
+                          type: string
+                      startDate:
+                        format: date-time
+                        type: string
+                        description: 'ISO 8601 Standard: YYYY-MM-DDTHH:MM:SS | YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS.SSZ'
+                      endDate:
+                        format: date-time
+                        type: string
+                        description: 'ISO 8601 Standard: YYYY-MM-DDTHH:MM:SS | YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS.SSZ'
+                        nullable: true
+                      frequency:
+                        $ref: "#/components/schemas/frequency"
+                        nullable: true
+                      level04:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                      changeImpacts:
+                        nullable: true
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                      priority:
+                        type: string
+                        enum: [Yes, No]
+                      approver:
+                        type: string
+                        nullable: true
+                      sender:
+                        type: string
+                      locations:
+                        nullable: true
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                      workstreams:
+                        nullable: true
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              format: uuid
+                              type: string
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                      internalOrExternal:
+                        nullable: true
+                        $ref: "#/components/schemas/internal-external"
+                      legalContact:
+                        type: string
+                        nullable: true
+                      languages:
+                        nullable: true
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              format: uuid
+                              type: string
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                      contentSources:
+                        type: string
+                        nullable: true
+                      engagementLevel:
+                        type: string
+                        nullable: true
+                    required:
+                      - id
+                      - name
+                      - description
+                      - status
+                      - channel
+                      - content
+                      - startDate
+                      - sender
+                      - level04
+                required:
+                  - success
+                  - data
+        "400":
+          $ref: "#/components/responses/bad-request"
+        "401":
+          $ref: "#/components/responses/unauthorized"
+        "403":
+          $ref: "#/components/responses/forbidden"
+        "404":
+          $ref: "#/components/responses/not-found"
+        "500":
+          $ref: "#/components/responses/server-error"

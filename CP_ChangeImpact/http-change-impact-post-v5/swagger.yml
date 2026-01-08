@@ -1,0 +1,413 @@
+paths:
+  /v5/create:
+    post:
+      description: |
+      
+        This API will be used to create new change impact
+        
+        **Change Log**
+        <details>
+            <summary>**25/03/2025 - Create Change Impact Location field removal.**</summary>
+
+            | Date       | Description                                                                                                                                     | Changes                                              |
+            | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+            | 25/03/2025 | Location field removal.                                                                                                                         | Location field removed and added single shgallkeys field to get location detail|
+
+         </details>
+         <details>
+            <summary>**10/09/2024 - US26633 Create Change Impact fetches category and subcategory values from the AI API and inserts them into the ChangeImpact table and its subtables.**</summary>
+
+            | Date       | Description                                                                                                                                     | Changes                                              |
+            | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+            | 12/10/2024 | Create Change Impact fetches category and subcategory values from the AI API and inserts them into the ChangeImpact table and its subtables.    | Implemented custom joi validation from common library|
+
+         </details>
+      parameters:
+        - name: projectId
+          in: query
+          description: ProjectId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  maxLength: 240
+                summary:
+                  type: string
+                  maxLength: 2000
+                currentState:
+                  type: string
+                  maxLength: 2000
+                futureState:
+                  type: string
+                  maxLength: 2000
+                creator:
+                  type: string
+                  maxLength: 200
+                owner:
+                  type: array
+                  minItems: 1
+                  maxLength: 20
+                  items:
+                    type: string
+                    maxLength: 240
+                startDate:
+                  type: string
+                  format: date-time
+                  description: YYYY-MM-DDTHH:mm:ss.sssZ
+                endDate:
+                  type: string
+                  format: date-time
+                  description: YYYY-MM-DDTHH:mm:ss.sssZ
+                degreeOfImpactPeople:
+                  type: string
+                  $ref: '#/components/schemas/impact'
+                degreeOfImpactTechnology:
+                  type: string
+                  $ref: '#/components/schemas/impact'
+                degreeOfImpactProcess:
+                  type: string
+                  $ref: '#/components/schemas/impact'
+                riskLevel:
+                  type: string
+                  $ref: '#/components/schemas/risk-level'
+                riskLikelihood:
+                  type: string
+                  $ref: '#/components/schemas/risk-level'
+                level04:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required:
+                      - id
+                      - perceptionOfChange
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                      perceptionOfChange:
+                        type: string
+                        $ref: '#/components/schemas/perception'
+                shgallkeys:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      shg:
+                        type: string
+                        format: uuid
+                      location:
+                        type: array
+                        items:
+                          type: string
+                          format: uuid
+                businessProcessLevel1Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel2Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel3Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                workstreamIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                projectDependencyIds:
+                  type: string
+                  description: Semicolon separated projectDependencyIds
+                notes:
+                  nullable: true
+                  type: object
+                  properties:
+                    notes:
+                      type: string
+                      maxLength: 4000
+                people:
+                  type: object
+                  properties:
+                    employeeExperience:
+                      $ref: '#/components/schemas/impact'
+                    leadership:
+                      $ref: '#/components/schemas/impact'
+                    cultureAndBehavior:
+                      $ref: '#/components/schemas/impact'
+                    learningOrSkilling:
+                      $ref: '#/components/schemas/impact'
+                    IDE:
+                      $ref: '#/components/schemas/impact'
+                process:
+                  type: object
+                  properties:
+                    processAndProcedures:
+                      $ref: '#/components/schemas/impact'
+                    rolesAndResponsibilities:
+                      $ref: '#/components/schemas/impact'
+                    waysOfWorking:
+                      $ref: '#/components/schemas/impact'
+                    sustainability:
+                      $ref: '#/components/schemas/impact'
+                    governance:
+                      $ref: '#/components/schemas/impact'
+                    orgDesign:
+                      $ref: '#/components/schemas/impact'
+                    opModel:
+                      $ref: '#/components/schemas/impact'
+                technology:
+                  type: object
+                  properties:
+                    dataAndAnalytics:
+                      $ref: '#/components/schemas/impact'
+                    insightsAndReporting:
+                      $ref: '#/components/schemas/impact'
+                    security:
+                      $ref: '#/components/schemas/impact'
+                    systemsAndPlatforms:
+                      $ref: '#/components/schemas/impact'
+                    toolsAndTemplates:
+                      $ref: '#/components/schemas/impact'    
+                changeImpactState:
+                  type: string
+                  $ref: '#/components/schemas/changeImpactState'
+                changeImpactStatus:
+                  type: string
+                  $ref: '#/components/schemas/changeImpactStatus'  
+                interventions:
+                  type: array
+                  items:
+                    type: string
+                    enum: 
+                      - "Change network"
+                      - "Communications and engagement"
+                      - "Culture and behavior"
+                      - "Leadership alignment"
+                      - "Operating model"
+                      - "Process"
+                      - "Training"
+                      - "Other"
+                      - "None"                        
+              required:
+                - title
+                - summary
+                - currentState
+                - futureState
+                - creator
+                - owner
+                - startDate
+                - riskLevel
+                - riskLikelihood
+                - level04
+                - shgallkeys
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: string
+                    example: Change Impact created successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+                    enum:
+                      - Title is required
+                      - Title already exists
+                      - Title cannot exceed 240 characters
+                      - Change Summary is required
+                      - Change Summary cannot exceed 2000 characters
+                      - Current State is required
+                      - Current State exceed 2000 characters
+                      - Future State is required
+                      - Future State exceed 2000 characters
+                      - Creator is required
+                      - Creator cannot exceed 255 characters
+                      - Owner is required
+                      - Owner cannot exceed 255 characters
+                      - Degree Of Impact People is required
+                      - Degree Of Impact People value is not valid
+                      - Degree Of Impact Technology is required
+                      - Degree Of Impact Technology value is not valid
+                      - Degree Of Impact Process is required
+                      - Degree Of Impact Process value is not valid
+                      - Provide valid project
+                      - Risk Level is required
+                      - Risk Level value is not valid
+                      - Risk Likelihood is required
+                      - Risk Likelihood  value is not valid
+                      - Provide valid level04
+                      - Start date should be less than end date
+                      - Provide valid Project Dependencies
+                      - Provide valid Location 1
+                      - Provide valid Location 2
+                      - Provide valid Location 3
+                      - Provide valid workstream
+                      - Provide valid business process level 1
+                      - Provide valid business process level 2
+                      - Provide valid business process level 3
+                      - Date should be between the project start and end date
+                required:
+                  - success
+                  - error
+        '409':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  error:
+                    type: string
+                    example: Change Impact already exists
+                required:
+                  - success
+                  - error
+        '500':
+          $ref: '#/components/responses/server-error'
+
+components:
+  schemas:
+    impact:
+      type: string
+      enum:
+        - No Impact
+        - Very Low
+        - Low
+        - Medium
+        - High
+        - Very High
+    risk-level:
+      type: string
+      enum:
+        - TBD
+        - Low
+        - Medium
+        - High
+    perception:
+      type: string
+    changeImpactState:
+      type: string
+      enum:
+        - End state
+        - Interim state
+    changeImpactStatus:
+      type: string
+      enum:
+        - Draft
+        - Ready for review
+        - Pending approval
+        - Approved
+        - Descoped
+  responses:
+    bad-request:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              error:
+                type: string
+                example: Invalid input
+
+    unauthorized:
+      description: Unauthorized access
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              error:
+                type: string
+                example: Unauthorized access
+
+    forbidden:
+      description: Forbidden access
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              error:
+                type: string
+                example: Forbidden access
+
+    not-found:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              error:
+                type: string
+                example: Resource not found
+
+    server-error:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              error:
+                type: string
+                example: Server error occurred

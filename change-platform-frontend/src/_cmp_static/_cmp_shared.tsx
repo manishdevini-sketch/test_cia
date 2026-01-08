@@ -1,0 +1,46 @@
+export const levelLabels = {
+  level01: 'Organization',
+  level02: 'Business area',
+  level03: 'Sub-business area',
+  level04: 'Stakeholder group',
+};
+
+export const supportButton = {
+  buttonTitle: 'Contact support for help',
+  buttonType: 'support',
+};
+
+export const multiSelectColumns = [
+  'owner',
+  'approver',
+  'stakeholderGroups',
+  'contentEventType',
+  'level01Ids',
+  'level02Ids',
+  'level03Ids',
+  'persona',
+  'personas',
+  'locations',
+  'location2Ids',
+  'location3Ids',
+  'languages',
+  'changeImpacts',
+  'workstreams',
+  'projectDependencies',
+  'location1',
+  'location2',
+  'location3',
+  'businessProcessLevel1',
+  'businessProcessLevel2',
+  'businessProcessLevel3',
+  'level01',
+  'level02',
+  'level03',
+  'stakeholder',
+  'orgLevel1',
+  'orgLevel2',
+  'orgLevel3',
+  'assignedInterventions',
+  'changeImpactState',
+  'changeImpactStatus',
+];

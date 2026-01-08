@@ -1,0 +1,479 @@
+paths:
+  /v3/insights:
+    get:
+      description: |
+        This API will be used to get program/project insight details
+        
+        **Change Log**
+        <details>
+            <summary>**16/10/2024 - Adhoc: 26367 BE | Need Project ID for Insights Cards**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 16/10/2024 | added the  projectId in response in highestCICurrMonth   | added new value in response of highestCICurrMonth widget: <br> - `projectId` |
+
+        </details>
+        <details>
+          <summary>**13/06/2024 - US: 15021 Program(SG)- Number of Level 3**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 13/06/2024 | Key name consistency                   | Made key name consistent: <br> - `stakeholder` -> `stakeholderv3` <br> - `totalLevel04` -> `totalLevel04Groups` |
+
+        </details>
+        <details>
+          <summary>**12/06/2024 - US: 14370 Program Level(SG)-Most Impacted Level3 this month**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 12/06/2024 | Add new key names in response parameter| Added new key names: <br> - `stakeholder` -> `stakeholder-project` <br> - `totalLevel04Groups` `object` <br> - `count` `integer` <br> - `mostImpactedLevel04CurrMonth` `object` <br> - `mostImpactedLevel04CurrMonth` `object` <br> - `level04NeedsAttention` `object` <br> - `stakeholder-program` `object` <br> -`totalLevel03Groups` `object` <br> - `mostImpactedLevel03CurrMonth` `object` <br> - `level03NeedsAttention` `object` <br> - `stakeholderv3` `object` <br> - `totalStakeholderGroups` -> `mostImpactedShgData` <br> - `mostImpactedStakeholderCurrMonth` -> `highestCICurrMonth` |
+
+        </details>
+        <details>
+          <summary>**31/05/2024 - US: 16625 Key name consistency for admin APIs**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 31/05/2024 | Key name consistency for admin APIs    | Update/Added in responses parameter : <br> - `change_impact` -> `changeimpact` <br> - `mostImpactedShgData` -> `mostImpactedLevel04Data`|
+
+        </details>
+        <details>
+          <summary>**15/10/2024 - Adhoc: 26367 Add projectId in response**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 15/10/2024 | Add projectId in response of priorityEngagementCommunication   | add projectId in priorityEngagementCommunication response |
+
+        </details>
+                <details>
+          <summary>**15/10/2024 - Adhoc: 26367 Add projectId in response**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 16/10/2024 | Add projectId in response of mostDelayedCommunication   | add projectId in mostDelayedCommunication response |
+
+        </details>
+      parameters:
+        - in: query
+          name: id
+          description: 'Project/Program Id'
+          schema:
+            format: uuid
+            type: string
+          required: true
+        - in: query
+          name: level
+          description: 'PROGRAM/PROJECT Level'
+          schema:
+            enum:
+              - PROGRAM
+              - PROJECT
+            type: string
+          required: true
+        - in: query
+          name: type
+          description: 'Type of insight'
+          schema:
+            enum:
+              - project
+              - program
+              - changeimpact
+              - communication
+              - stakeholder
+            type: string
+          required: true
+      responses:
+        '200':
+          description: 'Return program project insight for the selected type'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/communication'
+                  - $ref: '#/components/schemas/changeimpact'
+                  - $ref: '#/components/schemas/stakeholderv3'
+                  - $ref: '#/components/schemas/program'
+                  - $ref: '#/components/schemas/project'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'
+components:
+  schemas:
+    communication:
+      type: object
+      description: Program/Project Insights for type communication
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            fatigueCommunication:
+              type: object
+              properties:
+                id:
+                  format: uuid
+                  type: string
+                name:
+                  type: string
+              required:
+                - name
+                - id
+              nullable: true
+            mostDelayedCommunication:
+              type: array
+              nullable: true
+              items:
+                type: object
+                properties:
+                  id:
+                    format: uuid
+                    type: string
+                  name:
+                    type: string
+                  daysOverDue:
+                    type: integer
+                  projectId:
+                    format: uuid
+                    type: string
+                required:
+                  - id
+                  - name
+                  - daysOverDue
+                  - projectId
+            priorityEngagementCommunication:
+              type: object
+              properties:
+                id:
+                  format: uuid
+                  type: string
+                name:
+                  type: string
+                projectId:
+                  format: uuid
+                  type: string
+              required:
+                - id
+                - name
+                - projectId
+              nullable: true
+          nullable: true
+          required:
+            - fatigueCommunication
+            - mostDelayedCommunication
+            - priorityEngagementCommunication
+      required:
+        - success
+        - data
+    changeimpact:
+      type: object
+      description: Program/Project Insights for type change impacts
+      properties:
+        success:
+          type: boolean
+        data:
+          nullable: true
+          anyOf:
+          - $ref: '#/components/schemas/changeimpact-project'
+          - $ref: '#/components/schemas/changeimpact-program'
+      required:
+        - success
+        - data
+    changeimpact-project:
+      type: object
+      properties:
+        mostImpactedLevel04Data:
+          type: object
+          properties:
+            id:
+              format: uuid
+              type: string
+            name:
+              type: string
+          required:
+            - id
+            - name
+          nullable: true
+        highestCICurrMonth:
+          type: object
+          properties:
+            id:
+              format: uuid
+              type: string
+            name:
+              type: string
+            projectId:
+              format: uuid
+              type: string
+          nullable: true
+          required:
+            - id
+            - name
+            - projectId
+        mostImpactedCategoryCurrMonth:
+          type: object
+          properties:
+            name:
+              type: string
+            count:
+              type: integer
+          nullable: true
+          required:
+            - name
+            - count
+      required:
+        - mostImpactedLevel04Data
+        - highestCICurrMonth
+        - mostImpactedCategoryCurrMonth
+    changeimpact-program:
+      type: object
+      properties:
+        mostImpactedLevel03Data:
+          type: object
+          properties:
+            id:
+              format: uuid
+              type: string
+            name:
+              type: string
+          required:
+            - id
+            - name
+          nullable: true
+        highestCICurrMonth:
+          type: object
+          properties:
+            id:
+              format: uuid
+              type: string
+            name:
+              type: string
+            projectId:
+              format: uuid
+              type: string
+          nullable: true
+          required:
+            - id
+            - name
+            - projectId
+        mostImpactedCategoryCurrMonth:
+          type: object
+          properties:
+            name:
+              type: string
+            count:
+              type: integer
+          nullable: true
+          required:
+            - name
+            - count
+      required:
+        - mostImpactedLevel03Data
+        - highestCICurrMonth
+        - mostImpactedCategoryCurrMonth
+    stakeholder-project:
+      type: object
+      properties:
+        totalLevel04Groups:
+          type: object
+          properties:
+            count:
+              type: integer
+          required:
+            - count
+          nullable: true
+        mostImpactedLevel04CurrMonth:
+          type: object
+          properties:
+            id:
+              format: uuid
+              type: string
+            name:
+              type: string
+          required:
+            - id
+            - name
+          nullable: true
+        level04NeedsAttention:
+          type: object
+          properties:
+            id:
+              format: uuid
+              type: string
+            name:
+              type: string
+          required:
+            - id
+            - name
+          nullable: true
+      nullable: true
+      required:
+        - totalLevel04Groups
+        - mostImpactedLevel04CurrMonth
+        - level04NeedsAttention
+    stakeholder-program:
+      type: object
+      properties:
+        totalLevel03Groups:
+          type: object
+          properties:
+            count:
+              type: integer
+          required:
+            - count
+          nullable: true
+        mostImpactedLevel03CurrMonth:
+          type: object
+          properties:
+            id:
+              format: uuid
+              type: string
+            name:
+              type: string
+          required:
+            - id
+            - name
+          nullable: true
+        level03NeedsAttention:
+          type: object
+          properties:
+            id:
+              format: uuid
+              type: string
+            name:
+              type: string
+          required:
+            - id
+            - name
+      nullable: true
+      required:
+        - totalLevel03Groups
+        - mostImpactedLevel03CurrMonth
+        - level03NeedsAttention          
+
+    stakeholderv3:
+      type: object
+      description: Program/Project Insights for type stakeholder
+      properties:
+        success:
+          type: boolean
+        data:
+          anyOf:
+            - $ref: '#/components/schemas/stakeholder-project'
+            - $ref: '#/components/schemas/stakeholder-program'
+      required:
+        - success
+        - data
+    program:
+      type: object
+      description: Insights for type program
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            mostImpactedShgData:
+              type: object
+              properties:
+                id:
+                  format: uuid
+                  type: string
+                name:
+                  type: string
+              required:
+                - id
+                - name
+              nullable: true
+            highestCICurrMonth:
+              type: object
+              properties:
+                id:
+                  format: uuid
+                  type: string
+                name:
+                  type: string
+              required:
+                - id
+                - name
+              nullable: true
+            level04NeedsAttention:
+              type: object
+              properties:
+                id:
+                  format: uuid
+                  type: string
+                name:
+                  type: string
+              required:
+                - id
+                - name
+              nullable: true
+          nullable: true
+          required:
+            - mostImpactedShgData
+            - highestCICurrMonth
+            - level04NeedsAttention
+      required:
+        - success
+        - data
+    project:
+      type: object
+      description: Insights for type project
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            mostImpactedShgData:
+              type: object
+              properties:
+                id:
+                  format: uuid
+                  type: string
+                name:
+                  type: string
+              required:
+                - id
+                - name
+              nullable: true
+            highestCICurrMonth:
+              type: object
+              properties:
+                id:
+                  format: uuid
+                  type: string
+                name:
+                  type: string
+              required:
+                - id
+                - name
+              nullable: true
+            level04NeedsAttention:
+              type: object
+              properties:
+                id:
+                  format: uuid
+                  type: string
+                name:
+                  type: string
+              required:
+                - id
+                - name
+              nullable: true
+          nullable: true
+          required:
+            - mostImpactedShgData
+            - highestCICurrMonth
+            - level04NeedsAttention
+      required:
+        - success
+        - data

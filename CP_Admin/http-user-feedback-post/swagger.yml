@@ -1,0 +1,55 @@
+paths:
+  /v1/user-feedback:
+    post:
+      description: |
+        This API will be used to create user feedback
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - review
+                - feedback
+                - clientId
+              type: object
+              properties:
+                review:
+                  type: number
+                  enum: [1, 2, 3, 4, 5]
+                feedback:
+                  type: string
+                clientId:
+                  type: string
+
+      responses:
+        '200':
+          description: Return newly created feedback
+          content:
+            application/json:
+              schema:
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    required:
+                      - clientId
+                    properties:
+                      clientId:
+                        type: string
+                        format: uuid
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'

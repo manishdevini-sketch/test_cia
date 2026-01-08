@@ -1,0 +1,103 @@
+paths:
+  '/v1/recommendations':
+    post:
+      description: |
+        This API will be used to get stakeholder recommendations data for level 1, 2, 3, 4
+        
+         **Change Log**
+        <details>
+          <summary>**11/11/2024 - US:26965 (SG Prioritization Graph (Level3/Level 2/Level 1) in addition to Level 4).**</summary>
+
+          | Date       | Description                                                   | Changes                                          |
+          | ---------- | --------------------------                                    | ------------------------------------------------ |
+          | 11/11/2024 | Added level01,02,03 response in project level   |  Project Level- SG Prioritization Graph (Level3/Level 2/Level 1) in addition to Level 4 |
+        </details>
+        <details>
+          <summary>**10/07/2024 - US:19570 (Stakeholder recommandation v1 api).**</summary>
+
+          | Date       | Description                                                   | Changes                                          |
+          | ---------- | --------------------------                                    | ------------------------------------------------ |
+          | 10/07/2024 | Created new end point for shg recommandations functionality   |  id,name,estimateNumberOfEmployees,attentionScore keys will be there in data object |
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  description: id should be projectId or programId
+                level:
+                  type: string 
+                  enum:
+                   - PROJECT
+                   - PROGRAM
+              required:
+               - id
+               - level
+      responses:
+        '200':
+          description: This will return data for level 1, 2, 3, 4
+          content:
+            application/json:             
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      dataByLevel01:
+                        $ref: '#/components/schemas/dataByLevelsSchema'    
+                        nullable: true
+                      dataByLevel02:
+                        $ref: '#/components/schemas/dataByLevelsSchema'    
+                        nullable: true
+                      dataByLevel03:
+                        $ref: '#/components/schemas/dataByLevelsSchema'    
+                        nullable: true
+                      dataByLevel04:
+                        $ref: '#/components/schemas/dataByLevelsSchema'    
+                        nullable: true
+                required: 
+                 - success
+                 - data
+        '400':
+          $ref: "#/components/responses/bad-request"
+        '401':
+          $ref: "#/components/responses/unauthorized"
+        '403':
+          $ref: "#/components/responses/forbidden"
+        '404':
+          $ref: "#/components/responses/unprocessable-content"
+        '500':
+          $ref: "#/components/responses/server-error"
+
+components:
+    schemas:
+        dataByLevelsSchema:
+            description: dataByLevel01,dataByLevel02,dataByLevel03 will contain data when level = PROGRAM, dataByLevel01,dataByLevel02,dataByLevel03,dataByLevel04 will contain when data level = PROJECT
+            type: array
+            items:
+                type: object
+                properties:
+                    id:
+                        type: string
+                        format: uuid
+                    name:
+                        type: string
+                    estimateNumberOfEmployees:
+                        $ref: '#/components/schemas/est-no-of-employees'
+                    attentionScore:
+                        type: number
+                required:
+                    - id
+                    - name
+                    - estimateNumberOfEmployees
+                    - attentionScore
+            nullable: true

@@ -1,0 +1,130 @@
+paths:
+  /v1/stakeholders-perceptions:
+    post:
+      deprecated: true
+      description: This API will be used to get data of perceptions for each stakeholder
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids:
+                  type: string
+                  format: uuid
+                  description: This can accept multiple ID comma separated [projectUid/programUid]
+                level:
+                  type: string
+                  enum:
+                    - PROJECT
+                    - PROGRAM
+                workstreams:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                stakeholders:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location1:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location2:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location3:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph1:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph2:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph3:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+              required:
+                - ids
+                - level
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      perceptionDetails:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            stakeholderGroupName:
+                              type: string
+                            stakeholderId:
+                              type: string
+                              format: uuid
+                            perceptionOfChange:
+                              $ref: '#/components/schemas/perception'
+                            count:
+                              type: integer
+                          required:
+                            - stakeholderGroupName
+                            - stakeholderId
+                            - perceptionOfChange
+                            - count
+                      maxCount:
+                        type: object
+                        properties:
+                          negative:
+                            type: integer
+                          neutral:
+                            type: integer
+                          positive:
+                            type: integer
+                          TBD:
+                            type: integer
+                        required:
+                          - negative
+                          - neutral
+                          - positive
+                          - TBD
+                    required:
+                      - perceptionDetails
+                      - maxCount
+                required:
+                  - success
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          description: If unknown data provided in request body
+          content:
+            application/json:
+              example:
+                success: false
+                error: Unknown data provided
+        '500':
+          $ref: '#/components/responses/server-error'

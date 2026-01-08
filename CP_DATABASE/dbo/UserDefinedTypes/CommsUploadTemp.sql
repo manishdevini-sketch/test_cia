@@ -1,0 +1,28 @@
+CREATE TYPE [dbo].[CommsUploadTemp] AS TABLE (
+    [CommunicationUId]            UNIQUEIDENTIFIER NULL,
+    [Title]                       NVARCHAR (240)   NULL,
+    [Description]                 NVARCHAR (MAX)   NULL,
+    [Status]                      NVARCHAR (MAX)   NULL,
+    [Channel]                     NVARCHAR (MAX)   NULL,
+    [Content]                     NVARCHAR (MAX)   NULL,
+    [Level04]                     NVARCHAR (MAX)   NULL,
+    [Workstreams]                 NVARCHAR (MAX)   NULL,
+    [StartDate]                   NVARCHAR (MAX)   NULL,
+    [EndDate]                     NVARCHAR (MAX)   NULL,
+    [Priority]                    NVARCHAR (MAX)   NULL,
+    [Location1]                   NVARCHAR (MAX)   NULL,
+    [Location2]                   NVARCHAR (MAX)   NULL,
+    [Location3]                   NVARCHAR (MAX)   NULL,
+    [Changeimpacts]               NVARCHAR (MAX)   NULL,
+    [Frequency]                   NVARCHAR (MAX)   NULL,
+    [Owner]                       NVARCHAR (255)   NULL,
+    [Approver]                    NVARCHAR (255)   NULL,
+    [Sender]                      NVARCHAR (240)   NULL,
+    [RequiresLegalPointofContact] NVARCHAR (MAX)   NULL,
+    [InternalorExternal]          NVARCHAR (MAX)   NULL,
+    [Languages]                   NVARCHAR (MAX)   NULL,
+    [ContentSources]              NVARCHAR (MAX)   NULL,
+    [EngagementLevel]             NVARCHAR (MAX)   NULL,
+    [ChannelUID]                  UNIQUEIDENTIFIER NULL);
+GO
+

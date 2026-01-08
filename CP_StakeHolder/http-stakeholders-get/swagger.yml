@@ -1,0 +1,49 @@
+paths:
+  /v1/stakeholders:
+    get:
+      description: This API returns level01 stakeholder groups details for a client
+      parameters:
+        - in: query
+          name: clientId
+          description: It should be clientId
+          schema:
+            type: string
+            format: uuid
+          required: true
+      responses:
+        '200':
+          description: Returns level01 stakeholder groups
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        uuid:
+                          type: string
+                          format: uuid
+                        name:
+                          type: string
+                          example: A1
+                      required:
+                        - uuid
+                        - name
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

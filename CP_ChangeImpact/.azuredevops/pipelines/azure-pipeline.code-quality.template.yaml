@@ -1,0 +1,33 @@
+steps:
+  - task: Npm@1
+    displayName: 'Run lint'
+    inputs:
+      command: custom
+      customCommand: 'run lint:nofix'
+      verbose: false
+
+  # Prepare SonarQube analysis configuration.
+  - task: SonarQubePrepare@7
+    displayName: 'Prepare analysis on SonarQube'
+    inputs:
+      SonarQube: 'CP_Sonarqube'
+      scannerMode: CLI
+      configMode: manual
+      cliProjectKey: 'CP_API_ChangeImpact'
+      cliProjectName: 'CP_API_ChangeImpact'
+      extraProperties: |
+        # sonar.branch.name=main
+        sonar.exclusions=**/test** , **/*.bin , **/swagger.js, **/*constant.js
+        sonar.javascript.lcov.reportPaths=**/coverage/lcov.info
+        sonar.test.inclusions=**/coverage/**
+
+  - task: SonarQubeAnalyze@7
+    displayName: 'Run SonarQube analysis'
+    inputs:
+      jdkversion: 'JAVA_HOME_17_X64'
+
+  # Publish SonarQube's Quality Gate result on the Azure DevOps build result, to be used after the actual analysis.
+  - task: SonarQubePublish@7
+    displayName: 'Publish Quality Gate result'
+    inputs:
+      pollingTimeoutSec: '300'

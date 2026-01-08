@@ -1,0 +1,181 @@
+paths:
+    /v2/update-stakeholder/{projectId}/{level04Id}:
+        post:
+          description: |
+            
+            This API will be used to update Stakeholder
+
+            **Change Log**
+            <details>
+            <summary>**10/09/2024 - US25836 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 10/09/2024 | Made changes for joi validation to restrict various patterns     | Implementedcustom joi validation from common library|
+
+            </details>
+            <details>
+            <summary>**29/05/2024 - US16231 Key name consistency for stakeholder APIs.**</summary>
+
+            | Date       | Description                         | Changes                                          |
+            | ---------- | ----------------------------------- | ------------------------------------------------ |
+            | 29/05/2024 | Made changes for key consistency    | Updated key name of request body parameters: <br>  - `persona` -> `personaGroup` <br> - `level04` -> `level04Group` <br> - `level03` -> `level03Ids` <br> - `locations` `level1` -> `level1Ids` (same for level2& 3) |
+
+            </details>
+            <details>
+            <summary>**30/04/2024 - US14284 All the API responses should follow the camel casing standard for all the keys.**</summary>
+
+            | Date       | Description                         | Changes                                          |
+            | ---------- | ----------------------------------- | ------------------------------------------------ |
+            | 30/04/2024 | Replaced all uuids keys with id     | Updated key name of response parameters: <br>  - `projectUId` -> `projectId` <br> - `level04UId` -> `level04Id` |
+
+            </details>
+            <details>
+            <summary>**09/07/2024 - BUG20303 CP_DevTest_V1.3Sprint03_CREATE/UPDATE_SHG When we remove Locations level1 field is removed from payload and validated but in swagger i can see locations are not mandatory.**</summary>
+
+            | Date       | Description                         | Changes                                          |
+            | ---------- | ----------------------------------- | ------------------------------------------------ |
+            | 09/07/2024 | Updated required fields             | Updated required field: <br>  - `level04Group`  <br> - `level03Id` <br>  - `description` <br>  - `motivations`  <br>  - `barriers` <br>  - `noOfEmployees` <br>  - `influence` <br>  - `involvement`|
+
+            </details>
+          parameters:
+            - name: projectId
+              in: path
+              required: true
+              schema:
+                type: string
+                format: uuid
+            - name: level04Id
+              in: path
+              required: true
+              schema:
+                type: string
+                format: uuid
+          requestBody:
+                description: 'Update Stakeholder'
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                level04Group:
+                                    type: 'string'
+                                level03Ids:
+                                    type: 'array'
+                                    items:
+                                        type: 'string'
+                                        format: uuid
+                                personaGroup:
+                                    type: 'array'
+                                    items:
+                                        type: 'string'
+                                description:
+                                    type: 'string'
+                                motivations:
+                                    type: 'string'
+                                barriers:
+                                    type: 'string'
+                                noOfEmployees:
+                                    type: 'string'
+                                    enum:
+                                    - [1-10]
+                                    - [11-50]
+                                    - [51-100]
+                                    - [101-500]
+                                    - [501-2000]
+                                    - [2001-5000]
+                                    - 5001+
+                                    - TBD
+                                locations:
+                                    type: 'object'
+                                    properties:
+                                        level1Ids:
+                                            type: 'array'
+                                            items:
+                                                type: 'string'
+                                                format: uuid
+                                        level2Ids:
+                                            type: 'array'
+                                            items:
+                                                type: 'string'
+                                                format: uuid
+                                            nullable: true
+                                        level3Ids:
+                                            type: 'array'
+                                            items:
+                                                type: 'string'
+                                                format: uuid
+                                            nullable: true
+                                    required:
+                                        - level1Ids
+                                influence:
+                                    type: 'string'
+                                    enum:
+                                    - Low
+                                    - Medium
+                                    - High
+                                involvement:
+                                    type: 'string'
+                                    enum:
+                                    - Low
+                                    - Medium
+                                    - High
+                                    - TBD 
+                            required:
+                                - 'level04Group'
+                                - 'level03Ids'
+                                - 'description'
+                                - 'motivations'
+                                - 'barriers'
+                                - 'noOfEmployees'
+                                - 'locations'
+                                - 'influence'
+                                - 'involvement'                               
+          responses:
+                '200':
+                    description: "Response contains stakeholder group information\n"
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    success:
+                                        type: boolean
+                                    data:
+                                        type: object
+                                        properties:
+                                            message:
+                                                type: string
+                                        required:
+                                        - message
+                                required:
+                                - success
+                                - data
+                '400':
+                    $ref: '#/components/responses/bad-request'
+                '401':
+                    $ref: '#/components/responses/unauthorized'
+                '403':
+                    $ref: '#/components/responses/forbidden'
+                '404':
+                    $ref: '#/components/responses/unprocessable-content'
+                '409':
+                    description: ''
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    success:
+                                        type: boolean
+                                        example: false
+                                    error:
+                                        type: string
+                                        example: Stakeholder already exists
+                                required:
+                                - success
+                                - error
+                '422':
+                    $ref: '#/components/responses/unprocessable-entity'
+                '500':
+                    $ref: '#/components/responses/server-error'

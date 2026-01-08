@@ -1,0 +1,218 @@
+paths:
+  /v2/stakeholders-perceptions:
+    post:
+      description: |
+        
+        This API will be used to get data of perceptions for each stakeholder
+
+        **Change Log**
+        <details>
+            <summary>**10/09/2024 - US25836 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                              |
+            | ---------- | -----------------------------------------------------------------|------------------------------------------------------|
+            | 10/09/2024 | Made changes for joi validation to restrict various patterns     | Implemented custom joi validation from common library|
+
+        </details>
+        <details>
+          <summary>**18/06/2024 - US16232 Stakeholder Perception Graph at Level3/Level2/Level1**</summary>
+
+          | Date       | Description                             | Changes                                          |
+          | ---------- | --------------------------------------- | ------------------------------------------------ |
+          | 18/06/2024 | Added Level3/2/1 for program level      | Update response format for each level as <br> - level 1/2/3/4 `id`, `name`, `postiveCount`, `neutralCount`, `negativeCount`|
+
+        </details>
+        <details>
+          <summary>**23/05/2024 - US16232 key consistency changes**</summary>
+
+          | Date       | Description                             | Changes                                          |
+          | ---------- | --------------------------------------- | ------------------------------------------------ |
+          | 23/05/2024 | US16232 key consistency changes         | Updated key name of request parameters. <br> - `stakeholders` -> `level04Ids` <br> - `location1` -> `location1Ids` <br> - `location2` -> `location2Ids` <br> - `location3` -> `location3Ids` <br> - `bph1` -> `businessProcessLevel1Ids` <br> - `bph2` -> `businessProcessLevel2Ids` <br> - `bph3` -> `businessProcessLevel3Ids` <br> - `workstreams` -> `workstreamIds`|
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids:
+                  type: string
+                  format: uuid
+                  description: This can accept multiple ID comma separated [projectUid/programUid]
+                level:
+                  type: string
+                  enum:
+                    - PROJECT
+                    - PROGRAM
+                workstreamIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                level04Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location1Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location2Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location3Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel1Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel2Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel3Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+              required:
+                - ids
+                - level
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      level1:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          properties:
+                                id:
+                                  type: string
+                                  format: uuid
+                                name:
+                                  type: string
+                                postiveCount:
+                                  type: integer
+                                neutralCount:
+                                  type: integer
+                                negativeCount:
+                                  type: integer
+                          required:
+                                - id
+                                - name
+                                - postiveCount
+                                - neutralCount
+                                - negativeCount
+                      level2:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          properties:
+                                id:
+                                  type: string
+                                  format: uuid
+                                name:
+                                  type: string
+                                positiveCount:
+                                  type: integer
+                                neutralCount:
+                                  type: integer
+                                negativeCount:
+                                  type: integer
+                          required:
+                                - id
+                                - name
+                                - positiveCount
+                                - neutralCount
+                                - negativeCount
+                      level3:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          properties:
+                                id:
+                                  type: string
+                                  format: uuid
+                                name:
+                                  type: string
+                                positiveCount:
+                                  type: integer
+                                neutralCount:
+                                  type: integer
+                                negativeCount:
+                                  type: integer
+                          required:
+                                - id
+                                - name
+                                - positiveCount
+                                - neutralCount
+                                - negativeCount
+                      level4:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          properties:
+                                id:
+                                  type: string
+                                  format: uuid
+                                name:
+                                  type: string
+                                positiveCount:
+                                  type: integer
+                                neutralCount:
+                                  type: integer
+                                negativeCount:
+                                  type: integer
+                          required:
+                                - id
+                                - name
+                                - positiveCount
+                                - neutralCount
+                                - negativeCount
+
+                    required:
+                      - level1
+                      - level2
+                      - level3
+                      - level4
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          description: If unknown data provided in request body
+          content:
+            application/json:
+              example:
+                success: false
+                error: Unknown data provided
+        '500':
+          $ref: '#/components/responses/server-error'

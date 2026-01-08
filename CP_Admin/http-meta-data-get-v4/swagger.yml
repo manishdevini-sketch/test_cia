@@ -1,0 +1,348 @@
+paths:
+  /v4/filter-meta-data:
+    get:
+      description: |
+        This API will be used to Get filters master data
+      parameters:
+        - in: query
+          name: clientId
+          description: 'It should be clientId'
+          schema:
+            type: string
+            format: uuid
+          required: true
+        - in: query
+          name: level
+          description: 'level should be PROGRAM or PROJECT'
+          schema:
+            type: string
+            enum:
+              - PROGRAM
+              - PROJECT
+          required: true
+        - in: query
+          name: id
+          description: 'id should be programId or projectId'
+          schema:
+            type: string
+            format: uuid
+          required: true
+        - in: query
+          name: pageType
+          description: 'Type of Page' 
+          schema:
+            type: string
+            enum:
+              - changeimpact
+              - stakeholder
+              - communication
+          required: true
+      responses:
+        '200':
+          description: 'Returns filters master data based on selected type' 
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/communicationObject'
+                  - $ref: '#/components/schemas/changeimpactORstakeholderObject'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'
+components:
+  schemas:
+    communicationObject:
+      type: object
+      description: 'filters master data for communication'
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            levels:
+              type: array
+              nullable: true
+              items:
+                type: object
+                required:
+                  - id
+                  - name
+                  - level
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  level:
+                    type: integer
+                  name:
+                    type: string
+            locations:
+              type: array
+              nullable: true
+              items:
+                type: object
+                required:
+                  - id
+                  - name
+                  - level
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  level:
+                    type: integer
+                  name:
+                    type: string
+            businessProcessHierarchy:
+              type: array
+              nullable: true
+              items:
+                type: object
+                required:
+                  - id
+                  - name
+                  - level
+                properties:
+                  name:
+                    type: string
+                  id:
+                    type: string
+                    format: uuid
+                  level:
+                    type: integer
+            workstreams:
+              type: array
+              nullable: true
+              items:
+                type: object
+                required:
+                  - id
+                  - name
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  name:
+                    type: string
+            level04Mapping:
+              type: array
+              nullable: true
+              items:
+                type: object
+                required:
+                  - id
+                  - name
+                  - workstreams
+                  - locations
+                  - businessProcessHierarchy
+                properties:                  
+                  workstreams:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - name
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        name:
+                          type: string
+                  locations:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - name
+                        - level
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        name:
+                          type: string
+                        level:
+                          type: integer
+                  businessProcessHierarchy:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        id:
+                          type: string
+                          format: uuid
+                        level:
+                          type: integer
+                      required:
+                        - id
+                        - name
+                        - level
+            associateCommunicationYear:
+              type: array
+              nullable: true
+              items:
+                type: integer
+                example: 2020
+          nullable: true
+          required:
+            - levels
+            - locations
+            - businessProcessHierarchy
+            - workstreams
+            - level04Mapping
+            - associateCommunicationYear
+      required:
+        - success
+        - data
+    changeimpactORstakeholderObject:
+      type: object
+      description: 'filters master data for changeimpact or stakeholder'
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            levels:
+              type: array
+              nullable: true
+              items:
+                type: object
+                required:
+                  - id
+                  - name
+                  - level
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  level:
+                    type: integer
+                  name:
+                    type: string
+            locations:
+              type: array
+              nullable: true
+              items:
+                type: object
+                required:
+                  - id
+                  - name
+                  - level
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  level:
+                    type: integer
+                  name:
+                    type: string
+            businessProcessHierarchy:
+              type: array
+              nullable: true
+              items:
+                type: object
+                required:
+                  - id
+                  - name
+                  - level
+                properties:
+                  name:
+                    type: string
+                  id:
+                    type: string
+                    format: uuid
+                  level:
+                    type: integer
+            workstreams:
+              type: array
+              nullable: true
+              items:
+                type: object
+                required:
+                  - id
+                  - name
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  name:
+                    type: string
+            level04Mapping:
+              type: array
+              nullable: true
+              items:
+                type: object
+                required:
+                  - id
+                  - name
+                  - workstreams
+                  - locations
+                  - businessProcessHierarchy
+                properties:                 
+                  workstreams:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - name
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        name:
+                          type: string
+                  locations:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - name
+                        - level
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        name:
+                          type: string
+                        level:
+                          type: integer
+                  businessProcessHierarchy:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - name
+                        - level
+                      properties:
+                        name:
+                          type: string
+                        id:
+                          type: string
+                          format: uuid
+                        level:
+                          type: integer
+      required:
+        - success
+        - data

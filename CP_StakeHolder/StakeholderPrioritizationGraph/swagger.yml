@@ -1,0 +1,199 @@
+paths:
+  '/v1/stakeholder-analysis-prioritization-graph':
+    post:
+      requestBody:
+        content:
+          application/json:
+            example:
+              id: A6D9F80F-5D83-48D7-8549-5A4C741BECEA
+              workstreamIds: []
+              stakeholderIds: []
+              organizationIds: []
+              businessAreaIds: []
+              location1: []
+              location2: []
+              location3: []
+              subBusinessAreaIds: []
+              level: PROJECT
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: UUID
+                workstreamIds:
+                  type: array
+                  items:
+                    type: string
+                    format: UUID
+                stakeholderIds:
+                  type: array
+                  items: 
+                    type: string
+                    format: UUID
+                organizationIds:
+                  type: array
+                  items: 
+                    type: string
+                    format: UUID
+                businessAreaIds:
+                  type: array
+                  items: 
+                    type: string
+                    format: UUID
+                location1:
+                  type: array
+                  items: 
+                    type: string
+                    format: UUID
+                location2:
+                  type: array
+                  items: 
+                    type: string
+                    format: UUID
+                location3:
+                  type: array
+                  items: 
+                    type: string
+                    format: UUID
+                subBusinessAreaIds:
+                  type: array
+                  items: 
+                    type: string
+                    format: UUID
+                level:
+                  type: string  
+      responses:
+        '200':
+          description: "Response contains stakeholder group information\n"
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  dataByStakeholder:
+                  - stakeHolderId: 9F918B27-BAA2-45D6-A5CB-06E063ACE1C8
+                    stakeHolderName: EU LC
+                    influenceLevel: 1
+                    estimateNumberOfEmployees: "[101-500]"
+                    stakeHolderAverage: 1.2333333333333334
+                    stakeHolderAttentionScore: 1.2333333333333334
+                    changeImpactLevel: Low
+                    averageCategoryScore:
+                      peopleAvg: 0
+                      technologyAvg: 0
+                      processAvg: 0
+                      personaId:
+                      personaDetail:
+                  - stakeHolderId: 7179740E-DCD0-4CAD-9791-029C03752508
+                    stakeHolderName: Controllership - (Sending Entity)
+                    influenceLevel: 2
+                    estimateNumberOfEmployees: "[101-500]"
+                    stakeHolderAverage: 1
+                    stakeHolderAttentionScore: 2
+                    changeImpactLevel: Low
+                    averageCategoryScore:
+                      peopleAvg: 1
+                      technologyAvg: 1
+                      processAvg: 1
+                      personaId: 7179740E-DCD0-4CAD-9791-029C03752508
+                      personaDetail: Persona Details
+                  dataByPersona:
+                  - personaName: Persona Name
+                    influence: High
+                    impact: Low
+                    personaAverage: '1.24'
+                    personaAttentionScore: 3.7199999999999998
+                    averageCategoryScore:
+                      peopleAvg: '0.00'
+                      technologyAvg: '0.00'
+                      processAvg: '0.00'
+                    estimateNumberOfEmployees: "[101-500]"
+                  - personaName: Persona Name 2
+                    influence: High
+                    impact: Low
+                    personaAverage: '1.24'
+                    personaAttentionScore: 3.7199999999999998
+                    averageCategoryScore:
+                      peopleAvg: '0.00'
+                      technologyAvg: '0.00'
+                      processAvg: '0.00'
+                    estimateNumberOfEmployees: "[101-500]"
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      dataByStakeholder:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            stakeHolderId:
+                              type: string
+                            stakeHolderName:
+                              type: string
+                            influenceLevel:
+                              type: integer
+                            estimateNumberOfEmployees:
+                              type: string
+                            stakeHolderAverage:
+                              type: integer
+                            stakeHolderAttentionScore:
+                              type: integer
+                            changeImpactLevel:
+                              type: string
+                            averageCategoryScore:
+                              type: object
+                              properties:
+                                peopleAvg:
+                                  type: integer
+                                technologyAvg:
+                                  type: integer
+                                processAvg:
+                                  type: integer
+                                personaId:
+                                  type: string
+                                personaDetail:
+                                  type: string
+                      dataByPersona:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            personaName:
+                              type: string
+                            influence:
+                              type: string
+                            impact:
+                              type: string
+                            personaAverage:
+                              type: string
+                            personaAttentionScore:
+                              type: number
+                            averageCategoryScore:
+                              type: object
+                              properties:
+                                peopleAvg:
+                                  type: string
+                                technologyAvg:
+                                  type: string
+                                processAvg:
+                                  type: string
+                              required:
+                              - peopleAvg
+                              - technologyAvg
+                              - processAvg
+                            estimateNumberOfEmployees:
+                              type: string
+        '400':
+          $ref: "#/components/responses/bad-request"
+        '401':
+          $ref: "#/components/responses/unauthorized"
+        '403':
+          $ref: "#/components/responses/forbidden"
+        '500':
+          $ref: "#/components/responses/server-error"

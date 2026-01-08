@@ -1,0 +1,6 @@
+paths:
+  /v1/BusinessProcessHierarchy/bulk-upload:
+    post:
+      responses:
+        '200':
+          description: Not Yet Implemented

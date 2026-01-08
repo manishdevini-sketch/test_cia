@@ -1,0 +1,69 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/components/*": ["components/*"],
+      "@/stories/*": ["src/stories/*"],
+      "@/[programId]/*": ["src/app/(global)/cmp-my-programs/[programId]/*"],
+      "@/cmp-my-projects/*": ["src/app/(global)/cmp-my-programs/[programId]/cmp-my-projects/*"],
+      "@/change-impacts-analysis/*": [
+        "src/app/(global)/cmp-my-programs/[programId]/cmp-my-projects/[projectId]/change-impacts-analysis/*"
+      ],
+      "@/change-interventions/*": [
+        "src/app/(global)/cmp-my-programs/[programId]/cmp-my-projects/[projectId]/change-interventions/*"
+      ],
+      "@/change-impact-detail/*": [
+        "src/app/(global)/cmp-my-programs/[programId]/cmp-my-projects/[projectId]/change-impacts-analysis/change-impact-detail/*"
+      ],
+      "@/stakeholder-detail/*": [
+        "src/app/(global)/cmp-my-programs/[programId]/cmp-my-projects/[projectId]/stakeholder-analysis/stakeholder-detail/*"
+      ],
+      "@/[projectId]/*": [
+        "src/app/(global)/cmp-my-programs/[programId]/cmp-my-projects/[projectId]/*"
+      ],
+      "@/cmp-my-programs/*": ["src/app/(global)/cmp-my-programs/*"],
+      "@/create-new-project/*": [
+        "src/app/(global)/cmp-my-programs/[programId]/create-new-project/*"
+      ],
+      "@/project-form/*": [
+        "src/app/(global)/cmp-my-programs/[programId]/cmp-my-projects/ProjectForm/*"
+      ],
+      "@/workstream-form/*": [
+        "src/app/(global)/cmp-my-programs/[programId]/cmp-my-projects/(project-form)/WorkstreamForm/*"
+      ],
+      "@/phase-form/*": [
+        "src/app/(global)/cmp-my-programs/[programId]/cmp-my-projects/(project-form)/PhaseForm/*"
+      ],
+      "@/cmp-login/*": ["src/app/cmp-login/*"],
+      "@/app/*": ["src/app/*"],
+      "@/config": ["./config"]
+    },
+    "target": "esnext",
+    "lib": ["es6", "dom"],
+    "strict": true,
+    "noEmit": true,
+    "allowJs": true,
+    "jsx": "preserve",
+    "module": "esnext",
+    "incremental": true,
+    "skipLibCheck": true,
+    "noImplicitAny": false,
+    "noImplicitThis": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "strictNullChecks": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "node",
+    "noFallthroughCasesInSwitch": true,
+    "useUnknownInCatchVariables": false,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "exclude": ["node_modules"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "__tests__/**/*.js"]
+}

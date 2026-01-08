@@ -1,0 +1,189 @@
+paths:
+  /v5/summary:
+    post:
+      description: |
+        
+        This API will be used to get summary of each stakeholder
+
+        **Change Log**
+        <details>
+            <summary>**04/02/2025 - US31432 Implement new logic (Normalization method for Stakeholder and Persona Impact Scores) **</summary>
+
+            | Date       | Description                                                      | Changes                                              |
+            | ---------- | -----------------------------------------------------------------|------------------------------------------------------|
+            | 04/02/2025 | US31432     | Implemented new logic for calculating impact scores |
+
+        </details>
+        <details>
+            <summary>**10/09/2024 - US25836 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                              |
+            | ---------- | -----------------------------------------------------------------|------------------------------------------------------|
+            | 10/09/2024 | Made changes for joi validation to restrict various patterns     | Implemented custom joi validation from common library|
+
+        </details>
+        <details>
+          <summary>**12/07/2024 - AdhocTask 20354 percentage dataType Changes**</summary>
+
+          | Date       | Description                                     | Changes                                          |
+          | ---------- | ------------------------------------------------| ------------------------------------------------ |
+          | 12/07/2024 | AdhocTask 20354 percentage dataType Changes     | Updated the percentage type string to number     |
+
+        </details>
+        <details>
+          <summary>**23/05/2024 - US16232 key consistency changes**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 23/05/2024 | US16232 key consistency changes     | Updated key name of request parameters: <br>  - `workstreams` -> `workstreamIds` <br> - `stakeholders` -> `level04Ids` <br> - `location1` -> `location1Ids` <br> - `location2` -> `location2Ids` <br> - `location3` -> `location3Ids` <br> - `bph1` -> `businessProcessLevel1Ids` <br> - `bph2` -> `businessProcessLevel2Ids` <br> - `bph3` -> `businessProcessLevel3Ids` |
+
+        </details>
+        <details>
+          <summary>**25/10/2024 - US26874 **</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 25/10/2024 | US26874 Implement Multi-Level Filtering and ID Columns for Program & Project-Level Graphs - CI summary graph     | added new keys in request body: <br>  - `level01Ids`  <br> - `level02Ids` <br> - `level03Ids` <br> |
+
+        </details>
+        <details>
+          <summary>**21/11/2024 - US27628 **</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 25/10/2024 | US27628 Implement Multi-Level view relevant filters and subcategories for Program & Project-Level Graphs - CI summary graph | added new keys in request body: <br>  - `Category`  <br> - `Organization` <br> - `Personas` <br> |
+        
+           <summary>**20/02/2025 - US 33101 **</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 20/02/2025 | US33101 Replaced Sequelize with MSSQL | added new keys in request body: <br>  - `Category`  <br> - `Organization` <br> - `Personas` <br> |
+        </details>
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids:
+                  type: string
+                  format: uuid
+                  description: This can accept multiple ID comma separated [projectUid/programUid]
+                level:
+                  type: string
+                  enum:
+                    - PROJECT
+                    - PROGRAM
+                workstreamIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                level01Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                level02Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                level03Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                level04Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location1Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location2Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location3Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel1Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel2Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel3Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+              required:
+                - ids
+                - level
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      category:
+                        type: object                      
+                        properties:                        
+                          people:
+                            $ref: '#/components/schemas/peoplecategory'  
+                          process:
+                            $ref: '#/components/schemas/processcategory'
+                          technology:
+                            $ref: '#/components/schemas/technologycategory' 
+                      organization:
+                        type: object                      
+                        properties:                        
+                          level01:
+                            $ref: '#/components/schemas/level01organization'  
+                          level02:
+                            $ref: '#/components/schemas/level02organization'
+                          level03:
+                            $ref: '#/components/schemas/level03organization'
+                          level04:
+                            $ref: '#/components/schemas/level04organization'
+                      Personas:
+                        type: array                      
+                        items:                        
+                            $ref: '#/components/schemas/Personas'                                           
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          description: If unknown data provided in request body
+          content:
+            application/json:
+              example:
+                success: false
+                error: Unknown data provided
+        '500':
+          $ref: '#/components/responses/server-error'

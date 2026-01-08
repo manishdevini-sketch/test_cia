@@ -1,0 +1,14 @@
+{
+	"servers": {
+		"Costage_MCP": {
+			"type": "http",
+			"url": "https://codevapi-stage.accenture.com/codevagentmcp/cia/",
+			"headers": {
+				"Accept": "text/event-stream, application/json",
+				"Content-Type": "application/json",
+				"Auth-Enabled": "false"
+			}
+		}
+	},
+	"inputs": []
+}

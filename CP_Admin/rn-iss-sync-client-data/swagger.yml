@@ -1,0 +1,39 @@
+paths:
+  /v1/clientTrigger:
+    post:
+      security: 
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  enum:
+                    - Client Created
+                    - Client Updated
+                  type: string
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                        clientName:
+                          type: string
+                        clientUuid:
+                          type: string
+                          format: uuid
+                    required:
+                      - clientName
+                      - clientUuid                          
+      responses:
+          '200':
+            description: Triggers the ISS URL
+          '400':
+            $ref: '#/components/responses/bad-request'
+          '403':
+            $ref: '#/components/responses/forbidden'
+          '500':
+            $ref: '#/components/responses/server-error'

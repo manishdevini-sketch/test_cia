@@ -1,0 +1,27 @@
+# Continuous integration triggers.
+trigger:
+  - none
+
+parameters:
+  - name: image
+    displayName: Pool Image
+    default: 'ubuntu-latest'
+    values:
+      - windows-latest
+      - ubuntu-latest
+      - macOS-latest
+
+variables:
+  - group: npm-registry
+
+name: $(date:yyyyMMdd)$(rev:.r)
+
+extends:
+  template: azure-pipeline.build.shared.yaml
+  parameters:
+    image: ${{ parameters.image }}
+    buildSteps:
+      - template: azure-pipeline.install.template.yaml
+#      - template: azure-pipeline.openapi-schema.template.yaml
+#      - template: azure-pipeline.code-quality.template.yaml
+      - template: azure-pipeline.publish-artifact.template.yaml

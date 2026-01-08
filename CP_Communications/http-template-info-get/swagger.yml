@@ -1,0 +1,49 @@
+paths:
+  /v1/template-details:
+    get:
+      description: This API will be used to get comms template info
+      parameters:
+        - name: templateName
+          required: true
+          in: query
+          schema:
+            type: string
+            enum:
+              - Communications
+              - StakeholderGroup
+              - EmployeeInformation
+              - OrganizationsBusinessAreas
+              - Locations
+              - AccessManagement
+              - ChangeImpact
+      responses:
+        '200':
+          description: Last updated date of the template
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      updatedAt:
+                        type: string
+                        format: date-time
+                        description: YYYY-MM-DDTHH:mm:ss.sssz
+                    required:
+                      - updatedAt
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

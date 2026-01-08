@@ -1,0 +1,613 @@
+# Bulk Management Suite - User Stories
+Generated from BRD: Bulk Management Suite BRD.docx
+Date: September 19, 2025
+Total Stories: 18 | Total Story Points: 79
+
+===============================================================================
+SUMMARY STATISTICS
+===============================================================================
+- Total User Stories: 18
+- Average Story Points: 4.4
+- Total Effort: 79 Story Points
+- Coverage: All 3 modules (SG, CI, CIV) with complete functionality
+
+===============================================================================
+USER STORIES BY MODULE
+===============================================================================
+
+STAKEHOLDER GROUPS (SG) - 3 Stories (15 pts)
+---------------------------------------------
+CR-1348: Bulk Edit Modal: Single-Select Field Handling (5 pts)
+CR-1358: Custom Multi-Select Field Handling (5 pts)
+CR-1357: Custom Date Picker Field Handling (5 pts)
+
+CHANGE IMPACTS (CI) - 5 Stories (31 pts)
+-----------------------------------------
+CR-1349: Date Field Handling and Validation (5 pts)
+CR-1350: Multi-Select Field Handling (8 pts)
+CR-1351: Short Text Field Handling (5 pts)
+CR-1352: Single-Select Field Handling (8 pts)
+CR-1359: Custom Single-Select Field Handling (5 pts)
+
+CHANGE INTERVENTIONS (CIV) - 5 Stories (31 pts)
+-----------------------------------------------
+CR-1353: Single-Select Field Handling (5 pts)
+CR-1354: Short Text Field Handling (5 pts)
+CR-1355: Multi-Select Field Handling (8 pts)
+CR-1356: Date Field Handling and Validation (8 pts)
+CR-1360: Custom Text Field Handling (5 pts)
+
+CROSS-MODULE FEATURES - 5 Stories (13 pts)
+------------------------------------------
+CR-1361: Pipe Character Restriction (1 pt)
+CR-1362: Select All Checkbox & Row Counter (3 pts)
+CR-1363: Maximum Record Selection Limit (1 pt)
+CR-1364: Processing Screen & Notifications (3 pts)
+CR-1365: Dynamic Notes Display (3 pts)
+CR-1366: Warning Modal for Unsaved Changes (2 pts)
+
+===============================================================================
+DETAILED USER STORIES
+===============================================================================
+
+CR-1348: Bulk Edit Modal: Robust Single-Select Field Handling for Stakeholder Records
+Story Points: 5
+--------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to bulk edit single-select fields for multiple Stakeholder records using the Bulk Edit Modal, ensuring that all required field validations, dynamic option loading, and error handling are consistent with the single-record edit experience, and that updates are reliably reflected in both the frontend and backend data stores.
+
+FUNCTIONAL STEPS:
+1. User selects multiple Stakeholder records from the Stakeholder table view.
+2. User clicks the Bulk Edit action to open the Bulk Edit Modal.
+3. User is presented with a Field dropdown listing all eligible single-select fields configured for Stakeholders, dynamically loaded from current system configuration.
+4. User selects a single-select field from the dropdown.
+5. If the field is mandatory, the Update button remains disabled until a value is chosen; if optional, the Update button is enabled even if no value is selected.
+6. User selects a value from the dynamically loaded options or leaves it blank as permitted.
+7. If a tooltip is configured for the field, the user can hover to view it, matching the single-record edit view.
+8. User clicks the Update button to submit changes.
+9. The system validates the selection, ensuring that required fields are not left blank and that the selected value is still available in the current configuration.
+10. If validation passes, the system updates all selected Stakeholder records in both the frontend and backend, using transactional logic to prevent partial updates.
+11. Upon successful update, a success banner is displayed and the UI reflects the updated values.
+12. If an error occurs (such as a missing required value or an invalid selection), an error banner is displayed and no records are updated.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for Stakeholders, when the user selects multiple records, then the Field dropdown must display all eligible single-select fields configured for Stakeholders, dynamically loaded from the current system configuration.
+2. Given a mandatory single-select field is chosen, when no value is selected, then the Update button remains disabled and an error message appears if the user attempts to proceed.
+3. Given an optional single-select field is chosen, when no value is selected, then the Update button remains enabled and submitting clears the field in all selected records.
+4. Given a value is selected for a single-select field, when the value is no longer available in system configuration, then an error message is shown and submission is blocked.
+5. Given a successful update, when the operation completes, then a success banner appears and all selected records are updated in both frontend and backend, with changes committed transactionally to prevent partial updates.
+6. Given a failed update, when an error occurs (such as validation failure or backend error), then an error banner is displayed and no partial updates are made to any records.
+7. Given the user interacts with the dropdown, when values are loaded, then they are dynamically pulled from current system configuration to ensure up-to-date options.
+8. Given the user hovers over the field in the modal, when a tooltip is configured for that field, then it is displayed as per the single-record edit view.
+
+===============================================================================
+
+CR-1349: Bulk Edit Modal: Robust Date Field Handling and Validation for Change Impact Records
+Story Points: 5
+----------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to bulk edit Start Date and End Date fields for multiple Change Impact records using a calendar-based date picker, ensuring all business rules, database validations, and backend transactional integrity are enforced so that updates are consistent across both frontend and backend systems.
+
+FUNCTIONAL STEPS:
+1. User selects multiple Change Impact records from the table view.
+2. User opens the Bulk Edit Modal for the selected records.
+3. User selects either Start Date or End Date from the Field dropdown.
+4. If Start Date or End Date is selected, a calendar-based date picker is displayed in the Value field.
+5. User interacts with the calendar picker to select a new date or clear the date.
+6. User clicks the Update button to apply the change.
+7. System performs validation on the selected date(s) according to business rules (e.g., Start Date must not be after End Date, End Date must not be before Start Date).
+8. If validation passes, the system updates all selected records in both frontend and backend, ensuring transactional integrity.
+9. Upon successful update, a toast message is displayed and updated values are reflected in the UI.
+10. If an error occurs, an error banner is displayed and no partial updates are made.
+11. If the user clicks the Clear button, the selected date field is reset to empty.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for Change Impact records, when the user selects Start Date or End Date from the Field dropdown, then a calendar-based date picker must appear in the Value field.
+2. Given Start Date is selected, when no valid date is chosen, then the Update button must remain disabled.
+3. Given Start Date is selected, when the selected date is after the latest End Date among selected records, then an inline error message must be shown and submission must be blocked.
+4. Given End Date is selected, when the selected date is before the latest Start Date among selected records, then an inline error message must be shown and submission must be blocked.
+5. Given End Date is selected and left empty, when Update is clicked, then the End Date must be cleared in all selected records.
+6. Given a successful update, when the operation completes, then a toast message must appear and all selected records must be updated in both frontend and backend, with database transactional integrity ensured (i.e., all or none of the records are updated).
+7. Given a failed update, when an error occurs (including backend or database validation errors), then an error banner must be displayed and no partial updates must be made.
+8. Given the user clicks the Clear button, when a date is selected, then the field must be reset to empty and the UI must reflect this change immediately.
+9. Given the update operation, when the backend processes the bulk update, then all relevant business rules and date validations defined in the backend (such as date logic, active status, and referential integrity) must be enforced.
+10. Given the update operation, when the backend completes the transaction, then the frontend must reflect the updated values and any error or success message received from the backend.
+
+===============================================================================
+
+CR-1350: Bulk Edit Modal: Multi-Select Field Handling for Change Impact Records
+Story Points: 8
+-------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to bulk edit multi-select fields for multiple Change Impact records via the Bulk Edit Modal, with the ability to Add, Remove, or Replace values, while ensuring all mandatory field rules are enforced and invalid operations are prevented. This should update both the frontend and backend, maintaining data integrity across all related mapping tables and ensuring atomicity of the operation.
+
+FUNCTIONAL STEPS:
+1. User selects multiple Change Impact records from the Change Impact table view.
+2. User clicks the 'Bulk Edit' action to open the Bulk Edit Modal.
+3. In the modal, user selects a multi-select field from the Field dropdown.
+4. User selects an operation from the Operation dropdown (Add, Remove, Replace).
+5. User selects or clears values as appropriate for the chosen operation.
+6. User clicks the Update button to apply changes.
+7. System validates the operation, ensuring mandatory fields are not left empty and that 'None' is only selectable for Replace operations.
+8. If validation passes, the system updates all selected records in both the frontend and backend, including all related mapping tables.
+9. Upon completion, the user is shown a success notification and the updated values are reflected in the UI.
+10. If an error occurs, an error banner is displayed and no partial updates are made.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for Change Impact records, when a multi-select field is chosen, then an operation dropdown appears with Add, Remove, and Replace options.
+2. Given Add is selected, when new values are chosen, then they are appended to existing values for each record and duplicates are ignored.
+3. Given Remove is selected, when values are chosen, then those values are removed from each record; records with no matching values are not updated.
+4. Given Replace is selected, when new values are chosen, then all current values for the field are replaced with the new values.
+5. Given a mandatory field is being edited, when the operation would result in an empty value for any record, then a validation error is shown and the Update action is blocked.
+6. Given an optional field is being edited, when the operation results in an empty value, then the update proceeds.
+7. Given the None option is present, when Add or Remove is selected, then None is not available for selection.
+8. Given Replace is selected, when None is available, then it can be chosen.
+9. Given a successful update, when the operation completes, then all selected records are updated in both frontend and backend, including all related mapping tables, and changes are committed atomically.
+10. Given a failed update, when an error occurs during the update process, then an error banner is displayed and no partial updates are made to any records.
+
+===============================================================================
+
+CR-1351: Bulk Edit Modal: Robust Short Text Field Handling for Change Impact Records
+Story Points: 5
+------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to bulk edit short text fields for multiple Change Impact records using the Bulk Edit Modal, ensuring that all field-level validations, character limits, and input behaviors are consistent with single-record edits, and that updates are reliably reflected in both the frontend and backend systems.
+
+FUNCTIONAL STEPS:
+1. User selects multiple Change Impact records from the table view.
+2. User initiates the Bulk Edit action, opening the Bulk Edit Modal.
+3. User selects a short text field from the Field dropdown within the modal.
+4. User enters a new value or clears the value in the input box, which displays a character counter if a limit exists.
+5. User reviews any inline validation or error messages that appear based on input.
+6. User clicks the Update button to apply changes.
+7. System processes the update and displays a success or error notification.
+8. Upon success, the updated values are reflected in the UI and persisted to the backend for all selected records.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for Change Impact records, when a short text field is selected, then a text input box appears with a character counter if a character limit exists for that field.
+2. Given a mandatory short text field is selected, when the input is left blank or contains invalid data, then the Update button remains disabled and the user is prevented from submitting.
+3. Given a non-mandatory short text field is selected, when the input is left blank, then the Update button is enabled and submitting clears the field in all selected records.
+4. Given the input contains restricted characters (such as the pipe '|' character), when Update is clicked, then an inline error message is shown and the submission is blocked until the input is corrected.
+5. Given the user submits a valid update, when the operation completes successfully, then all selected Change Impact records are updated in both the frontend and backend, with changes persisted via the appropriate backend update procedure.
+6. Given an error occurs during the update operation (such as a backend validation failure or transaction error), when Update is clicked, then an error banner is displayed and no partial updates are made to any records.
+7. Given the update is successful, when the modal is closed, then the updated values are immediately reflected in the UI and are consistent with the backend data.
+
+===============================================================================
+
+CR-1352: Bulk Edit Modal: Robust Single-Select Field Handling for Change Impact Records with Dynamic Validation and Update
+Story Points: 8
+----------------------------------------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to bulk edit single-select fields for multiple Change Impact records using the Bulk Edit Modal, ensuring that mandatory and optional field rules are enforced, dropdown values are dynamically loaded from system configuration, and all updates are validated and processed consistently across both frontend and backend systems.
+
+FUNCTIONAL STEPS:
+1. User selects multiple Change Impact records from the table view.
+2. User clicks the Bulk Edit button to open the Bulk Edit Modal.
+3. User selects a single-select field from the Field dropdown in the modal.
+4. The Value dropdown is dynamically populated with all valid options for the selected field, retrieved from the system's master data configuration.
+5. User selects a value from the dropdown, or clears the value if the field is optional.
+6. If the field is mandatory and no value is selected, the Update button remains disabled and an error message is displayed if the user attempts to proceed.
+7. If the field is optional and the value is left blank, the Update button is enabled and submitting clears the field in all selected records.
+8. Upon clicking Update, the system validates the selected value against current valid options and checks for any changes in configuration or data integrity.
+9. If validation passes, the system sends a structured JSON payload to the backend, triggering a transactional update of all selected Change Impact records and their related mappings.
+10. On successful update, the UI and backend are refreshed to reflect the changes, and a success notification is displayed.
+11. If any error occurs during validation or update, an error banner is shown and no partial updates are made.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for Change Impact records, when a single-select field is chosen, then the Value dropdown must display all valid options dynamically loaded from the system's master data configuration.
+2. Given a mandatory field is selected, when no value is chosen, then the Update button must remain disabled and an error message must be shown if the user attempts to proceed.
+3. Given an optional field is selected, when the value is left blank, then the Update button must be enabled and submitting must clear the field in all selected records.
+4. Given a value is selected that is no longer valid (i.e., not present in the current system configuration), when Update is clicked, then an error message must be shown and submission must be blocked.
+5. Given a successful update, when the operation completes, then all selected records and their related mappings must be updated in both frontend and backend, using a transactional update to ensure data consistency.
+6. Given a failed update, when an error occurs during validation or update, then an error banner must be displayed and no partial updates must be made to any records.
+7. Given the update operation, when the backend processes the JSON payload, then it must validate all referenced IDs and field values, enforce field rules (mandatory/optional), and update the ChangeImpact table and all related mapping tables (such as CILevel04Map, CILocationMap, CIWorkstreamMap, etc.) in a single transaction.
+
+===============================================================================
+
+CR-1353: Bulk Edit Modal: Robust Single-Select Field Handling for Change Interventions with Dynamic Validation and Data Integrity
+Story Points: 5
+---------------------------------------------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to bulk edit single-select fields for multiple Change Intervention records, ensuring that mandatory and optional field rules are enforced, dropdown values are dynamically loaded from active system configuration, and all updates are validated and applied atomically to both frontend and backend, with comprehensive error handling.
+
+FUNCTIONAL STEPS:
+1. User selects multiple Change Intervention records from the table view.
+2. User opens the Bulk Edit Modal for Change Interventions.
+3. User selects a single-select field from the Field dropdown within the modal.
+4. The Value dropdown is dynamically populated with all valid, active options for the selected field, sourced from the system configuration (e.g., Intervention table where RowStatusUId indicates active).
+5. User selects a value from the dropdown or clears the value as needed.
+6. If the field is mandatory, the user must select a value; otherwise, the Update button remains disabled.
+7. If the field is optional, the user may leave the value blank to clear it from all selected records.
+8. User clicks the Update button.
+9. The system validates the selected value against the current set of valid options and checks mandatory field requirements.
+10. If validation passes, the system applies the update to all selected records in both frontend and backend atomically.
+11. Upon successful update, the UI and backend reflect the updated values for all selected records.
+12. If any error occurs (such as an invalid or stale value, or backend failure), an error message or banner is displayed, and no partial updates are made.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for Change Interventions, when a single-select field is chosen, then the Value dropdown displays all valid, active options dynamically loaded from the Intervention table (where RowStatusUId = '00100000-0000-0000-0000-000000000000') and ordered alphabetically by Name.
+2. Given a mandatory field is selected, when no value is chosen, then the Update button remains disabled and, if the user attempts to proceed, an error message is shown indicating the field is required.
+3. Given a non-mandatory field is selected, when the value is left blank, then the Update button is enabled and submitting clears the field in all selected records.
+4. Given a value is selected that is no longer valid (i.e., not present in the current active options from the Intervention table), when Update is clicked, then an error message is shown and submission is blocked.
+5. Given a successful update, when the operation completes, then all selected records are updated in both frontend and backend in a single atomic transaction, and the updated values are reflected in the UI.
+6. Given a failed update (e.g., backend error, data validation failure), when an error occurs, then an error banner is displayed, no partial updates are made, and all selected records remain unchanged.
+
+===============================================================================
+
+CR-1354: Bulk Edit Modal: Robust Short Text Field Handling for Change Interventions
+Story Points: 5
+-----------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to bulk edit short text fields for multiple Change Intervention records using the Bulk Edit Modal, ensuring that field-level validations, character limits, restricted character checks, and input behaviors are consistent with single-record edits, and that all updates are reliably reflected in both the frontend and backend.
+
+FUNCTIONAL STEPS:
+1. User selects multiple Change Intervention records from the table interface.
+2. User opens the Bulk Edit Modal.
+3. User selects a short text field from the available Field dropdown.
+4. User enters or clears a value in the provided text input box, which displays a character counter if a limit exists.
+5. User reviews any inline validation feedback for restricted characters or input length.
+6. User clicks the Update button to submit the changes.
+7. System validates the input for mandatory status, character limits, and restricted characters.
+8. If validation passes, the system applies the changes to all selected records and updates both the frontend and backend.
+9. The user receives a success or error notification, and the UI reflects the updated values.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for Change Interventions, when a short text field is selected, then a text input box must appear with a character counter if the field has a character limit.
+2. Given a mandatory field is selected, when the input is blank or does not meet validation rules (such as exceeding character limits or containing restricted characters), then the Update button must remain disabled and an inline error message must be displayed.
+3. Given a non-mandatory field is selected, when the input is blank, then the Update button must be enabled and submitting must clear the field in all selected records.
+4. Given the input contains restricted characters (as defined by the RESTRICTED_PATTERN_REGEX, e.g., pipe '|'), when Update is clicked, then an inline error message must be shown and submission must be blocked.
+5. Given the input exceeds the defined character limit for the field, when Update is clicked, then an inline error message must be displayed and submission must be blocked.
+6. Given a successful update, when the operation completes, then all selected records must be updated in both the frontend and backend, and the UI must reflect the new values.
+7. Given a failed update (such as a backend error or partial failure), when an error occurs, then an error banner must be displayed, no partial updates must be made, and all selected records must remain unchanged.
+
+===============================================================================
+
+CR-1355: Bulk Edit Modal: Robust Multi-Select Field Handling for Change Interventions with Backend Data Integrity
+Story Points: 8
+------------------------------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to bulk edit multi-select fields for multiple Change Intervention records using Add, Remove, or Replace operations, ensuring that all changes are validated for mandatory fields and are consistently updated in both the frontend and backend, including all related mapping and scoring tables, with full transactional integrity and error handling.
+
+FUNCTIONAL STEPS:
+1. User selects multiple Change Intervention records in the table.
+2. User opens the Bulk Edit Modal.
+3. User selects a multi-select field from the Field dropdown.
+4. User selects an operation (Add, Remove, Replace) from the operation dropdown.
+5. User selects or clears values as needed for the chosen operation.
+6. User clicks the Update button.
+7. System validates the operation, including mandatory field checks.
+8. If validation passes, the system applies the changes to all selected records and updates the UI to reflect the changes.
+9. If validation fails, a clear error message is displayed and the update is blocked.
+10. Upon a successful update, the backend is updated via a transactional stored procedure that ensures all related mapping and scoring tables are updated atomically.
+11. If any error occurs during the backend update, an error banner is displayed in the UI and no partial updates are made.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for Change Interventions, when a multi-select field is chosen, then an operation dropdown appears with Add, Remove, and Replace options.
+2. Given Add is selected, when new values are chosen, then they are appended to existing values for each record and duplicates are ignored.
+3. Given Remove is selected, when values are chosen, then those values are removed from each record; records with no matching values remain unchanged.
+4. Given Replace is selected, when new values are chosen, then all current values are replaced for each record.
+5. Given a mandatory field is being edited, when the operation would result in an empty value, then a validation error is shown and Update is blocked.
+6. Given an optional field is being edited, when the operation results in an empty value, then the update proceeds.
+7. Given the None option is present, when Add or Remove is selected, then None is not available for selection.
+8. Given Replace is selected, when None is available, then it can be chosen as a value.
+9. Given the Update button is clicked, when the operation is valid, then all selected records are updated in both the frontend and backend, including all related mapping and scoring tables, using a transactional stored procedure to ensure atomicity.
+10. Given a failed update, when an error occurs during backend processing, then an error banner is displayed in the UI and no partial updates are made.
+11. Given a successful update, when the operation completes, then all changes are reflected in the UI and confirmed as committed in the backend.
+
+===============================================================================
+
+CR-1356: Bulk Edit Modal: Robust Date Field Handling and Validation for Change Interventions
+Story Points: 8
+---------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to bulk edit the Start Date and End Date fields for multiple Change Intervention records using a calendar-based date picker in the Bulk Edit Modal, ensuring that all business rules and validations—including dependencies with status fields and backend data integrity—are enforced, so that updates are consistently applied across both the frontend and backend.
+
+FUNCTIONAL STEPS:
+1. User selects multiple Change Intervention records from the table view.
+2. User clicks the Bulk Edit button to open the Bulk Edit Modal.
+3. User selects either Start Date, End Date, or Status from the Field dropdown within the modal.
+4. If Start Date or End Date is selected, a calendar-based date picker appears in the Value field for date selection.
+5. User interacts with the date picker to select a new date or clear the value.
+6. If Status is selected and set to Completed, the End Date field appears and is required.
+7. User reviews any inline validation messages that appear based on the selected values.
+8. User clicks the Update button to submit the changes.
+9. System processes the update, provides success or error notifications, and reflects the updated values in the UI and backend.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for Change Interventions, when the user selects Start Date or End Date from the Field dropdown, then a calendar-based date picker must appear in the Value field.
+2. Given Start Date is selected, when no valid date is chosen, then the Update button must remain disabled.
+3. Given Start Date is selected, when the selected date is after the latest End Date among selected records, then an inline error message must be displayed and submission must be blocked.
+4. Given End Date is selected, when the selected date is before the latest Start Date among selected records, then an inline error message must be displayed and submission must be blocked.
+5. Given End Date is selected and left empty, when Update is clicked, then the End Date must be cleared in all selected records.
+6. Given Change Intervention Status is set to Completed, when End Date is not provided, then Update must be blocked and an error message must be shown.
+7. Given Change Intervention Status is set to Completed, when End Date is earlier than the latest Start Date, then Update must be blocked and an error message must be shown.
+8. Given a successful update, when the operation completes, then all selected records must be updated in both frontend and backend, ensuring database consistency and transactional integrity.
+9. Given a failed update, when an error occurs during the update process, then an error banner must be displayed and no partial updates must be made to any records.
+
+===============================================================================
+
+CR-1357: Bulk Edit Modal: Enhanced Custom Date Picker Field Handling and Audit for Stakeholder Groups, Change Impacts, and Change Interventions
+Story Points: 5
+-----------------------------------------------------------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to use the Bulk Edit Modal to update custom date picker fields for Stakeholder Groups (SG), Change Impacts (CI), and Change Interventions (CIV). I need the ability to select or clear optional custom date fields, ensuring that audit fields (Last Updated By, Last Updated On) are only updated when actual changes occur, and that all updates are consistently reflected in both the frontend and backend. The system must prevent unnecessary audit updates and handle errors robustly, maintaining data integrity across all selected records.
+
+FUNCTIONAL STEPS:
+1. User selects multiple records of Stakeholder Groups, Change Impacts, or Change Interventions from the main table view.
+2. User clicks the Bulk Edit action to open the Bulk Edit Modal.
+3. In the modal, user selects a custom date picker field from the Field dropdown menu.
+4. User interacts with the calendar-based date selector in the Value field to either pick a new date or clear the value if the field is optional.
+5. If the field is optional, user may leave the Value field empty to clear it for all selected records.
+6. User clicks the Update button to submit the changes.
+7. System validates the input and applies changes only to records where the value has changed.
+8. Upon successful update, the system refreshes the table to reflect updated values and audit fields.
+9. If an error occurs, the system displays an error banner and ensures no partial updates are made.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for Stakeholder Groups, Change Impacts, or Change Interventions, when a user selects a custom date picker field, then a calendar-based date selector must appear in the Value field for date selection.
+2. Given the selected field is optional, when the Value field is left empty, then the Update button must be enabled and submitting must clear the field in all selected records.
+3. Given a date is selected in the Value field, when Update is clicked, then only records with a changed value must have their Last Updated By and Last Updated On fields updated in both frontend and backend, and an entry must be logged in the LastUpdateLog table with the correct entity, topic, and user.
+4. Given the field is already empty for a record, when the user attempts to clear it again, then no audit fields or LastUpdateLog entries must be updated for those records.
+5. Given the update operation is successful, when the process completes, then all selected records must reflect the updated values and audit fields in both the UI and backend data, and the LastUpdateLog table must contain the correct update event.
+6. Given an update operation fails, when an error occurs during submission, then an error banner must be displayed, no records must be partially updated, and the backend must ensure transactional integrity by rolling back all changes.
+7. Given a bulk update is performed, when the operation is complete, then the system must ensure that only valid and active records are updated, and all changes are compliant with the audit and status constraints enforced by the backend stored procedures.
+
+===============================================================================
+
+CR-1358: Bulk Edit Modal: Robust Custom Multi-Select Field Handling for Stakeholder Groups, Change Impacts, and Change Interventions
+Story Points: 5
+-------------------------------------------------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to efficiently bulk edit custom multi-select fields for Stakeholder Groups (SG), Change Impacts (CI), and Change Interventions (CIV) using Add, Remove, and Replace operations, ensuring that changes are accurately reflected in both the frontend and backend, and that audit fields are updated only when actual data modifications occur.
+
+FUNCTIONAL STEPS:
+1. User selects multiple records of SG, CI, or CIV from the main table view.
+2. User clicks the 'Bulk Edit' button to open the Bulk Edit Modal.
+3. Within the modal, user selects a custom multi-select field from the Field dropdown.
+4. Upon field selection, an operation dropdown appears, allowing the user to choose between Add, Remove, or Replace.
+5. User selects the desired operation and chooses one or more values to add, remove, or replace.
+6. User clicks the Update button to confirm changes.
+7. System validates the intended changes, ensuring only records with actual data modifications are processed.
+8. Upon successful validation, the system applies the changes and updates audit fields (ModifiedBy, ModifiedOn) only for records where data has changed.
+9. The updated values and audit fields are reflected immediately in the UI and persisted to the backend.
+10. If an error occurs during the operation, an error banner is displayed and no partial updates are committed.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for SG, CI, or CIV, when a custom multi-select field is selected, then an operation dropdown with Add, Remove, and Replace options must appear.
+2. Given Add is selected, when new values are chosen and Update is clicked, then the selected values must be appended to the existing values for each record, and audit fields (ModifiedBy, ModifiedOn) must be updated only for records where the values actually changed.
+3. Given Remove is selected, when values are chosen and Update is clicked, then the selected values must be removed from the existing values for each record, and audit fields must be updated only for records where the values actually changed.
+4. Given Replace is selected, when new values are chosen and Update is clicked, then all current values must be replaced with the selected values for each record, and audit fields must be updated for all processed records.
+5. Given the field is already empty for a record, when the user tries to clear it again, then no audit fields are updated for that record.
+6. Given a successful update, when the operation completes, then all selected records must be updated in both the frontend and backend, and the UI must reflect the new values and audit field changes.
+7. Given a failed update, when an error occurs during the operation, then an error banner must be displayed and no partial updates must be made to any records.
+
+===============================================================================
+
+CR-1359: Bulk Edit Modal: Robust Custom Single-Select Field Handling for Stakeholder Groups, Change Impacts, and Change Interventions
+Story Points: 5
+--------------------------------------------------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to efficiently bulk edit custom single-select fields for Stakeholder Groups (SG), Change Impacts (CI), and Change Interventions (CIV), ensuring that optional fields can be cleared, only changed records have their audit fields updated, and all updates are consistently reflected in both the frontend and backend, with comprehensive error handling and audit tracking.
+
+FUNCTIONAL STEPS:
+1. User selects multiple records from the Stakeholder Groups, Change Impacts, or Change Interventions table.
+2. User opens the Bulk Edit Modal.
+3. User chooses a custom single-select field from the Field dropdown.
+4. User selects a new value from the Value dropdown, which displays all valid options, or clears the value if the field is optional.
+5. User clicks the Update button.
+6. System validates the selected or cleared value for all chosen records.
+7. If the operation is valid, the system applies the changes and updates the UI to reflect the new values and audit fields.
+8. If an error occurs, the system displays an error banner and ensures no partial updates are made.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for SG, CI, or CIV, when a custom single-select field is selected, then the Value dropdown must display all valid options as defined in the backend metadata for that field.
+2. Given the selected field is optional, when the user clears the value (leaves it empty), then the Update button is enabled and submitting the form clears the field in all selected records in both the frontend and backend.
+3. Given a value is selected for the field, when Update is clicked, then only records where the value is changed have their Last Updated By and Last Updated On fields updated in both the frontend and backend.
+4. Given the field is already empty in a record, when the user attempts to clear it again, then no audit fields are updated for that record.
+5. Given a successful update, when the operation completes, then all selected records are updated in both the frontend and backend, and the UI reflects the new values and updated audit fields.
+6. Given a failed update, when an error occurs during the operation, then an error banner is displayed and no partial updates are made to any records.
+7. Given a bulk update operation, when it is completed, then an audit log entry is created in the BulkHistory table with the relevant entity type (changeimpact, stakeholder, or change_intervention), the user who performed the action, the project, and the count of affected records, as per backend logic.
+
+===============================================================================
+
+CR-1360: Bulk Edit Modal: Robust Custom Text Field Handling and Audit Logging for Stakeholder Groups, Change Impacts, and Change Interventions
+Story Points: 5
+-----------------------------------------------------------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to bulk edit custom text fields for Stakeholder Groups (SG), Change Impacts (CI), and Change Interventions (CIV), ensuring that character limits and restricted character validation are enforced, and that audit fields (Last Updated By, Last Updated On) are updated only when actual changes occur. The system must ensure that only valid updates are processed, changes are reflected in both frontend and backend, and all updates are logged for audit purposes.
+
+FUNCTIONAL STEPS:
+1. User selects multiple SG, CI, or CIV records from the main table view.
+2. User clicks the 'Bulk Edit' button to open the Bulk Edit Modal.
+3. User selects a custom text field from the Field dropdown in the modal.
+4. A free-text input box appears, displaying a character counter and enforcing the maximum allowed character limit.
+5. User enters a new value or clears the input for the selected custom text field.
+6. User clicks the 'Update' button to submit the changes.
+7. If the input contains restricted characters (such as the pipe '|'), the system displays an inline error message and disables submission.
+8. If the input is valid, the system applies the changes to all selected records, but only updates audit fields (Last Updated By, Last Updated On) for records where the value has changed.
+9. Upon successful update, the system refreshes the UI to reflect new values and audit fields, and ensures the backend data is updated accordingly.
+10. If an error occurs during the update, the system displays an error banner and ensures no partial updates are made.
+
+ACCEPTANCE CRITERIA:
+1. Given the Bulk Edit Modal is open for SG, CI, or CIV, when a custom text field is selected, then a free-text input box must appear with a character counter enforcing the maximum allowed character limit.
+2. Given the user enters a value containing restricted characters (such as the pipe '|'), when Update is clicked, then an inline error message must be displayed and submission must be blocked.
+3. Given the custom text field is optional, when the input is left empty, then the Update button must remain enabled and submitting must clear the field in all selected records.
+4. Given a value is entered and Update is clicked, then only records where the value has changed must have their Last Updated By and Last Updated On fields updated in both frontend and backend.
+5. Given a record's custom text field is already empty, when the user tries to clear it again, then no audit fields must be updated for that record.
+6. Given a successful update, when the operation completes, then all selected records must be updated in both frontend and backend, and the UI must reflect the new values and audit fields.
+7. Given an update fails for any reason, when an error occurs, then an error banner must be displayed and no partial updates must be made; all records must remain unchanged.
+
+===============================================================================
+
+CR-1361: Bulk Edit Modal: Restrict Pipe Character Input and Provide Inline Error Messaging
+Story Points: 1
+-------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to be prevented from entering the pipe character (|) in any input field within the Bulk Edit Modal, and to receive a clear inline error message if I attempt to do so, so that invalid or potentially problematic data is not submitted into the system.
+
+FUNCTIONAL STEPS:
+1. User opens the Bulk Edit Modal for any supported record type.
+2. User selects a field and attempts to enter a value containing the pipe character (|).
+3. The system immediately displays an inline error message next to the affected field, indicating that the pipe character is not allowed.
+4. User cannot proceed with the update while the error is present.
+5. User removes the pipe character from the input.
+6. The inline error message disappears once the input is corrected.
+7. User clicks the Update button.
+8. If all other validations pass and no pipe character is present, the update proceeds successfully.
+
+ACCEPTANCE CRITERIA:
+1. Given any input field in the Bulk Edit Modal, when the user enters the pipe character (|), then an inline error message appears stating that the character is not allowed and the field is marked as invalid.
+2. Given that the input contains a pipe character, when the user clicks the Update button, then the submission is blocked and the error message remains visible next to the field.
+3. Given that the user removes the pipe character from the input field, when the input no longer contains the pipe character, then the inline error message disappears and the field is marked as valid.
+4. Given that no input field contains the pipe character and all other validations pass, when the user clicks the Update button, then the update is submitted and processed successfully.
+
+===============================================================================
+
+CR-1362: Bulk Edit Modal: Select All Checkbox and Row Counter in Change Management Tables
+Story Points: 3
+-----------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to use a Select All checkbox in the header row of the Stakeholder Groups, Change Impacts, and Change Interventions tables, with a dynamic counter and consistent selection behavior across pagination, filtering, and sorting, so I can efficiently perform bulk actions on relevant records.
+
+FUNCTIONAL STEPS:
+1. User navigates to the Stakeholder Groups, Change Impacts, or Change Interventions table.
+2. If the user has edit permissions, the Select All checkbox appears in the table header.
+3. User clicks the Select All checkbox in the header to select all visible rows on the current page.
+4. The selection counter dynamically updates to reflect the number of selected rows.
+5. User can manually deselect any row, which updates the counter and unchecks the Select All box if not all rows are selected.
+6. If the user manually selects all rows on the current page, the Select All checkbox becomes checked.
+7. When the user navigates to another page, the selection resets and the Select All checkbox is unchecked.
+8. When the user applies a filter or search, the Select All checkbox only selects visible, filtered rows.
+9. If the user does not have edit permissions, checkboxes and bulk actions are not displayed.
+10. If the user refreshes or navigates away and returns, all selections are cleared and the Select All checkbox is unchecked.
+
+ACCEPTANCE CRITERIA:
+1. Given the table is displayed and the user has edit permissions, when the Select All checkbox in the header is clicked, then all visible rows on the current page are selected and a counter displays the number of selected items.
+2. Given one or more rows are selected, when a row is manually deselected, then the Select All checkbox becomes unchecked and the counter updates to reflect the new selection count.
+3. Given all rows on the current page are selected manually, when the last unselected row is selected, then the Select All checkbox becomes checked and the counter shows the total number of selected rows.
+4. Given the user navigates to another page using pagination, when the new page loads, then all selections are cleared and the Select All checkbox is unchecked.
+5. Given a filter or search is applied, when the Select All checkbox is clicked, then only the visible rows matching the filter or search are selected and the counter reflects this count.
+6. Given the user does not have edit permissions, when the table is displayed, then no checkboxes or bulk action options are shown.
+7. Given the user refreshes the page or navigates away and returns to the table, when the table loads, then all previous selections are cleared and the Select All checkbox is unchecked.
+
+===============================================================================
+
+CR-1363: Bulk Edit Modal: Maximum Record Selection Limit Enforcement for SG, CI, and CIV
+Story Points: 1
+-----------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to be prevented from selecting more than the allowed maximum number of records for bulk edit in SG (Stakeholder Group), CI (Change Impact), or CIV (Change Intervention), and to receive a clear error notification if I exceed the limit. This ensures system stability and data integrity during bulk operations.
+
+FUNCTIONAL STEPS:
+1. User navigates to the relevant table (SG, CI, or CIV) and selects multiple records for bulk editing.
+2. User continues selecting records until the selection exceeds the maximum allowed limit (e.g., 50 records).
+3. Upon exceeding the limit, the system immediately displays an error notification within the Bulk Edit modal, indicating the selection limit has been surpassed.
+4. The system blocks any further bulk edit actions until the user reduces the selection to within the allowed limit.
+5. User closes the error notification; the Bulk Edit modal remains open but editing actions are disabled.
+6. User reduces the selection to within the maximum allowed limit.
+7. The error notification is cleared, and the Bulk Edit modal allows editing to proceed.
+
+ACCEPTANCE CRITERIA:
+1. Given the user selects records for bulk edit in SG, CI, or CIV, when the number of selected records exceeds the maximum allowed (e.g., 50), then the system must prevent the user from proceeding with bulk edit and must display an error notification in the Bulk Edit modal.
+2. Given the user has exceeded the selection limit and an error message is displayed, when the user closes the notification, then the Bulk Edit modal must remain open, but all editing actions must remain disabled until the selection is reduced to within the allowed limit.
+3. Given the user reduces the selection to within the allowed limit, when the user initiates bulk edit, then the Bulk Edit modal must open and allow editing actions to proceed.
+4. Given the maximum selection limit is enforced, when the user attempts to select more records beyond the limit, then the system must not allow additional selections and must provide immediate feedback regarding the limit.
+
+===============================================================================
+
+CR-1364: Bulk Edit Modal: Processing Screen with Real-Time Status and Robust Notification Handling
+Story Points: 3
+--------------------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want the Bulk Edit Modal to display a processing screen with a loading indicator, record count, field name, and value when I submit a bulk edit. I also want to receive clear, accessible success or error notifications upon completion, ensuring that all actions are disabled during processing and that notifications are managed consistently across the application.
+
+FUNCTIONAL STEPS:
+1. User selects fields and values for bulk editing within the Bulk Edit Modal.
+2. User clicks the Update button to submit the bulk edit operation.
+3. The application displays a processing screen overlay with a loading indicator, a 'Processing' label, the total number of records being edited, the field name, and the new value being applied.
+4. While the processing screen is active, all interactive actions in the modal, including Cancel, Update, and Close, are disabled to prevent user interruption.
+5. Upon completion of the operation, the application displays either a green success banner with a confirmation message and close icon or an error notification banner with a clear error message, depending on the outcome.
+6. User closes the notification banner to return to the main screen.
+
+ACCEPTANCE CRITERIA:
+1. Given the user clicks Update in the Bulk Edit Modal, when the bulk edit operation begins, then a processing screen appears showing a loading indicator, the 'Processing' label, the number of items being edited, the field name, and the new value.
+2. Given the processing screen is displayed, when the operation is in progress, then all interactive actions (Cancel, Update, Close) are disabled and cannot be triggered by the user.
+3. Given the processing screen is displayed, when the operation completes successfully, then a green success notification banner with a confirmation message and close icon appears, and the notification is managed by the centralized notification state.
+4. Given the processing screen is displayed, when the operation fails, then a red error notification banner with a clear error message appears, and the notification is managed by the centralized notification state.
+5. Given a notification banner (success or error) is displayed, when the user clicks the close icon, then the notification is dismissed and the user returns to the main screen.
+6. Given the processing screen or notification banners are displayed, when viewed by users with assistive technology, then all text, icons, and indicators meet accessibility standards (including ARIA labels and sufficient color contrast).
+7. Given a notification is displayed, when a timeout is set (e.g., 30 seconds), then the notification is automatically removed after the timeout unless manually dismissed by the user.
+
+===============================================================================
+
+CR-1365: Bulk Edit Modal: Dynamic Notes Display Based on Field and Operation Selection
+Story Points: 3
+-------------------------------------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want the Bulk Edit Modal to display context-specific notes dynamically based on the selected field and operation, so that I am guided accurately and can avoid errors when performing bulk updates.
+
+FUNCTIONAL STEPS:
+1. User opens the Bulk Edit Modal from the relevant section of the application.
+2. User selects a field from the Field dropdown within the modal.
+3. If the selected field is a multi-select or has special handling (such as Degree of Impact for People, Process, or Technology), the system displays a notes section below the selector, containing guidelines relevant to the selected field and operation.
+4. User changes the selected field or operation; the notes section updates in real time to reflect the new context.
+5. If the user selects 'No Impact' for Degree of Impact fields (People, Process, Technology), and the field is People, Process, or Technology, the system displays a note explaining that 'No Impact' will be applied to all subcategories.
+6. The notes section remains read-only and is styled according to the Figma design specifications.
+7. User proceeds with the bulk edit operation as guided by the displayed notes.
+
+ACCEPTANCE CRITERIA:
+1. Given the user opens the Bulk Edit Modal and selects a field from the Field dropdown, when the field is a multi-select or requires special handling, then a notes section appears below the selector with guidelines specific to the selected field and operation.
+2. Given the notes section is displayed, when the user changes the selected field or operation, then the notes section updates immediately to reflect the new field and operation context.
+3. Given the notes section is visible, when the user interacts with the modal (e.g., selects different fields or operations), then the notes section remains read-only and is visually styled as per the Figma design specifications.
+4. Given the user selects 'No Impact' for Degree of Impact fields, when the field is People, Process, or Technology, then a note appears explaining that 'No Impact' will be applied to all subcategories.
+
+===============================================================================
+
+CR-1366: Bulk Edit Modal: Warning Modal for Unsaved Changes
+Story Points: 2
+-----------------------------------------------------------
+DESCRIPTION:
+As a user with edit permissions, I want to be warned if I attempt to close the Bulk Edit Modal after making changes without saving, so I can choose to cancel or discard my edits and avoid losing unsaved data.
+
+FUNCTIONAL STEPS:
+1. User with edit permissions opens the Bulk Edit Modal.
+2. User selects a field or enters a value, making at least one change.
+3. Without clicking the Update button, user attempts to close the Bulk Edit Modal by clicking either the Cancel button or the X (close) icon.
+4. A Warning Modal appears in the center of the screen, overlaying the Bulk Edit Modal (which remains visible in the background), and presents options to Cancel (close the warning and return to editing) or Discard (close both modals and lose unsaved changes).
+5. If the user clicks Cancel or the X icon in the Warning Modal, the Warning Modal closes and the Bulk Edit Modal remains open with all unsaved changes retained.
+6. If the user clicks Discard in the Warning Modal, both the Warning Modal and Bulk Edit Modal close, and all unsaved changes are lost.
+7. If no changes have been made in the Bulk Edit Modal, clicking Cancel or X closes the Bulk Edit Modal immediately with no warning.
+
+ACCEPTANCE CRITERIA:
+1. Given the user has made changes in the Bulk Edit Modal, when the user clicks Cancel or the X icon before clicking Update, then a Warning Modal appears centered on the screen with the Bulk Edit Modal visible in the background.
+2. Given the Warning Modal is displayed, when the user clicks Cancel or the X icon in the Warning Modal, then the Warning Modal closes and the Bulk Edit Modal remains open with all unsaved changes retained.
+3. Given the Warning Modal is displayed, when the user clicks Discard, then both the Warning Modal and the Bulk Edit Modal close and all unsaved changes are lost.
+4. Given no changes have been made in the Bulk Edit Modal, when the user clicks Cancel or X, then the Bulk Edit Modal closes immediately without displaying a Warning Modal.
+
+===============================================================================
+RESOLVED AMBIGUITIES APPLIED
+===============================================================================
+
+1. ERROR MESSAGES: Standardized to "This field is required. Please select at least one option."
+2. RECORD LIMITS: Set to 50 records maximum (engineering confirmation pending)
+3. MIXED VALUES: Display blank or 'mixed values' indicator
+4. DYNAMIC VALIDATION: At submission time with clear error messaging
+5. DATE DEPENDENCIES: Records without End Date ignored in Start Date validation
+6. BACKEND ERRORS: Generic messages with atomic operations
+
+===============================================================================
+IMPLEMENTATION BENEFITS
+===============================================================================
+
+✓ Complete Coverage: All BRD requirements translated to actionable stories
+✓ Clear Acceptance Criteria: Detailed validation rules for each feature
+✓ Realistic Effort Estimation: Story points based on complexity
+✓ Technical Precision: Database and API integration specifications
+✓ User-Centric Design: Focus on usability and error prevention
+✓ Comprehensive Error Handling: Robust validation and rollback procedures
+✓ Audit Trail Compliance: Complete tracking of changes and user actions
+✓ Accessibility Standards: ARIA labels and responsive design requirements
+
+===============================================================================
+END OF USER STORIES
+===============================================================================

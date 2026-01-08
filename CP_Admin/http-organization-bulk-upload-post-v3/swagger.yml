@@ -1,0 +1,50 @@
+paths:
+  /v3/organization/bulk-upload:
+    post:
+      description: |
+        This API will be used to upload organization (Level 1, 2 & 3) data
+        
+        **Change Log**
+        <details>
+            <summary>**10/12/2024 - Created new version of endpoint for soft delete **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 10/12/2024 | Made changes for soft delete                                     | Implemented soft delete in this version             |
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extension that exist in the blob storage
+                clientId:
+                  type: string
+                  description: Accept guid of clientId
+                  format: uuid
+                fileProcessingDetailId:
+                  type: string
+                  description: Accept guid of fileProcessingDetailId
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+      responses:
+        '200':
+          $ref: '#/components/responses/bulkupload-success'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/file-not-found'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'
+        '500':
+          $ref: '#/components/responses/server-error'

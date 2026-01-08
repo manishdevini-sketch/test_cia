@@ -1,0 +1,118 @@
+paths:
+  /v1/programs-projects-details:
+    get:
+      description: This API will fetch programs projects details
+      parameters:
+        - in: query
+          name: clientId
+          description: 'It should be clientId'
+          schema:
+            type: string
+            format: uuid
+          required: true
+      responses:
+        '200':
+          description: 'Returns programs projects details'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                 - success
+                 - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        title:
+                          type: string
+                        description:
+                          type: string
+                        createdOn:
+                          type: string
+                          format: date-time
+                        modifiedOn:
+                          type: string
+                          format: date-time
+                        status:
+                          type: string
+                        percentCompleted:
+                          type: number
+                        ciCount:
+                          type: number
+                        commsCount:
+                          type: number
+                        sgCount:
+                          type: number  
+                        totalProject:
+                          type: number      
+                        projects:
+                          type: array
+                          nullable: true
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                type: string
+                                format: uuid
+                              title:
+                                type: string
+                              status:
+                                type: string  
+                              createdOn:
+                                type: string
+                                format: date-time
+                              modifiedOn:
+                                type: string
+                                format: date-time
+                              description:
+                                type: string
+                              percentCompleted:
+                                type: number
+                              ciCount:
+                                type: number
+                              commsCount:
+                                type: number  
+                              sgCount:
+                                type: number
+                            required:
+                            - id
+                            - title
+                            - createdOn
+                            - modifiedOn
+                            - status
+                            - percentCompleted
+                            - ciCount
+                            - commsCount
+                            - sgCount
+                            - description
+                      required:
+                      - id
+                      - title
+                      - description
+                      - createdOn
+                      - modifiedOn
+                      - status
+                      - percentCompleted
+                      - ciCount
+                      - commsCount
+                      - sgCount
+                      - totalProject
+                      - projects       
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

@@ -1,0 +1,19 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Image Component should match snapshot 1`] = `
+<DocumentFragment>
+  <span
+    class="MuiBox-root css-slk69f"
+  >
+    <span
+      class="wrapper lazy-load-image-background blur"
+      style="background-image: url(/assets/placeholder.svg); background-size: 100% 100%; color: transparent; display: inline-block;"
+    >
+      <img
+        alt="test image"
+        class="MuiBox-root css-6jrdpz"
+      />
+    </span>
+  </span>
+</DocumentFragment>
+`;

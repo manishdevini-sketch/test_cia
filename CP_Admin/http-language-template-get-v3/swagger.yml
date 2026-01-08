@@ -1,0 +1,67 @@
+paths:
+  /v3/language-template:
+    get:
+      description: |
+        TThis API will be used to get template of language
+        
+        **Change Log**
+        <details>
+          <summary>**16/12/2024 - US: 28644 Added status column in template**</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------------- | ------------------------------------------------ |
+          | 16/12/2024 | Added status column in template   | Added status column in API to maintain consistency with Template |
+
+        </details>
+      parameters:
+        - name: clientId
+          in: query
+          description: clientId should be a client UUID
+          required: true
+          schema:
+            type: 'string'
+            format: 'uuid'
+        - name: queryType
+          in: query
+          description: queryType should be raw or excel. Default is raw
+          required: false
+          schema:
+            type: 'string'
+            enum:
+              - raw
+              - excel
+            default: raw
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    nullable: true
+                    items:
+                      properties:
+                        languageName:
+                          type: string
+                      required:
+                        - languageName
+                required:
+                  - success
+                  - data
+            application/vnd.ms-excel:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

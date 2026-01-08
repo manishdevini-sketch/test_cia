@@ -1,0 +1,60 @@
+paths:
+  /v1/bulk-upload:
+    post:
+      deprecated: true
+      description: This API will be used to upload organization (Level 1, 2 & 3) data
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extension that exist in the blob storage
+                clientId:
+                  type: string
+                  description: Accept guid of clientId
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+      responses:
+        '200':
+          description: |-
+            1. If validation is success & data is inserted
+            2. If validation fails
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+                    nullable: true
+                required:
+                  - success
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: If file not found on blob
+          content:
+            application/json:
+              example:
+                success: false
+                error: File not found
+        '422':
+          description: ''
+          content:
+            application/json:
+              example:
+                success: false
+                error: Unknown data provided
+        '500':
+          $ref: '#/components/responses/server-error'

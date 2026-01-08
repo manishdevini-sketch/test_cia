@@ -1,0 +1,186 @@
+paths:
+  /v1/programs:
+    get:
+      deprecated: true
+      description: |
+        This API will be used to Get programs list
+
+        **Change Log**
+        <details>
+          <summary>**25/07/2024 - US:19571  Program ADD/Edit/Bulkupload API- Allow Line Breaks & Tab in Text Fields **</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------------- | ------------------------------------------------ |
+          | 25/07/2024 | Updated Swagger structure discrepancies.       | Updated "data" as an array of objects.           |
+
+        </details>
+        <details>
+           <summary>**25/09/2024 -US: 24591 Program API- Fetch all date attributes in UTC format**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 25/09/2024 | Consistent format of date      | Consistent format of date                        |
+
+         </details>
+      parameters:
+        - name: clientId
+          in: query
+          description: id should be clientId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: programId
+          in: query
+          description: id should be programId
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Return list of program -refer programsbyorg schema| Program details for specific id - refer programsbyid schema'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/programsByOrg'
+                  - $ref: '#/components/schemas/programsById'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'
+components:
+  schemas:
+    programsById:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              description:
+                type: string
+                nullable: true
+              sponsor:
+                type: string
+              leads:
+                description: This will return list of leads semicolon separated
+                type: string
+                nullable: true
+              programType:
+                type: string
+              clientId:
+                type: string
+                format: uuid
+              phases:
+                minItems: 1
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                    name:
+                      type: string
+                    startDate:
+                      type: string
+                      format: date-time
+                      description: YYYY-MM-DDTHH:mm:ss.sssZ
+                    endDate:
+                      type: string
+                      format: date-time
+                      description: YYYY-MM-DDTHH:mm:ss.sssZ
+                    milestones:
+                      type: array
+                      nullable: true
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            format: uuid
+                          name:
+                            type: string
+                          eventDate:
+                            type: string
+                            format: date-time
+                            description: YYYY-MM-DDTHH:mm:ss.sssZ
+                        required:
+                          - id
+                          - name
+                          - eventDate
+                  required:
+                    - id
+                    - name
+                    - startDate
+                    - endDate
+                    - milestones
+            required:
+              - title
+              - sponsor
+              - description
+              - programType
+              - leads
+              - clientId
+              - phases
+
+      required:
+        - success
+        - data
+    programsByOrg:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          nullable: true
+          properties:
+            totalRecords:
+              type: number
+            programs:
+              type: array
+              items:
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  title:
+                    type: string
+                  description:
+                    type: string
+                    nullable: true
+                  modifiedOn:
+                    type: string
+                  riskLevel:
+                    $ref: '#/components/schemas/riskLevel'
+                  percentCompleted:
+                    type: integer
+                  status:
+                    $ref: '#/components/schemas/percentCompleted'
+                required:
+                  - id
+                  - title
+                  - description
+                  - modifiedOn
+                  - riskLevel
+                  - percentCompleted
+                  - status
+          required:
+            - totalRecords
+            - programs
+      required:
+        - success
+        - data

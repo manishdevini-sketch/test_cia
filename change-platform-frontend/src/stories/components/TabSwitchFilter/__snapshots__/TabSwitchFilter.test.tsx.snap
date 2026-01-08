@@ -1,0 +1,52 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`TabSwitchFilter should match snapshot 1`] = `
+<DocumentFragment>
+  <div
+    data-testid="box"
+    role="button"
+    style="text-align: center; display: flex; flex-direction: row;"
+    tabindex="0"
+  >
+    <div
+      data-testid="box"
+      role="button"
+      style="display: flex; flex-direction: row; align-items: center;"
+      tabindex="0"
+    >
+      <span
+        data-testid="typography"
+        style="color: rgb(25, 118, 210); text-decoration: underline; font-size: 14px;"
+        tabindex="0"
+      >
+        Option 1 (2)
+      </span>
+      <div
+        class="css-1vhdl33"
+        data-testid="box"
+        role="button"
+        tabindex="0"
+      />
+    </div>
+    <div
+      data-testid="box"
+      role="button"
+      style="display: flex; flex-direction: row; align-items: center;"
+      tabindex="0"
+    >
+      <span
+        data-testid="typography"
+        style="color: rgb(211, 211, 211); text-decoration: none; font-size: 14px;"
+        tabindex="0"
+      >
+        Option 2 (1)
+      </span>
+      <div
+        data-testid="box"
+        role="button"
+        tabindex="0"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;

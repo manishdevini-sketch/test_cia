@@ -1,0 +1,62 @@
+paths:
+  /v2/clients:
+    get:
+      description: |
+        
+        This API will be used to get all client details
+
+        **Change Log**
+        <details>
+          <summary>**30/04/2024 - US14284 All the API responses should follow the camel casing standard for all the keys.**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 30/04/2024 | Replaced all uuids keys with id     | Updated key name of response parameters: <br>  - `clientName` -> `name` <br> - `clientUuid` -> `id` |
+
+        </details>
+
+      responses:
+        '200':
+          description: 'Return client details'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:                        
+                        clients:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              name:
+                                type: string
+                              id:
+                                type: string
+                                format: uuid
+                            required:
+                              - name
+                              - id
+                            nullable: true                        
+                      required:
+                        - clients                                               
+                      nullable: true
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

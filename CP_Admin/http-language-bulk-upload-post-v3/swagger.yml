@@ -1,0 +1,104 @@
+paths:
+  /v3/languages/bulk-upload:
+    post:
+      description: |
+        This API will be used to upload languages for client in bulk
+        
+        **Change Log**
+        <details>
+            <summary>**17/12/2024 - US28644 Added softdelete functionality **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 17/12/2024 | created v3 to add deactivation feature     | created v3 to add deactivation feature     |
+
+        </details>
+        <details>
+            <summary>**27/03/2025 - Task36495 Language-template Upload-Validation Changes **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 27/03/2025 | Language-template Upload-Validation Changes                      | Language-template Upload-Validation Changes         |
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extention that exist in the blob storage (.csv)
+                clientId:
+                  type: string
+                  format: uuid
+                fileProcessingDetailId:
+                  type: string
+                  description: Accept guid of fileProcessingDetailId
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+                - fileProcessingDetailId
+      responses:
+        '200':
+          $ref: '#/components/responses/bulkupload-success2'
+        '400':
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/bad-request'
+                  - $ref: '#/components/schemas/file-size'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'
+        '500':
+          $ref: '#/components/responses/server-error'
+        '404':
+          $ref: '#/components/responses/file-not-found'
+components:
+  schemas:
+    success:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            totalRecordToBeInserted:
+              type: number
+              example: 2
+            totalRecordInserted:
+              type: number
+              example: 1
+            totalFailedInserted:
+              type: number
+              example: 1
+            errorFileName:
+              type: string
+              example: 'error-file-name.csv'
+              nullable: true
+      required:
+        - success
+        - data
+    blobfilenotfound:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        data:
+          type: string
+          example: null
+          nullable: true
+      required:
+        - success
+        - data

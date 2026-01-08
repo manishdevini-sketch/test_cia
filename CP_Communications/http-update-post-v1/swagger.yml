@@ -1,0 +1,177 @@
+paths:
+  /v1/update-table:
+    post:
+      deprecated: true
+      description: |
+        This API will be used to Update Communication
+
+          **Change Log**
+         <details>
+           <summary>**14/02/2024 -Task: 32714 API PT Security changes - Insecure HTTP Methods**</summary>
+           | Date       | Description                         | Changes                                          |
+           | ---------- | ----------------------------------- | ------------------------------------------------ |
+           | 14/02/2024 | Converting Patch to Post            | Update api with post method and all the query parameters will pass to body  |
+         </details>
+         
+      parameters:
+        - name: projectId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: communicationId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Any of this properties can be use to update communication details
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  maxLength: 240
+                  type: string
+                description:
+                  maxLength: 2000
+                  type: string
+                status:
+                  $ref: '#/components/schemas/status'
+                channel:
+                  $ref: '#/components/schemas/channel'
+                content:
+                  type: array
+                  items:
+                    type: 'string'
+                    enum:
+                      - Audio
+                      - Video
+                      - Presentation
+                      - Article
+                      - Announcement
+                      - FAQs / Job Aid
+                      - Newsletter
+                      - '1:1 Meeting'
+                      - Small Group Meeting
+                      - Townhall
+                      - Other
+                owner:
+                  maxLength: 4819
+                  type: string
+                  nullable: true
+                  description: If multiple owners, separate with a |. Max of 20 owners and each owner can have 240 characters.
+                startDate:
+                  format: date-time
+                  type: string
+                  description: YYYY-MM-DDTHH:mm:ss.sssZ
+                endDate:
+                  format: date-time
+                  type: string
+                  description: YYYY-MM-DDTHH:mm:ss.sssZ
+                  nullable: true
+                frequency:
+                  $ref: '#/components/schemas/updatedfrequency'
+                  nullable: true
+                level04Ids:
+                  type: array
+                  items:
+                    format: uuid
+                    type: string
+                changeImpactIds:
+                  type: array
+                  items:
+                    format: uuid
+                    type: string
+                  nullable: true
+                priority:
+                  type: 'string'
+                  enum:
+                    - Yes
+                    - No
+                approver:
+                  maxLength: 4819
+                  type: string
+                  nullable: true
+                  description: If multiple approvers, separate with a |. Max of 20 approvers and each approver can have 240 characters.
+                sender:
+                  maxLength: 240
+                  type: string
+                shgallkeys:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      shg:
+                        type: string
+                        format: uuid
+                      location:
+                        type: array
+                        items:
+                          type: string
+                          format: uuid    
+                workstreamIds:
+                  type: array
+                  items:
+                    format: uuid
+                    type: string
+                  nullable: true
+                  description: workstreams value is a uuid
+                internalOrExternal:
+                  $ref: '#/components/schemas/internal-external'
+                  nullable: true
+                legalContact:
+                  enum:
+                    - Yes
+                    - No
+                    - null
+                  type: string
+                  nullable: true
+                languageIds:
+                  type: array
+                  items:
+                    format: uuid
+                    type: string
+                  nullable: true
+                contentSources:
+                  maxLength: 2000
+                  type: string
+                  nullable: true
+                engagementLevel:
+                  maximum: 100
+                  minimum: 0
+                  type: integer
+                  nullable: true
+              required:
+                - 'title'
+                - 'description'
+                - 'status'
+                - 'channel'
+                - 'content'
+                - 'startDate'
+                - 'level04Ids'
+                - 'priority'
+                - 'sender'
+      responses:
+        '200':
+          description: Update Communication
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                required:
+                  - success
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

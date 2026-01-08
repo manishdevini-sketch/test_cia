@@ -1,0 +1,52 @@
+paths:
+  /v1/change-impacts-overall-perception/{id}/{level}:
+    get:
+      description: This API will be used to get overall change impact perception
+      parameters:
+        - name: id
+          in: path
+          description: ProjectUId or ProgramUId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: level
+          in: path
+          description: PROJECT or PROGRAM
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ChangeImpactId:
+                          type: string
+                          format: uuid
+                        PerceptionOfChange:
+                          type: string
+                          enum: ['Positive', 'Neutral', 'Negative']
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          description: If unknown data provided in request body
+          content:
+            application/json:
+              example:
+                success: false
+                error: Unknown data provided
+        '500':
+          $ref: '#/components/responses/server-error'

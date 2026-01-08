@@ -1,0 +1,80 @@
+paths:
+  /v3/user-info:
+    get:
+      description: |
+        This API will be used to get user info
+        
+        **Change Log**
+        <details>
+          <summary>**16/12/2024 - AdhocTask:29254 Enhance the existing userinfo API to include the uusid field in the response payload.**</summary>
+
+          | Date       | Description                                          | Changes                                    |
+          | ---------- | ---------------------------------------------------- | ------------------------------------------ |
+          | 16/12/2024 | Added UserinfoUID in response                        | Added new field in response parameter: <br> - `userInfoUId` -> `userInfoUId`|
+
+        </details>
+      responses:
+        '200':
+          description: 'Return list of clients'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - clientId
+                        - name
+                        - userInfoUId
+                        - consents
+                      properties:
+                        clientId:
+                          type: string
+                          format: "uuid"
+                        name:
+                          type: string
+                        userInfoUId:
+                          type: string
+                          format: "uuid"
+                        consents:
+                          type: array
+                          items:
+                            type: object
+                            required:
+                              - appName
+                              - consent
+                              - consentGivenDate
+                              - consentValidDate
+                              - consentGivenTime
+                              - consentValidTime
+                            properties:
+                              appName:
+                                type: string
+                              consent:
+                                type: boolean
+                              consentGivenDate:
+                                type: string
+                              consentValidDate:
+                                type: string
+                              consentGivenTime:
+                                type: string
+                              consentValidTime:
+                                type: string
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

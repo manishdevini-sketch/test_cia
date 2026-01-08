@@ -1,0 +1,354 @@
+paths:
+  /v2/master-data:
+    get:
+      deprecated: true
+      description: |
+        This API will be used to get organisation master data
+
+        **Change Log**
+        <details>
+          <summary>**30/05/2024 - ADHOC:16701 admin/v2/master-data - persona id key renamed leads to breaking change**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 30/05/2024 | Made key name changes                  | Reverted key name : <br> - `id` -> `personaId`-> |
+
+        </details>
+        <details>
+          <summary>**30/05/2024 - US:15989 Level 3 Hierarchy details to be added to master data end point**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 30/05/2024 | Made key name changes                  | Updated key name : <br> - `personaId` -> `id` <br> - `lvl2` -> `level2` <br> - `lvl3` -> `level3` <br> - `lvl4` -> `level4`|
+
+        </details>
+        <details>
+          <summary>**03/05/2024 - US:14911 Add personas in each level4 in master data to get v2**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 03/05/2024 | Add new key in response parameter      | Added new key names: <br> - `personas` `array` <br> - `personaId` `string` <br> - `name` `string` |
+
+        </details>
+      parameters:
+        - in: query
+          name: clientId
+          description: It should be clientId
+          schema:
+            type: string
+            format: uuid
+          required: true
+        - in: query
+          name: level
+          description: level should be PROGRAM or PROJECT
+          schema:
+            type: string
+            enum:
+              - PROGRAM
+              - PROJECT
+          required: true
+        - in: query
+          name: id
+          description: id should be programId or projectId
+          schema:
+            type: string
+            format: uuid
+          required: true
+      responses:
+        '200':
+          description: Returns organisation master data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      workstreams:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                          nullable: true
+                      locations:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                            level2:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                                  level3:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        id:
+                                          type: string
+                                          format: uuid
+                                        name:
+                                          type: string
+                                      required:
+                                        - id
+                                        - name
+                                      nullable: true
+                                required:
+                                  - id
+                                  - name
+                                  - level3
+                                nullable: true
+                          required:
+                            - id
+                            - name
+                            - level2
+                          nullable: true
+                      languages:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                          nullable: true
+                      orgLevels:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                            level2:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                                  level3:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        id:
+                                          type: string
+                                          format: uuid
+                                        name:
+                                          type: string
+                                        level4:
+                                          type: array
+                                          items:
+                                            type: object
+                                            properties:
+                                              id:
+                                                type: string
+                                                format: uuid
+                                              name:
+                                                type: string
+                                              personas:
+                                                type: array
+                                                items:
+                                                  type: object
+                                                  properties:
+                                                    personaId:
+                                                      type: string
+                                                      format: uuid
+                                                    name:
+                                                      type: string
+                                                  required:
+                                                    - id
+                                                    - name
+                                                  nullable: true
+                                            required:
+                                              - id
+                                              - name
+                                              - personas
+                                            nullable: true
+                                      required:
+                                        - id
+                                        - name
+                                        - level4
+                                      nullable: true
+                                required:
+                                  - id
+                                  - name
+                                  - level3
+                                nullable: true
+                          required:
+                            - id
+                            - name
+                            - level2
+                          nullable: true
+                      personas:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                          nullable: true
+                      projectDependencies:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                          nullable: true
+                      channels:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                          nullable: true
+                      changeImpacts:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                          nullable: true
+                      contentTypes:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                          required:
+                            - id
+                            - name
+                          nullable: true
+                      businessProcessHierarchies:
+                        description: Business Process Heirarchy
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                            bph2:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                                  bph3:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        id:
+                                          type: string
+                                          format: uuid
+                                        name:
+                                          type: string
+                                      required:
+                                        - id
+                                        - name
+                                      nullable: true
+                                required:
+                                  - id
+                                  - name
+                                  - bph3
+                                nullable: true
+                          required:
+                            - id
+                            - name
+                            - bph2
+                          nullable: true
+                    required:
+                      - workstreams
+                      - locations
+                      - languages
+                      - orgLevels
+                      - personas
+                      - projectDependencies
+                      - channels
+                      - changeImpacts
+                      - contentTypes
+                      - businessProcessHierarchies
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

@@ -1,0 +1,127 @@
+/** TODO: remove once data does not come back incorrectly formatted **/
+@media (min-width: 1920px) {
+  .chat-row code,
+  .chat-row pre {
+    font-size: 18px !important;
+    line-height: 165%;
+    font-family: 'Graphik', sans-serif;
+  }
+
+  .va-message p {
+    font-size: 18px;
+    line-height: 165%;
+    margin-bottom: 16px !important;
+  }
+
+  .va-message p:not(:last-child) {
+    margin-bottom: 16px !important;
+  }
+
+  .va-message ol > li > ul:first-child {
+    margin-top: 32px;
+  }
+
+  .va-message ul > li:last-child {
+    margin-bottom: 32px;
+  }
+
+  .va-message ol > li > ul > li:first-child {
+    margin-top: 16px;
+  }
+
+  .va-message ol {
+    margin-top: 32px;
+  }
+
+  .va-message ul {
+    margin-top: 16px;
+  }
+
+  .va-message ol > li {
+    font-size: 20px;
+    line-height: 150%;
+  }
+
+  .va-message ol > li > ul > li {
+    font-size: 18px;
+    line-height: 165%;
+  }
+
+  .va-message h2 {
+    font-size: 28px;
+    line-height: 135%;
+  }
+
+  .va-message h3 {
+    font-size: 20px;
+    line-height: 150%;
+  }
+}
+
+@media (max-width: 1919px) {
+  .chat-row code,
+  .chat-row pre {
+    font-size: 16px !important;
+    line-height: 175%;
+    font-family: 'Graphik';
+  }
+
+  .va-message p {
+    font-size: 16px;
+    line-height: 175%;
+    margin-bottom: 12px !important;
+  }
+
+  .va-message p:not(:last-child) {
+    margin-bottom: 12px !important;
+  }
+
+  .va-message ol > li > ul:first-child {
+    margin-top: 32px;
+  }
+
+  .va-message ul > li:last-child {
+    margin-bottom: 28px;
+  }
+
+  .va-message ol > li > ul > li:first-child {
+    margin-top: 12px;
+  }
+
+  .va-message ol {
+    margin-top: 28px;
+  }
+
+  .va-message ul {
+    margin-top: 12px;
+  }
+
+  .va-message ol > li {
+    font-size: 18px;
+    line-height: 155%;
+  }
+
+  .va-message ol > li > ul > li {
+    font-size: 16px;
+    line-height: 175%;
+  }
+
+  .va-message h2 {
+    font-size: 26px;
+    line-height: 140%;
+  }
+
+  .va-message h3 {
+    font-size: 18px;
+    line-height: 155%;
+  }
+}
+
+.chat-row code,
+.chat-row pre {
+  text-wrap: wrap;
+}
+
+.va-message {
+  color: #313034;
+}

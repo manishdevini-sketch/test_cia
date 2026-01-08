@@ -1,0 +1,57 @@
+paths:
+    /v2/templates:
+        get:
+            description: |
+                This API will be used to get template file data for stakeholder
+
+                **Change Log**
+                <details>
+                <summary>**17/09/2024 - 23920 - BE | SG Repo-Covert Patch/Delete APIs to POST, Remove ProjectName from SHG Bullkupload api**</summary>
+                 | Date       | Description                         | Changes                                          |
+                | ---------- | ----------------------------------- | ------------------------------------------------ |
+                | 17/09/2024 | BE | SG Repo-Covert Patch/Delete APIs to POST, Remove ProjectName from SHG Bullkupload api|  Removed project name in query and changed id to projectId<br> <br> Removed programName key parameters: <br> - `programName`, `queryType` |
+          
+                </details>
+                <details>
+                <summary>**16/05/2024 - 15797 Create v2 for breaking changes**</summary>
+
+                | Date       | Description                         | Changes                                          |
+                | ---------- | ----------------------------------- | ------------------------------------------------ |
+                | 16/05/2024 | Created V2 to cover breaking changes|  Removed all reponse parameters as we just need to return template file with data <br> <br> Removed unwanted request key parameters: <br> - `level`, `queryType` |
+                </details>
+            parameters:
+                - name: projectId
+                  in: query
+                  description: projectId should be projectId (required)
+                  schema:
+                      type: 'string'
+                      format: 'uuid'
+                - name: clientId
+                  in: query
+                  description: (required)
+                  schema:
+                      type: 'string'
+                      format: 'uuid'
+            responses:
+                '200':
+                    description: "Response contains stakeholder group information\n"
+                    content:
+                        application/vnd.ms-excel:
+                            schema:
+                                type: string
+                                description: encoded string
+                '400':
+                    $ref: '#/components/responses/bad-request'
+                '401':
+                    $ref: '#/components/responses/unauthorized'
+                '403':
+                    $ref: '#/components/responses/forbidden'
+                '404':
+                    description: If programId / projectId not found
+                    content:
+                        application/json:
+                            example:
+                                success: false
+                                error: Not Found
+                '500':
+                    $ref: '#/components/responses/server-error'

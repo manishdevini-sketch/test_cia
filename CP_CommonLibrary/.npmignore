@@ -1,0 +1,43 @@
+# Ignore all log files
+*.log
+
+# Ignore all node modules
+node_modules/
+
+# Ignore all coverage files
+coverage/
+
+# Ignore all build files
+build/
+
+# Ignore all .env files
+.env
+
+# Ignore all cache files
+.cache
+
+# Ignore all test files
+test/
+__test__/
+func_test/
+
+# Ignore all config files
+config/
+
+# Ignore all documentation files
+docs/
+
+# Ignore all binary files
+*.bin
+
+# Ignore all lock files
+yarn.lock
+package-lock.json
+
+azure/
+
+# Ignore all debug files
+.nyc_output
+
+.vscode/
+.idea/

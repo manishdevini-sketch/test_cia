@@ -1,0 +1,223 @@
+paths:
+  /v3/update:
+    patch:
+      description: |
+        This API will be used to Update Communication
+
+         **Change Log**
+          <details>
+           <summary>**30/09/2024 -US: 24864 Comm API- Fetch all date attributes in ISO format**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 30/09/2024 | Consistent format of date      | Consistent format of date                        |
+
+         </details>
+         <details>
+          <summary>**22/07/2024 -US: 19257 Comms ADD/EDIT API- Allow Line Breaks & Tab in Text Fields.**</summary>
+
+          | Date       | Description                                                                    | Changes                                                                                         |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------|
+          | 22/07/2024 | Allowed line break and tab for text field who has 2000 or more character limit | Allowed next line and tabs in request body for : <br> - `description`<br> - `contentSources` |
+
+        </details>
+        <details>
+           <summary>**12/07/2024 -US: 16897 date should be in ISO format for communication APIs**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 12/07/2024 | dates should be in ISO format  | Updates startDate and endDate to accept ISO date format  |
+
+         </details>
+         <details>
+           <summary>**28/04/2024 -US: 16181 Key name consistency for communication APIs**</summary>
+
+           | Date       | Description                         | Changes                                          |
+           | ---------- | ----------------------------------- | ------------------------------------------------ |
+           | 28/04/2024 | Key consistent changes              | Update key in request parameter: <br> - `format: date` -> `format: date-time`,`description: YYYY-MM-DD` -> `description: YYYY-MM-DDTHH:mm:ss`,`stakeholderGroups` -> `level04Ids`,`changeImpacts` -> `changeImpactIds`,`level1` -> `level1Ids`,`level2` -> `level2Ids`,`level3` -> `level3Ids`,`workstreams` -> `workstreamIds`,`languages` -> `languageIds`,|
+
+         </details>
+         <details>
+           <summary>**24/04/2024 -US: 16181 Key name consistency for communication APIs**</summary>
+
+           | Date       | Description                         | Changes                                          |
+           | ---------- | ----------------------------------- | ------------------------------------------------ |
+           | 24/04/2024 | Added maxLength for values          | Update maxLength value in request parameter: <br> - `maxLength: 50` -> `maxLength: 255`  |
+
+         </details>
+         
+         
+      parameters:
+        - name: projectId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: communicationId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Any of this properties can be use to update communication details
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  maxLength: 240
+                  type: string
+                description:
+                  maxLength: 2000
+                  type: string
+                status:
+                  $ref: '#/components/schemas/status'
+                channel:
+                  $ref: '#/components/schemas/channel'
+                content:
+                  type: array
+                  items:
+                    type: 'string'
+                    enum:
+                      - Audio
+                      - Video
+                      - Presentation
+                      - Article
+                      - Announcement
+                      - FAQs / Job Aid
+                      - Newsletter
+                      - '1:1 Meeting'
+                      - Small Group Meeting
+                      - Townhall
+                      - Other
+                owner:
+                  type: array
+                  maxItems: 20
+                  items:
+                    type: string
+                    maxLength: 240
+                  description: Maximum 20 owners allowed.
+                startDate:
+                  format: date-time
+                  type: string
+                  description: YYYY-MM-DDTHH:mm:ss.sssZ
+                endDate:
+                  format: date-time
+                  type: string
+                  description: YYYY-MM-DDTHH:mm:ss.sssZ
+                  nullable: true
+                frequency:
+                  $ref: '#/components/schemas/updatedfrequency'
+                  nullable: true
+                level04Ids:
+                  type: array
+                  items:
+                    format: uuid
+                    type: string
+                changeImpactIds:
+                  type: array
+                  items:
+                    format: uuid
+                    type: string
+                  nullable: true
+                priority:
+                  type: 'string'
+                  enum:
+                    - Yes
+                    - No
+                approver:
+                  type: array
+                  maxItems: 20
+                  items:
+                    type: string
+                    maxLength: 240
+                  description: Maximum 20 approver allowed.
+                sender:
+                  maxLength: 240
+                  type: string
+                locations:
+                  type: object
+                  properties:
+                    level1Ids:
+                      type: array
+                      items:
+                        format: uuid
+                        type: string
+                      nullable: true
+                    level2Ids:
+                      type: array
+                      items:
+                        format: uuid
+                        type: string
+                      nullable: true
+                    level3Ids:
+                      type: array
+                      items:
+                        format: uuid
+                        type: string
+                      nullable: true
+                workstreamIds:
+                  type: array
+                  items:
+                    format: uuid
+                    type: string
+                  nullable: true
+                  description: workstreams value is a uuid
+                internalOrExternal:
+                  $ref: '#/components/schemas/internal-external'
+                  nullable: true
+                legalContact:
+                  enum:
+                    - Yes
+                    - No
+                    - null
+                  type: string
+                  nullable: true
+                languageIds:
+                  type: array
+                  items:
+                    format: uuid
+                    type: string
+                  nullable: true
+                contentSources:
+                  maxLength: 2000
+                  type: string
+                  nullable: true
+                engagementLevel:
+                  maximum: 100
+                  minimum: 0
+                  type: integer
+                  nullable: true
+              required:
+                - 'title'
+                - 'description'
+                - 'status'
+                - 'channel'
+                - 'content'
+                - 'startDate'
+                - 'level04Ids'
+                - 'priority'
+                - 'sender'
+      responses:
+        '200':
+          description: Update Communication
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                required:
+                  - success
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

@@ -1,0 +1,47 @@
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+trigger: none
+
+variables:
+  # Azure Resource Manager connection created during pipeline creation
+  azureSubscription: '39a2e508-71b9-44d2-b984-866b21c763f4'
+  # Agent VM image name
+  vmImageName: 'ubuntu-latest'
+  # Node options
+  nodeOptions: '--max_old_space_size=8192'
+
+stages:
+  - stage: DeployChromatic
+    displayName: Deploy Chromatic
+    jobs:
+      - job: Chromatic_Deploy
+        displayName: Install packages and publish chromatic
+        variables:
+          - group: vg-change-platform-fe
+          - name: npm_config_cache
+            value: $(Pipeline.Workspace)/.npm
+        steps:
+          - checkout: self
+            displayName: 'Get full git history'
+            fetchDepth: 0
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '20.x'
+            displayName: 'Install Node.JS'
+          - task: Cache@2
+            displayName: Install and Cache packages
+            inputs:
+              key: 'npm | "$(Agent.OS)" | package-lock.json'
+              restoreKeys: |
+                npm | "$(Agent.OS)"
+              path: $(npm_config_cache)
+          - script: |
+              npm ci
+            condition: ne(variables.CACHE_RESTORED, 'true')
+          - task: CmdLine@2
+            displayName: Run Chromatic
+            inputs:
+              script: |
+                export NODE_OPTIONS=$(nodeOptions)
+                npx chromatic
+            env:
+              CHROMATIC_PROJECT_TOKEN: $(CHROMATIC_PROJECT_TOKEN)

@@ -1,0 +1,71 @@
+paths:
+  /v2/templates:
+    get:
+      description: |
+       This API will be used to get comms template 
+
+        **Change Log**
+        <details>
+          <summary>**27/09/2024 - 24980 Comms - Maintain Consistency and Change Request Payload for All Template GET APIs (id -> projectId)**</summary>
+
+          | Date       | Description                                            | Changes                                          |
+          | ---------- | -------------------------------------------------------| ------------------------------------------------ |
+          | 27/09/2024 | Change Request Payload of template api for consistency |  Change Request Payload(id -> projectId) <br> Removed Project Name from request payload <br> |
+
+        </details>
+        <details>
+          <summary>**09/08/2024 -US: 21759 Comms Repo - Swagger and API endpoints validation.**</summary>
+
+          | Date       | Description                   | Changes                                                                                         |
+          | ---------- | ----------------------------- | ------------------------------|
+          | 09/08/2024 | Added required field for Id   | Added required field for Id  |
+
+        </details>
+        <details>
+          <summary>**14/05/2024 -US: 15629 Remove feature for returning content type json**</summary>
+
+          | Date       | Description                         | Changes                                           |
+          | ---------- | ----------------------------------- | ------------------------------------------------  |
+          | 14/05/2024 | Remove content type json            | Removed content type JSON response in template get|
+
+        </details>
+        <details>
+          <summary>**16/05/2024 -US: 15797 changeimpact/v1/template - Introduced breaking changes for same version**</summary>
+
+          | Date       | Description                                              | Changes                                                |
+          | ---------- | -------------------------------------------------------- | ------------------------------------------------------ |
+          | 16/05/2024 | Revert changes from v1 and create v2 for templates GET   | Revert changes from v1 and create v2 for templates GET |
+
+        </details>
+      parameters:
+        - name: projectId
+          in: query
+          required: true
+          schema:
+            type: 'string'
+            format: 'uuid'
+        - name: clientId
+          in: query
+          required: true
+          description: (required)
+          schema:
+            type: 'string'
+            format: 'uuid'
+      responses:
+        '200':
+          description: 'Return list of communication details for template'
+          content:
+            application/vnd.ms-excel:
+              schema:
+                type: string
+                description: encoded string
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

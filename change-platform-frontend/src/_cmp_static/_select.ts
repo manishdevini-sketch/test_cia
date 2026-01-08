@@ -1,0 +1,72 @@
+export const selectComponent = {
+  selectDetails: {
+    id: 'select',
+    name: 'select',
+    label: 'Select',
+    placeholder: 'Select',
+    options: [
+      {
+        id: '1',
+        name: 'Option 1',
+        value: 'Option 1',
+        backgroundColor: '#DCDCDB',
+        color: '#3B3944',
+      },
+      {
+        id: '2',
+        name: 'Charlie Option 2',
+        value: 'Option 2',
+        backgroundColor: '#A8DBFF',
+        color: '#0044C0',
+      },
+      {
+        id: '3',
+        name: 'This project with an extra long title that should force the megamenu to display elipsis and clamp it down to a specific number of lines so that the text does not overflow',
+        value:
+          'This project with an extra long title that should force the megamenu to display elipsis and clamp it down to a specific number of lines so that the text does not overflow',
+        backgroundColor: '#DAEFF6',
+        color: '#1A586B',
+      },
+      {
+        id: '4',
+        name: 'Alpha Option 4',
+        value: 'Option 4',
+        backgroundColor: '#E6DCFF',
+        color: '#460073',
+      },
+      {
+        id: '5',
+        name: 'Beta Option 5',
+        value: 'Option 5',
+        backgroundColor: '#C0FFC0',
+        color: '#007B00',
+      },
+      {
+        id: '6',
+        name: 'Option 6',
+        value: 'Option 6',
+        backgroundColor: '#FFC9C0',
+        color: '#610000',
+      },
+    ],
+  },
+  contentEventType: {
+    id: 'content-event-type',
+    name: 'contentEventType',
+    label: 'Content / Event Type',
+    placeholder: 'Select',
+    options: [
+      { id: '1', value: 'Event', name: 'Event' },
+      { id: '2', value: 'Video', name: 'Video' },
+      { id: '3', value: 'Presentation', name: 'Presentation' },
+      { id: '4', value: 'Article', name: 'Article' },
+      { id: '5', value: 'Announcement', name: 'Announcement' },
+      { id: '6', value: 'FAQ/job aid', name: 'FAQ/job aid' },
+      { id: '7', value: 'Newsletter', name: 'Newsletter' },
+      { id: '8', value: '1:1 Meeting', name: '1:1 Meeting' },
+      { id: '9', value: 'Small Group Meeting', name: 'Small group meeting' },
+      { id: '10', value: 'Townhall', name: 'Townhall' },
+      { id: '11', value: 'Other', name: 'Other' },
+    ],
+  },
+};

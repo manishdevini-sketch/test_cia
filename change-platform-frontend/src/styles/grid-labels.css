@@ -1,0 +1,23 @@
+.graph-common-color {
+  color: #313034;
+  fill: #313034;
+  font-family: 'Graphik' !important;
+}
+
+.x-y-axis-graph-label {
+  line-height: 15.6px;
+}
+
+.x-y-stakeholder-perception-graph-label {
+  font-size: 12px;
+}
+
+.x-y-planned-graph-label {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.x-y-axis-stakeholder-graph-label {
+  font-size: 14px;
+  line-height: 19.6px;
+}

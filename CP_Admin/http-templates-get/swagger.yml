@@ -1,0 +1,59 @@
+paths:
+  '/v1/templates':
+    get:
+      deprecated: true
+      description: This API will be used to get Organization template data
+      parameters:
+        - name: clientId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: "Response contains oragnizations information\n"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    nullable: true
+                    items:
+                      properties:
+                        level01UId:
+                          type: string
+                          format: uuid
+                        level01Name:
+                          type: string
+                        level02UId:
+                          type: string
+                          format: uuid
+                        level02Name:
+                          type: string
+                        level03UId:
+                          type: string
+                          format: uuid
+                        level03Name:
+                          type: string
+                      required:
+                        - level01UId
+                        - level01Name   
+                        - level02UId
+                        - level02Name  
+                        - level03UId
+                        - level03Name  
+                required: 
+                 - success
+        '400':
+          $ref: "#/components/responses/bad-request"
+        '401':
+          $ref: "#/components/responses/unauthorized"
+        '403':
+          $ref: "#/components/responses/forbidden"
+        '500':
+          $ref: "#/components/responses/server-error"

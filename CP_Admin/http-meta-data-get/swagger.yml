@@ -1,0 +1,198 @@
+paths:
+  /v1/filter-meta-data:
+    get:
+      deprecated: true
+      description: This API will be used to Get filters master data
+      parameters:
+        - in: query
+          name: clientId
+          description: 'It should be clientId'
+          schema:
+            type: string
+            format: uuid
+          required: true
+        - in: query
+          name: level
+          description: 'level should be PROGRAM or PROJECT'
+          schema:
+            type: string
+            enum:
+              - PROGRAM
+              - PROJECT
+          required: true
+        - in: query
+          name: id
+          description: 'id should be programId or projectId'
+          schema:
+            type: string
+            format: uuid
+          required: true
+        - in: query
+          name: pageType
+          description: 'Type of Page' 
+          schema:
+            type: string
+            enum:
+              - changeimpact
+              - stakeholder
+              - communication
+          required: true
+      responses:
+        '200':
+          description: 'Returns filters master data'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                 - success
+                 - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    required:
+                      - stakeholders
+                      - locations
+                      - bph
+                      - workstreams
+                      - shgMapping
+                    properties:
+                      stakeholders:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          required:
+                            - id
+                            - name
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                      locations:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          required:
+                            - id
+                            - name
+                            - level
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            level:
+                              type: integer
+                            name:
+                              type: string
+                      bph:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          required:
+                            - id
+                            - name
+                            - level
+                          properties:
+                            name:
+                              type: string
+                            id:
+                              type: string
+                              format: uuid
+                            level:
+                              type: integer
+                      workstreams:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          required:
+                            - id
+                            - name
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                      shgMapping:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          required:
+                            - id
+                            - name
+                            - workstreams
+                            - locations
+                            - bph
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                            workstreams:
+                              type: array
+                              nullable: true
+                              items:
+                                type: object
+                                required:
+                                  - id
+                                  - name
+                                properties:
+                                  id:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                            locations:
+                              type: array
+                              nullable: true
+                              items:
+                                type: object
+                                required:
+                                  - id
+                                  - name
+                                  - level
+                                properties:
+                                  id:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                                  level:
+                                    type: integer
+                            bph:
+                              type: array
+                              nullable: true
+                              items:
+                                type: object
+                                required:
+                                  - id
+                                  - name
+                                  - level
+                                properties:
+                                  id:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                                  level:
+                                    type: integer
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

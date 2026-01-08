@@ -1,0 +1,13 @@
+<svg width="249" height="116" viewBox="0 0 249 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M111 57.9587C121.377 57.3927 143.282 51.2703 154.019 38.1476C169.301 19.4685 189.113 -1.47482 212.32 2.48742" stroke="#8E8CEB" stroke-width="4" stroke-linecap="round"/>
+<path d="M111 57.4709C121.377 58.037 143.282 64.1593 154.019 77.282C169.301 95.9611 189.113 116.905 212.32 112.942" stroke="#CA65B7" stroke-width="4" stroke-linecap="round"/>
+<path d="M111 57.3926H213.452" stroke="#C4A5D7" stroke-width="4" stroke-linecap="round"/>
+<path d="M111 57.9591C119.679 57.7705 140.547 55.4686 154.585 47.7705C172.132 38.148 181.188 28.5254 213.452 28.5254" stroke="#8E8CEB" stroke-width="4" stroke-linecap="round"/>
+<path d="M111 57.9588C119.679 58.1475 140.547 60.4494 154.585 68.1474C172.132 77.77 181.188 87.3926 213.452 87.3926" stroke="#D890CB" stroke-width="4" stroke-linecap="round"/>
+<rect x="220" y="1" width="17" height="4" rx="2" fill="black"/>
+<rect x="220" y="27" width="27" height="4" rx="2" fill="black"/>
+<rect x="220" y="55" width="10" height="4" rx="2" fill="black"/>
+<rect x="220" y="85" width="29" height="4" rx="2" fill="black"/>
+<rect x="220" y="111" width="17" height="4" rx="2" fill="black"/>
+<rect x="2" y="38.6738" width="109" height="38" rx="14" stroke="#3D2DDD" stroke-width="4"/>
+</svg>

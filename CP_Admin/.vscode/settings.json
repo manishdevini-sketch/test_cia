@@ -1,0 +1,20 @@
+{
+  "azureFunctions.deploySubpath": ".",
+  "azureFunctions.postDeployTask": "npm install (functions)",
+  "azureFunctions.projectLanguage": "JavaScript",
+  "azureFunctions.projectRuntime": "~4",
+  "debug.internalConsoleOptions": "neverOpen",
+  "azureFunctions.preDeployTask": "npm prune (functions)",
+  "redisXplorer.config": {
+    "profiles": [
+      {
+        "name": "app-cmp-sbx-redis.redis.cache.windows.net",
+        "host": "app-cmp-sbx-redis.redis.cache.windows.net",
+        "accessKey": "YOUR_REDIS_ACCESS_KEY_HERE",
+        "filter": "*",
+        "port": "6380"
+      }
+    ],
+    "scanLimit": 200
+  }
+}

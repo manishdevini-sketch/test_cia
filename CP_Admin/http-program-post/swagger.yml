@@ -1,0 +1,147 @@
+paths:
+  /v1/create-program:
+    post:
+      description: |
+        This API will be used to create a program
+        
+        **Change Log**
+        <details>
+            <summary>**10/09/2024 - US25837 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 10/09/2024 | Made changes for joi validation to restrict various patterns     | Implementedcustom joi validation from common library|
+
+        </details>
+        <details>
+          <summary>**08/05/2024 - US: 21904 Include \n and \t in character count of attributes**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 13/06/2024 | Update Swagger status.                 | Made the description field optional for status 'draft' and required for status 'null'. |
+
+        </details>
+        <details>
+           <summary>**25/09/2024 -US: 24591 Program API- Fetch all date attributes in UTC format**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 25/09/2024 | Consistent format of date      | Consistent format of date                        |
+
+         </details>
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+                - description
+                - sponsor
+                - leads
+                - programType
+                - phases
+                - status
+              properties:
+                title:
+                  type: string
+                  description: Title of the program
+                description:
+                  type: string
+                  description: Description of the program
+                sponsor:
+                  type: string
+                  description: Sponsor of the program
+                leads:
+                  type: string
+                  description: Semicolon separated program leads
+                programType:
+                  $ref: '#/components/schemas/programType'
+                status:
+                  enum:
+                    - Draft
+                    - null
+                  type: string
+                  nullable: true
+                phases:
+                  type: array
+                  description: List of phases associated with the program
+                  items:
+                    type: object
+                    required:
+                      - name
+                      - startDate
+                      - endDate
+                    properties:
+                      name:
+                        type: string
+                        description: Name of the phase
+                      startDate:
+                        type: string
+                        format: date-time
+                        description: YYYY-MM-DDTHH:mm:ss.sssZ
+                      endDate:
+                        type: string
+                        format: date-time
+                        description: YYYY-MM-DDTHH:mm:ss.sssZ
+                      milestones:
+                        type: array
+                        description: List of milestones associated with the phase
+                        nullable: true
+                        items:
+                          type: object
+                          required:
+                            - name
+                            - eventDate
+                          properties:
+                            name:
+                              type: string
+                              description: Milestone name
+                            eventDate:
+                              type: string
+                              format: date-time
+                              description: YYYY-MM-DDTHH:mm:ss.sssZ
+      responses:
+        '200':
+          description: Return a guid for newly created program
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    required:
+                      - programId
+                    properties:
+                      programId:
+                        type: string
+                        format: uuid
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '409':
+          description: ''
+          content:
+            application/json:
+              example:
+                success: false
+                error: Program already present
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+        '500':
+          $ref: '#/components/responses/server-error'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'

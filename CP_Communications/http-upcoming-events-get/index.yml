@@ -1,0 +1,36 @@
+paths:
+  /v1/{id}/upcoming-events:
+    get:
+      summary: CommunicationGetUpComingEvent
+      description: |-
+        This function helps to get the upcoming communications
+        Method type is 'GET' and it accepts id,level as query parameters
+      operationId: get-communicationgetupcomingevent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: ''
+        - name: level
+          in: query
+          schema:
+            type: ''
+      responses:
+        '200':
+          description: Success Response
+          content:
+            application/json:
+              example:
+                - CommunicationID: 854
+                  Title: testcommunication5022
+                  StartDate: '2023-11-08'
+                - CommunicationID: 898
+                  Title: Graph_communication1
+                  StartDate: '2023-12-11'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

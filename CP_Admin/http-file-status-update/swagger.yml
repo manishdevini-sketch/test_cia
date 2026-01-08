@@ -1,0 +1,69 @@
+paths:
+  /v1/file-status-update:
+    post:
+      description: This API will be used to update the file status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileStatus:
+                  type: string
+                  description: The new status of the file processing detail.
+                  enum:
+                    - Completed
+                    - Failed
+                    - Seen
+                    - Processing
+                    - InProgress
+                    - Draft
+                selectedTopic:
+                  type: string
+                  description: The new status of the file processing detail.
+                  enum:
+                    - ORGANIZATION
+                    - BUSINESSPROCESSHIERARCHY
+                    - LOCATION
+                    - LANGUAGE
+                    - USERINFO
+                    - CLIENTCONSENT
+                    - TGPS
+                fileProcessingDetailId:
+                  type: string
+                  description: Accept guid of fileProcessingDetailId
+                  format: uuid
+              required:
+                - fileStatus
+                - selectedTopic
+                - fileProcessingDetailId
+      responses:
+        "200":
+          description: File processing status successfully updated.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+        "400":
+          $ref: "#/components/responses/bad-request"
+        "403":
+          $ref: "#/components/responses/forbidden"
+        "422":
+          description: If unknown data provided in request body
+          content:
+            application/json:
+              example:
+                success: false
+                error: Unknown data provided
+        "500":
+          $ref: "#/components/responses/server-error"

@@ -1,0 +1,43 @@
+# Continuous integration triggers.
+trigger:
+  - none
+
+# Pull request triggers.
+pr:
+  autoCancel: true # Automatically cancel builds for PRs when the source branch is updated.
+  drafts: false # Don't build draft PRs.
+  branches:
+    include:
+      - dev
+      - main
+      - release/release-v*
+    exclude:
+      - features/experimental/*
+  paths:
+    exclude:
+      - README.md
+
+
+parameters:
+  - name: image
+    displayName: Pool Image
+    default: 'ubuntu-latest'
+    values:
+      - windows-latest
+      - ubuntu-latest
+      - macOS-latest
+
+variables:
+  - group: npm-registry
+
+name: $(date:yyyyMMdd)$(rev:.r)
+
+extends:
+  template: azure-pipeline.build.shared.yaml
+  parameters:
+    image: ${{ parameters.image }}
+    buildSteps:
+      - template: azure-pipeline.install.template.yaml
+      - template: azure-pipeline.coverage.template.yaml
+      - template: azure-pipeline.code-quality.template.yaml
+      - template: azure-pipeline.openapi-schema.template.yaml

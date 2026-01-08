@@ -1,0 +1,81 @@
+paths:
+  /v2/groups/{clientId}:
+    get:
+      description: |
+        
+        This API will be used to get stakeholder group details
+        
+        **Change Log**
+        <details>
+          <summary>**29/05/2024 - US16231 Key name consistency for stakeholder APIs.**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 29/05/2024 | Made changes for key consistency    | Updated key name of response parameters: <br>  - `stakeholderGroups` -> `level04`|
+
+        </details>
+        <details>
+          <summary>**30/04/2024 - US14284 All the API responses should follow the camel casing standard for all the keys.**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 30/04/2024 | Made changes for key consistency    | Updated key name of request parameters: <br> - `clientUId` -> `clientId`<br><br>Updated key name of response parameters: <br>  - `clientUuid` -> `clientId` <br> - `stakeholderUuid` -> `id` <br> - `stakeholderGroupName` -> `name` |
+    
+        </details>
+
+      parameters:
+        - name: clientId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Return stakeholder details'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        clientId:
+                          type: string
+                          format: uuid
+                        level04:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                type: string
+                                format: uuid
+                              name:
+                                type: string
+                            required:
+                              - id
+                              - name                      
+                            nullable: true                        
+                      required:
+                        - clientId
+                        - level04                        
+                      nullable: true
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

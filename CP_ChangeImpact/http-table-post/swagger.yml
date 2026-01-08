@@ -1,0 +1,302 @@
+paths:
+  /v1/table:
+    post:
+      deprecated: true
+      description: |
+        This API will be used to get stakeholder data for table
+
+        **Change Log**
+        <details>
+          <summary>**12/07/2024 - Us 20283 CI Template API- Allow Line Breaks & Tab in Text Fields.**</summary>
+
+          | Date       | Description                                                                    | Changes                                          |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------ |
+          | 12/07/2024 | Allowed line break and tab for text field who has 2000 or more character limit | Allowed next line and tabs in response params for : <br> - `summary`<br> - `currentState` <br> - `futureState` <br> - `notes`|
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - level
+              properties:
+                id:
+                  description: id should be projectId or programId
+                  type: string
+                  format: uuid
+                level:
+                  description: level should be PROJECT or PROGRAM
+                  type: string
+                  enum:
+                    - PROGRAM
+                    - PROJECT
+                workstreams:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                stakeholders:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location1:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location2:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location3:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph1:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph2:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph3:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                page:
+                  description: page is optional, value should be >= 1 and if no value default is 1
+                  type: integer
+                size:
+                  description: size is optional, value should be >= 1 and if no value default is 15. Max is 100
+                  type: integer
+
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      changeImpactData:
+                        type: array
+                        items:
+                          type: object
+                          nullable: true
+                          properties:
+                            id:
+                              type: string
+                            changeImpactUId:
+                              type: string
+                              format: uuid
+                            title:
+                              type: string
+                            startDate:
+                              type: string
+                              format: date
+                              description: MM-DD-YYYY
+                            stakeholderGroups:
+                              description: This will return list of stakeholder group comma separated
+                              type: array
+                              items:
+                                type: string
+                            numStakeholders:
+                              type: string
+                              enum:
+                                - TBD
+                                - '[1-10]'
+                                - '[11-50]'
+                                - '[51-100]'
+                                - '[101-500]'
+                                - '[501-2000]'
+                                - '[2001-5000]'
+                                - 5001+
+                            numCommsPlanned:
+                              type: number
+                              nullable: true
+                            workstreams:
+                              description: This will return list of workstreams semicolon separated
+                              type: string
+                              nullable: true
+                            perceptionOfChangePositive:
+                              type: array
+                              items:
+                                type: string
+                                nullable: true
+                            perceptionOfChangeNegative:
+                              type: array
+                              items:
+                                type: string
+                                nullable: true
+                            perceptionOfChangeNeutral:
+                              type: array
+                              items:
+                                type: string
+                                nullable: true
+                            perceptionOfChangeTbd:
+                              type: array
+                              items:
+                                type: string
+                                nullable: true
+                            riskScore:
+                              $ref: '#/components/schemas/risk-level'
+                            summary:
+                              type: string
+                            currentState:
+                              type: string
+                            futureState:
+                              type: string
+                            owner:
+                              type: string
+                            riskLevel:
+                              $ref: '#/components/schemas/risk-level'
+                            riskLikelihood:
+                              $ref: '#/components/schemas/risk-level'
+                            endDate:
+                              type: string
+                              format: date
+                              description: MM-DD-YYYY
+                              nullable: true
+                            projectDependencies:
+                              description: This will return list of project dependencies semicolon separated
+                              type: string
+                              nullable: true
+                            degreeImpactPeople:
+                              $ref: '#/components/schemas/impact'
+                            degreeImpactProcess:
+                              $ref: '#/components/schemas/impact'
+                            degreeImpactTech:
+                              $ref: '#/components/schemas/impact'
+                            processLevel1:
+                              description: This will return list of BPH process level 1 semicolon separated
+                              type: string
+                              nullable: true
+                            processLevel2:
+                              description: This will return list of BPH process level 2 semicolon separated
+                              type: string
+                              nullable: true
+                            processLevel3:
+                              description: This will return list of BPH process level 3 semicolon separated
+                              type: string
+                              nullable: true
+                            creator:
+                              description: Creator name
+                              type: string
+                              nullable: true
+                            location1:
+                              description: This will return list of location 1 semicolon separated
+                              type: string
+                              nullable: true
+                            location2:
+                              description: This will return list of location 2 semicolon separated
+                              type: string
+                              nullable: true
+                            location3:
+                              description: This will return list of location 3 semicolon separated
+                              type: string
+                              nullable: true
+                            notes:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  noteId:
+                                    type: string
+                                    format: uuid
+                                  noteText:
+                                    type: string
+                                  noteCreatedAt:
+                                    type: string
+                                    format: date-time
+                                    description: YYYY-MM-DDTHH:mm:ss.sssz
+                                  noteAuthorName:
+                                    type: string
+                                    format: uuid
+                                  noteEmojiReaction:
+                                    type: string
+                                  comments:
+                                    type: array
+                                    items:
+                                      type: string
+                                nullable: true
+                            modificationHistory:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  modificationId:
+                                    type: string
+                                    format: uuid
+                                  modificationText:
+                                    type: string
+                                  modificationCreatedAt:
+                                    type: string
+                                    format: date-time
+                                    description: YYYY-MM-DDTHH:mm:ss.sssz
+                                  modificationAuthorName:
+                                    type: string
+                                    format: uuid
+                                  modificationEmojiReaction:
+                                    type: string
+                                  comments:
+                                    type: array
+                                    items:
+                                      type: string
+                                nullable: true
+                            perceptionChange:
+                              $ref: '#/components/schemas/perception'
+                          required:
+                            - id
+                            - changeImpactUId
+                            - title
+                            - startDate
+                            - stakeholderGroups
+                            - numStakeholders
+                            - riskScore
+                            - summary
+                            - currentState
+                            - futureState
+                            - owner
+                            - riskLevel
+                            - riskLikelihood
+                            - degreeImpactPeople
+                            - degreeImpactProcess
+                            - degreeImpactTech
+                            - perceptionChange
+                    required:
+                      - changeImpactData
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'
+        '422':
+          description: If unknown data provided in request body
+          content:
+            application/json:
+              example:
+                success: false
+                error: Unknown data provided

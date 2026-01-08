@@ -1,0 +1,40 @@
+steps:
+  - task: Npm@1
+    displayName: 'Install only production dependencies'
+    inputs:
+      command: custom
+      customCommand: 'ci --omit=dev'
+      verbose: false
+
+  # clean up before packaging
+  - task: DeleteFiles@1
+    displayName: 'Delete unnecessary files'
+    inputs:
+      SourceFolder: '$(System.DefaultWorkingDirectory)'
+      RemoveDotFiles: true
+      Contents: |
+        .azure
+        .vscode
+        .git
+        .idea
+        azure
+        jest*
+        local.settings.json
+        robots.txt
+        swagger*.js
+        coverage
+        test
+        **/swagger.yml
+        **/sample.dat
+
+  - task: ArchiveFiles@2
+    displayName: 'Package WebAPI'
+    inputs:
+      rootFolderOrFile: '$(System.DefaultWorkingDirectory)'
+      includeRootFolder: false
+      archiveFile: '$(Build.ArtifactStagingDirectory)/WebAPI.zip'
+
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifact'
+    inputs:
+      ArtifactName: API

@@ -1,0 +1,78 @@
+paths:
+  /v2/upcoming-events:
+    get:
+      description: |
+       This API will be used to get comms upcoming events
+       
+        **Change Log**
+        <details>
+          <summary>**09/08/2024 -US: 21759 Comms Repo - Swagger and API endpoints validation.**</summary>
+
+          | Date       | Description                    | Changes                                                                                         |
+          | ---------- | -------------------------------| ------------------------------------------------------|
+          | 09/08/2024 | Changed the format of startDate|Changed the format of startDate from date to date-time |
+
+        </details>
+        <details>
+          <summary>**28/05/2024 -US: 16181 Key name consistency for communication APIs**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 22/05/2024 | Made key consistent across APIs     | Update key in response parameters: <br> - `CommunicationID` -> `id` <br>  - `Title` -> `name`  <br> - `StartDate` -> `startDate` |
+
+        </details>
+      parameters:
+        - name: id
+          in: query
+          description: It should be Program or Project UID
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: level
+          in: query
+          required: true
+          schema:
+            enum:
+              - PROGRAM
+              - PROJECT
+            type: string
+      responses:
+        '200':
+          description: Success Response
+          content:
+            application/json:
+              schema:
+                properties:
+                  success:
+                    type: 'boolean'
+                  data:
+                    type: 'array'
+                    nullable: true
+                    items:
+                      type: 'object'
+                      properties:
+                        id:
+                          type: 'string'
+                          format: uuid
+                        name:
+                          type: 'string'
+                        startDate:
+                          format: date-time
+                          type: string
+                          description: 'ISO 8601 Standard: YYYY-MM-DDTHH:MM:SS | YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS.SSZ'
+                      required:
+                        - 'id'
+                        - 'name'
+                        - 'startDate'
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

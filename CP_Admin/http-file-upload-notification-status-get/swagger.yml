@@ -1,0 +1,81 @@
+paths:
+    /v1/notification-status:
+      get:
+        description: |
+          This API will be used to get the notification status for a given project.
+        parameters:
+          - in: query
+            name: projectId
+            required: true
+            schema:
+              type: string
+              format: uuid
+            description: The UUID of the project
+          
+        responses:
+          '200':
+            description: 'Return notification status'
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    success:
+                      type: boolean
+                    data:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                        name:
+                          type: string
+                        emailId:
+                          type: string
+                        fileProcessingDetailId:
+                          type: string
+                          format: uuid
+                        projectId:
+                          type: string
+                          format: uuid
+                        topic:
+                          type: string
+                        createdBy:
+                          type: string
+                        modifiedOn:
+                          type: string
+                      required:
+                        - name
+                        - emailId
+                        - fileProcessingDetailId
+                        - projectId
+                        - topic
+                        - status
+                        - createdBy
+                        - modifiedOn
+                  required:
+                    - success
+                    - data
+          '400':
+            $ref: '#/components/responses/bad-request'
+          '401':
+            $ref: '#/components/responses/unauthorized'
+          '403':
+            $ref: '#/components/responses/forbidden'
+          '404':
+            $ref: '#/components/responses/not-found'
+          '422':
+            description: 'Unprocessable Entity'
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    success:
+                      type: boolean
+                    error:
+                      type: string
+                  required:
+                    - success
+                    - error
+          '500':
+            $ref: '#/components/responses/server-error'

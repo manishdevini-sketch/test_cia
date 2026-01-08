@@ -1,0 +1,80 @@
+paths:
+  /v1/projects:
+    get:
+      deprecated : true
+      description: |
+        This API will be used to Get projects list
+        
+        **Change Log**
+        <details>
+           <summary>**25/09/2024 -US: 24592 Project API- Fetch all date attributes in UTC format**</summary>
+
+           | Date       | Description                    | Changes                                          
+           | ---------- | ------------------------------ | ------------------------------------------------ 
+           | 25/09/2024 | Consistent format of date      | Consistent format of date                        
+
+         </details>
+      parameters:
+        - name: programId
+          in: query
+          description: id should be programId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Return list of projects'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      totalRecords:
+                        type: number
+                      projects:
+                        type: array
+                        items:
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            title:
+                              type: string
+                            description:
+                              type: string
+                              nullable: true
+                            modifiedOn:
+                              type: string
+                            riskLevel:
+                              $ref: '#/components/schemas/riskLevel'
+                            percentCompleted:
+                              type: integer
+                            status:
+                              $ref: '#/components/schemas/percentCompleted'
+                          required:
+                            - id
+                            - title
+                            - modifiedOn
+                            - riskLevel
+                            - percentCompleted
+                            - status
+                    required:
+                      - totalRecords
+                      - projects
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

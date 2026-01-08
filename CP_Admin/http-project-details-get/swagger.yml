@@ -1,0 +1,128 @@
+paths:
+  /v1/projects/{projectId}:
+    get:
+      description: |
+        This API will be used to Get projects list
+        
+        **Change Log**
+        <details>
+           <summary>**01/10/2024 -US: 24592 Project API- Fetch all date attributes in UTC format**</summary>
+
+           | Date       | Description                    | Changes                                          
+           | ---------- | ------------------------------ | ------------------------------------------------ 
+           | 01/10/2024 | Consistent format of date      | Consistent format of date                        
+
+         </details>
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Return project details'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      title:
+                        type: string
+                      programId:
+                        type: string
+                        format: uuid
+                      projectId:
+                        type: string
+                        format: uuid
+                      description:
+                        type: string
+                        nullable: true
+                      leads:
+                        type: string
+                        description: Leads associated with the project. Names are separated by ;
+                      workstreams:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                            identityLead:
+                              type: string
+                          required:
+                            - id
+                            - name
+                      phases:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                            startDate:
+                              type: string
+                              format: date
+                              description: YYYY-MM-DDTHH:mm:ss.sssZ  
+                            endDate:
+                              type: string
+                              format: date
+                              description: YYYY-MM-DDTHH:mm:ss.sssZ  
+                            milestones:
+                              type: array
+                              nullable: true
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                                  eventDate:
+                                    type: string
+                                    format: date
+                                    description: YYYY-MM-DDTHH:mm:ss.sssZ  
+                                required:
+                                  - id
+                                  - name
+                                  - eventDate
+                          required:
+                            - id
+                            - name
+                            - startDate
+                            - endDate
+                            - milestones
+                          nullable: true
+                    required:
+                      - title
+                      - programId
+                      - projectId
+                      - description
+                      - leads
+                      - workstreams
+                      - phases
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

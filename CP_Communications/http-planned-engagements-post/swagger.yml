@@ -1,0 +1,110 @@
+paths:
+  /v1/planned-engagements:
+    post:
+      deprecated: true
+      description: This API will be used to get planned Communication Engagement details
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  description: This can accept multiple ID comma separated [projectUid/programUid]
+                level:
+                  type: string
+                  enum:
+                    - PROJECT
+                    - PROGRAM
+                year:
+                  type: integer
+                  description: year should be in YYYY format
+                quarters:
+                  type: string
+                  description: quarters is optional or can be comma separated values if no value default is all quarters
+                content:
+                  type: string
+                  description: content is optional or can be comma separated values
+                channel:
+                  type: string
+                  description: channel is optional or can be comma separated values
+                workstreams:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                stakeholders:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location1:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location2:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location3:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph1:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph2:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                bph3:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+              required:
+                - id
+                - level
+                - year
+      responses:
+        '200':
+          description: It returns number of planned and actual communications data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        plannedComms:
+                          type: integer
+                        month:
+                          type: integer
+                        actualComms:
+                          type: integer
+                      required:
+                        - plannedComms
+                        - month
+                        - actualComms
+                    nullable: true
+                required:
+                  - success
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

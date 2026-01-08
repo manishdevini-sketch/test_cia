@@ -1,0 +1,55 @@
+paths:
+  /v2/delete:
+    delete:
+      description: |
+        This API will be used to delete the communications
+        
+        **Change Log**
+        <details>
+          <summary>**28/05/2024 -US: 16181 Key consistentency for comms API**</summary>
+
+          | Date       | Description                                     | Changes                                          |
+          | ---------- | ----------------------------------------------- | ------------------------------------------------ |
+          | 28/05/2024 | Replaced UIDs with ID to make it consistent     | Update key in request parameters: <br> - `projectUId` -> `projectId` <br>  - `communicationUIds` -> `communicationIds` |
+
+        </details>
+      parameters:
+        - name: projectId
+          in: query
+          description: It should be projectUID
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: communicationIds
+          in: query
+          description: List of communicationUID separated by comma
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - body
+                properties:
+                  success:
+                    type: boolean
+                  body :
+                    nullable: true
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

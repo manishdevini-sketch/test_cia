@@ -1,0 +1,58 @@
+paths:
+  /v1/groups/{clientUId}:
+    get:
+      deprecated: true
+      description: This API will be used to get stakeholder group details
+      parameters:
+        - name: clientUId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Return stakeholder details'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        clientUuid:
+                          type: string
+                          format: uuid
+                        stakeholderGroups:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              stakeholderUuid:
+                                type: string
+                                format: uuid
+                              stakeholderGroupName:
+                                type: string
+                            required:
+                              - stakeholderUuid
+                              - stakeholderGroupName                      
+                            nullable: true                        
+                      required:
+                        - clientUuid
+                        - stakeholderGroups                        
+                      nullable: true
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

@@ -1,0 +1,64 @@
+paths:
+  /v1/user/bulk-upload:
+    post:
+      description: |
+        This API will be used to upload users in bulk
+        
+        **Change Log**
+        <details>
+            <summary>**10/10/2024 - US25837 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 10/10/2024 | Made changes for joi validation to restrict various patterns     | Implemented custom joi validation from common library|
+
+        </details>
+        <details>
+            <summary>**01/04/2025 - Task36958 USerinfo Bulkupload validation integrate **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 01/04/2025 | Made changes for file/data validation for bulk upload integrate  | USerinfo Bulkupload validation integrate            |
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extension that exists in the blob storage
+                clientId:
+                  type: string
+                  format: uuid
+                fileProcessingDetailId:
+                  type: string
+                  description: Accept guid of fileProcessingDetailId
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+                - fileProcessingDetailId
+      responses:
+        '200':
+          $ref: '#/components/responses/bulkupload-success'
+        '400':
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/bad-request'
+                  - $ref: '#/components/schemas/file-size'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/file-not-found'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'
+        '500':
+          $ref: '#/components/responses/server-error'

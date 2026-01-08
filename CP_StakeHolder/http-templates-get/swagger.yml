@@ -1,0 +1,121 @@
+paths:
+    /v1/templates:
+        get:
+            deprecated: true
+            description: This API will be used to get template file data for stakeholder
+            parameters:
+                - name: id
+                  in: query
+                  description: id should be projectId or programId if queryType is excel it should be projectId
+                  required: true
+                  schema:
+                      type: 'string'
+                      format: 'uuid'
+                - name: level
+                  in: query
+                  description: level should be PROJECT or PROGRAM. level is required if queryType is raw
+                  schema:
+                      type: 'string'
+                      enum:
+                          - PROJECT
+                          # removed PROGRAM until having addressed the following stories
+                          # https://dev.azure.com/Ava-myRnD/240686_ChangePlatform/_workitems/edit/13415
+                          # https://dev.azure.com/Ava-myRnD/240686_ChangePlatform/_workitems/edit/13417
+                          # - PROGRAM
+                      default: PROJECT
+                - name: queryType
+                  in: query
+                  description: queryType should be raw or excel. Default is raw
+                  schema:
+                      type: 'string'
+                      enum:
+                          - raw
+                          - excel
+                      default: raw
+                - name: clientId
+                  in: query
+                  description: if queryType is excel clientId is required
+                  schema:
+                      type: 'string'
+                      format: 'uuid'
+                - name: projectName
+                  in: query
+                  description: if queryType is excel projectName is required
+                  schema:
+                      type: 'string'
+            responses:
+                '200':
+                    description: "Response contains stakeholder group information\n"
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    success:
+                                        type: boolean
+                                    data:
+                                        type: object
+                                        nullable: true
+                                        properties:
+                                            name:
+                                                type: string
+                                            level03:
+                                                type: string
+                                            personas:
+                                                type: string
+                                                nullable: true
+                                            groupDescription:
+                                                type: string
+                                            motivationsDesc:
+                                                type: string
+                                            concernsDesc:
+                                                type: string
+                                            estimateNoOfEmployees:
+                                                $ref: '#/components/schemas/est-no-of-employees'
+                                            location1:
+                                                type: string
+                                            location2:
+                                                type: string
+                                                nullable: true
+                                            location3:
+                                                type: string
+                                                nullable: true
+                                            influenceLevel:
+                                                $ref: '#/components/schemas/influence-level'
+                                            involvement:
+                                                $ref: '#/components/schemas/influence-level'
+                                            tgpsLink:
+                                                type: string
+                                                nullable: true
+                                            tgpsMapZone:
+                                                type: string
+                                                nullable: true
+                                        required:
+                                            - name
+                                            - groupDescription
+                                            - motivationsDesc
+                                            - concernsDesc
+                                            - estimateNoOfEmployees
+                                            - level03
+                                            - influenceLevel
+                                            - involvement
+                                            - location1
+                        application/vnd.ms-excel:
+                            schema:
+                                type: string
+                                description: encoded string
+                '400':
+                    $ref: '#/components/responses/bad-request'
+                '401':
+                    $ref: '#/components/responses/unauthorized'
+                '403':
+                    $ref: '#/components/responses/forbidden'
+                '404':
+                    description: If programId / projectId not found
+                    content:
+                        application/json:
+                            example:
+                                success: false
+                                error: Not Found
+                '500':
+                    $ref: '#/components/responses/server-error'

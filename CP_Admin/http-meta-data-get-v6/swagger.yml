@@ -1,0 +1,189 @@
+paths:
+  /v6/filter-meta-data:
+    get:
+      description: |
+        This API will be used to Get filters master data
+      parameters:
+        - in: query
+          name: clientId
+          description: 'It should be clientId'
+          schema:
+            type: string
+            format: uuid
+          required: true
+        - in: query
+          name: level
+          description: 'level should be PROGRAM or PROJECT'
+          schema:
+            type: string
+            enum:
+              - PROGRAM
+              - PROJECT
+          required: true
+        - in: query
+          name: id
+          description: 'id should be programId or projectId'
+          schema:
+            type: string
+            format: uuid
+          required: true
+        - in: query
+          name: pageType
+          description: 'id should be changeimpact or stakeholder or communication'
+          schema:
+            type: string
+            enum:
+            - changeimpact
+            - communication
+            - stakeholder
+          required: true
+      responses:
+        '200':
+          description: "Successfully retrieved metadata"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    description: "Indicates if the operation was successful"
+                  data:
+                    type: object
+                    properties:
+                      allMasterData:
+                        type: object
+                        properties:
+                          level:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                level01uid:
+                                  type: string
+                                level01name:
+                                  type: string
+                                level02uid:
+                                  type: string
+                                level02name:
+                                  type: string
+                                level03uid:
+                                  type: string
+                                level03name:
+                                  type: string
+                                level04uid:
+                                  type: string
+                                level04name:
+                                  type: string
+                          locations:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                Level04UId:
+                                  type: string
+                                Level04Name:
+                                  type: string
+                                Location1UId:
+                                  type: string
+                                LocationLevel1:
+                                  type: string
+                                Location2UId:
+                                  type: string
+                                LocationLevel2:
+                                  type: string
+                                Location3UId:
+                                  type: string
+                                locationlevel3:
+                                  type: string
+                          workstreams:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                Level04uid:
+                                  type: string
+                                l04Name:
+                                  type: string
+                                projectworkstreammapuid:
+                                  type: string
+                                WorkStreamName:
+                                  type: string
+                          businessProcessHierarchy:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                Level04uid:
+                                  type: string
+                                l04Name:
+                                  type: string
+                                bphId:
+                                  type: string
+                                bphName:
+                                  type: string
+                                bphLevel:
+                                  type: integer
+                                clientuid:
+                                  type: string
+                      workstreamJSON:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            Level04uid:
+                              type: string
+                            l04Name:
+                              type: string
+                            projectworkstreammapuid:
+                              type: string
+                            WorkStreamName:
+                              type: string
+                      bphJSON:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            Level04uid:
+                              type: string
+                            l04Name:
+                              type: string
+                            bphId:
+                              type: string
+                            bphName:
+                              type: string
+                            bphLevel:
+                              type: integer
+                            clientuid:
+                              type: string
+                      locationJSON:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            Level04UId:
+                              type: string
+                            Level04Name:
+                              type: string
+                            Location1UId:
+                              type: string
+                            LocationLevel1:
+                              type: string
+                            Location2UId:
+                              type: string
+                            LocationLevel2:
+                              type: string
+                            Location3UId:
+                              type: string
+                            locationlevel3:
+                              type: string
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

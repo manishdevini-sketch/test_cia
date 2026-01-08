@@ -1,0 +1,61 @@
+paths:
+  /v1/recommendation-ribbon:
+    get:
+      description: This API will be used to get comms recommendation ribbon details
+      parameters:
+        - name: projectId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Return list of Communication Recommendation Ribbon'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      properties:
+                        communicationRecommendationRibbonId:
+                          type: string
+                          format: uuid
+                          nullable: false
+                        title:
+                          type: string
+                          nullable: false
+                        description:
+                          type: string
+                          nullable: false
+                        whyUseIt:
+                          type: string
+                          nullable: false
+                        link:
+                          type: string
+                          nullable: true
+                      required:
+                        - communicationRecommendationRibbonId
+                        - title
+                        - description
+                        - whyUseIt
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

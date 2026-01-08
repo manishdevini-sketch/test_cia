@@ -1,0 +1,92 @@
+paths:
+  /v1/bulk-upload:
+    post:
+      deprecated: true
+      description: |
+        This API will be used to upload change impact data in bulk
+
+        **Change Log**
+        <details>
+          <summary>**12/07/2024 - Us 20283 CI Template API- Allow Line Breaks & Tab in Text Fields.**</summary>
+
+          | Date       | Description                                                                    | Changes                                          |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------ |
+          | 12/07/2024 | Allowed line break and tab for text field who has 2000 or more character limit | Allowed next line and tabs for : <br> - `Change Summary`<br> - `Current State` <br> - `Future State` <br> - `Notes`|
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extension that exist in the blob storage
+                clientId:
+                  type: string
+                  description: Accept guid of clientId
+                  format: uuid
+                projectId:
+                  type: string
+                  description: Accept guid of projectId
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+                - projectId
+      responses:
+        '200':
+          description: |-
+            1. If validation is success & data is inserted
+            2. If validation fails
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+                    nullable: true
+                required:
+                  - success
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: If file not found on blob
+          content:
+            application/json:
+              example:
+                success: false
+                error: File not found
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+                    enum:
+                      - Provided a mismatch project
+                      - Provide valid stakeholder
+                      - Provide valid Location 1
+                      - Provide valid Location 2
+                      - Provide valid Location 3
+                      - Project does not exists
+                      - Unknown data provided
+                      - Date should be between the project start and end date
+                required:
+                  - success
+                  - error
+        '500':
+          $ref: '#/components/responses/server-error'

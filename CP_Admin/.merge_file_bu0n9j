@@ -1,0 +1,132 @@
+paths:
+  /v1/programs/{programId}/projects:
+    post:
+      summary: Create new project
+      parameters:
+        - in: path
+          name: programId
+          schema:
+            type: string
+            format: uuid
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - title
+                - leads
+                - createdBy
+                - workstreams
+                - phases
+              type: object
+              properties:
+                status:
+                  enum:
+                    - Draft
+                    - null
+                  type: string
+                  nullable: true
+                title:
+                  type: string
+                leads:
+                  maxLength: 240
+                  type: string
+                description:
+                  type: string
+                createdBy:
+                  format: uuid
+                  type: string
+                workstreams:
+                  minItems: 1
+                  type: array
+                  items:
+                    required:
+                      - workstream
+                      - identityLead
+                    type: object
+                    properties:
+                      workstream:
+                        type: string
+                      identityLead:
+                        type: string
+                    additionalProperties: false
+                phases:
+                  minItems: 1
+                  type: array
+                  items:
+                    required:
+                      - name
+                      - startDate
+                      - endDate
+                      - milestones
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      startDate:
+                        format: date-time
+                        type: string
+                        not:
+                          type: date
+                          enum:
+                            - null
+                            - ''
+                      endDate:
+                        format: date
+                        type: string
+                        not:
+                          type: date
+                          enum:
+                            - null
+                            - ''
+                      milestones:
+                        minItems: 1
+                        type: array
+                        items:
+                          required:
+                            - milestone
+                            - milestoneDate
+                          type: object
+                          properties:
+                            milestone:
+                              type: string
+                            milestoneDate:
+                              format: date-time
+                              type: string
+                              not:
+                                type: date
+                                enum:
+                                  - null
+                                  - ''
+                          additionalProperties: false
+                    additionalProperties: false
+      responses:
+        "200":
+          description: Return status of newly created project
+          content:
+            application/json:
+              schema:
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      id: 
+                        type: number
+                      name: 
+                        type: string
+                      projectUID:
+                        type: string
+                        format: uuid
+        "400":
+          $ref: "#/components/responses/bad-request"
+        "401":
+          $ref: "#/components/responses/unauthorized"
+        "403":
+          $ref: "#/components/responses/forbidden"
+        "404":
+          $ref: "#/components/responses/not-found"
+        "500":
+          $ref: "#/components/responses/server-error"

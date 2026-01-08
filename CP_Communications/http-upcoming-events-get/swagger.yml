@@ -1,0 +1,59 @@
+paths:
+  /v1/upcoming-events:
+    get:
+      deprecated: true
+      description: This API will be used to get comms upcoming events
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: level
+          in: query
+          required: true
+          schema:
+            enum:
+              - PROGRAM
+              - PROJECT
+            type: string
+      responses:
+        '200':
+          description: Success Response
+          content:
+            application/json:
+              schema:
+                properties:
+                  success:
+                    type: 'boolean'
+                  data:
+                    type: 'array'
+                    nullable: true
+                    items:
+                      type: 'object'
+                      properties:
+                        CommunicationID:
+                          type: 'string'
+                          format: uuid
+                        Title:
+                          type: 'string'
+                        StartDate:
+                          format: date-time
+                          type: string
+                          description: 'ISO 8601 Standard: YYYY-MM-DDTHH:MM:SS | YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS.SSZ'
+                      required:
+                        - 'CommunicationID'
+                        - 'Title'
+                        - 'StartDate'
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

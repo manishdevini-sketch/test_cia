@@ -1,0 +1,423 @@
+# Test Cases for Bulk Management Suite
+
+## Overview
+This document contains comprehensive test cases generated for the Bulk Management Suite implementation. The test cases cover all user stories with functional, negative, boundary, and integration test scenarios.
+
+---
+
+## Test Case 1: Stakeholder Bulk Edit - Single-Select Fields
+
+### TC-001: Verify Dynamic Option Loading for Single-Select Fields in Bulk Edit Modal
+**Test Description:** Ensure that the options for single-select fields are dynamically loaded based on backend metadata when the Bulk Edit Modal is opened.
+**Expected Result:** Options for single-select fields are dynamically loaded and match the backend metadata.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Stakeholders section.
+3. Select multiple Stakeholder records.
+4. Open the Bulk Edit Modal.
+5. Verify that the options for single-select fields are dynamically loaded.
+**CR-UId:** 9d3b8745-fb5e-4b8d-abe0-dd1d58be5f3d
+**Test Case UId:** f8c79fcf-97e4-4173-a151-8647c403f0bc
+
+### TC-002: Validate Error Message for Invalid Option Selection in Single-Select Field
+**Test Description:** Verify that an error message is displayed when an invalid option is selected in a single-select field during bulk editing.
+**Expected Result:** An error message is displayed, and submission is blocked when an invalid option is selected.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Stakeholders section.
+3. Select multiple Stakeholder records.
+4. Open the Bulk Edit Modal.
+5. Select an invalid option in a single-select field.
+6. Attempt to save changes and verify the error message.
+**CR-UId:** 9d3b8745-fb5e-4b8d-abe0-dd1d58be5f3d
+**Test Case UId:** bace83a6-d402-4780-b8ca-6a189a26843d
+
+### TC-003: Verify Successful Update of Single-Select Fields in Bulk Edit Modal
+**Test Description:** Ensure that valid updates to single-select fields in the Bulk Edit Modal are reflected in both the frontend and backend.
+**Expected Result:** Updates to single-select fields are successfully saved and reflected in both the frontend and backend.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Stakeholders section.
+3. Select multiple Stakeholder records.
+4. Open the Bulk Edit Modal.
+5. Select valid options for single-select fields.
+6. Save changes and verify updates in both the frontend and backend.
+**CR-UId:** 9d3b8745-fb5e-4b8d-abe0-dd1d58be5f3d
+**Test Case UId:** 44ace400-0582-4d6a-971f-50a5527d86d9
+
+### TC-004: Validate Error Handling for Missing Required Fields in Bulk Edit Modal
+**Test Description:** Verify that an error message is displayed when required single-select fields are left blank during bulk editing.
+**Expected Result:** An error message is displayed, and submission is blocked when required single-select fields are left blank.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Stakeholders section.
+3. Select multiple Stakeholder records.
+4. Open the Bulk Edit Modal.
+5. Leave required single-select fields blank.
+6. Attempt to save changes and verify the error message.
+**CR-UId:** 9d3b8745-fb5e-4b8d-abe0-dd1d58be5f3d
+**Test Case UId:** 156ec53a-533e-4e43-81dd-ba0601e860e4
+
+### TC-005: Verify Audit Logging for Bulk Edit Operations on Single-Select Fields
+**Test Description:** Ensure that audit logs are updated correctly for bulk edit operations on single-select fields.
+**Expected Result:** Audit logs are updated with accurate details for bulk edit operations on single-select fields.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Stakeholders section.
+3. Select multiple Stakeholder records.
+4. Open the Bulk Edit Modal.
+5. Make changes to single-select fields.
+6. Save changes and verify the audit logs for accuracy.
+**CR-UId:** 9d3b8745-fb5e-4b8d-abe0-dd1d58be5f3d
+**Test Case UId:** 8b055e25-d11d-41e2-ba19-7ee6e0a6d23e
+
+### TC-006: Validate Performance of Bulk Edit Modal with Large Number of Records
+**Test Description:** Ensure that the Bulk Edit Modal performs efficiently when editing single-select fields for a large number of Stakeholder records.
+**Expected Result:** The Bulk Edit Modal performs efficiently without delays or errors when handling a large number of records.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Stakeholders section.
+3. Select a large number of Stakeholder records.
+4. Open the Bulk Edit Modal.
+5. Make changes to single-select fields.
+6. Save changes and verify performance.
+**CR-UId:** 9d3b8745-fb5e-4b8d-abe0-dd1d58be5f3d
+**Test Case UId:** cd7795d4-f619-4760-8d24-03b3a68fdd24
+
+### TC-007: Verify Undo Functionality for Bulk Edit Operations on Single-Select Fields
+**Test Description:** Ensure that the undo functionality works correctly for bulk edit operations on single-select fields.
+**Expected Result:** Undo functionality reverts changes made to single-select fields during bulk editing.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Stakeholders section.
+3. Select multiple Stakeholder records.
+4. Open the Bulk Edit Modal.
+5. Make changes to single-select fields.
+6. Use the undo functionality and verify that changes are reverted.
+**CR-UId:** 9d3b8745-fb5e-4b8d-abe0-dd1d58be5f3d
+**Test Case UId:** d77b1969-0491-4663-8be6-3369896f3610
+
+### TC-008: Validate Edge Case for Empty Option List in Single-Select Field
+**Test Description:** Verify that the Bulk Edit Modal handles cases where the single-select field has no available options.
+**Expected Result:** The Bulk Edit Modal displays an appropriate message when the single-select field has no available options.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Stakeholders section.
+3. Select multiple Stakeholder records.
+4. Open the Bulk Edit Modal.
+5. Verify the behavior when a single-select field has no available options.
+**CR-UId:** 9d3b8745-fb5e-4b8d-abe0-dd1d58be5f3d
+**Test Case UId:** 10d5742a-a910-4893-86b5-2cf8ffe25884
+
+### TC-009: Verify Consistency Between Single-Record and Bulk Edit for Single-Select Fields
+**Test Description:** Ensure that the behavior of single-select fields in the Bulk Edit Modal is consistent with the single-record edit experience.
+**Expected Result:** The behavior of single-select fields in the Bulk Edit Modal matches the single-record edit experience.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Stakeholders section.
+3. Edit a single Stakeholder record and note the behavior of single-select fields.
+4. Select multiple Stakeholder records.
+5. Open the Bulk Edit Modal and compare the behavior of single-select fields.
+**CR-UId:** 9d3b8745-fb5e-4b8d-abe0-dd1d58be5f3d
+**Test Case UId:** be9ef109-4036-401f-a79a-2ed781ea697f
+
+### TC-010: Validate Error Handling for Backend Validation Failures in Bulk Edit Modal
+**Test Description:** Verify that an error banner is displayed when a backend validation failure occurs during bulk editing of single-select fields.
+**Expected Result:** An error banner is displayed, and no partial updates are made when a backend validation failure occurs.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Stakeholders section.
+3. Select multiple Stakeholder records.
+4. Open the Bulk Edit Modal.
+5. Make changes to single-select fields.
+6. Simulate a backend validation failure and verify the error banner.
+**CR-UId:** 9d3b8745-fb5e-4b8d-abe0-dd1d58be5f3d
+**Test Case UId:** 6f74212c-ffd4-4561-9435-6d3e2be18807
+
+---
+
+## Test Case 2: Change Impact Date Field Handling
+
+### TC-011: Validate Successful Bulk Update of Valid Date Ranges
+**Test Description:** Ensure that valid Start Date and End Date combinations are successfully updated for multiple Change Impact records.
+**Expected Result:** All selected records are updated with the provided valid Start Date and End Date values, and changes are reflected in both frontend and backend.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impacts page.
+3. Open the Bulk Edit Modal.
+4. Select multiple records.
+5. Use the date picker to set valid Start Date and End Date values.
+6. Click the Update button.
+7. Verify that the updates are reflected in the frontend and backend.
+**CR-UId:** 4f096688-bfba-4650-8463-116433f68b40
+**Test Case UId:** d33085bb-6720-4d31-abb4-7a884332e546
+
+### TC-012: Verify Error Message for Start Date After End Date
+**Test Description:** Ensure that an error message is displayed when the Start Date is set after the End Date for any record.
+**Expected Result:** An error message is displayed, and the update is blocked until the issue is resolved.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impacts page.
+3. Open the Bulk Edit Modal.
+4. Select multiple records.
+5. Use the date picker to set a Start Date that is after the End Date.
+6. Click the Update button.
+7. Verify that an error message is displayed and no updates are made.
+**CR-UId:** 4f096688-bfba-4650-8463-116433f68b40
+**Test Case UId:** b359ca02-fcb0-4753-bf63-30e9ba6524e4
+
+### TC-013: Validate Bulk Edit Modal Handles Invalid Date Formats
+**Test Description:** Ensure that the Bulk Edit Modal rejects invalid date formats and displays an appropriate error message.
+**Expected Result:** Invalid date formats are rejected, and an error message is displayed without making any updates.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impacts page.
+3. Open the Bulk Edit Modal.
+4. Select multiple records.
+5. Manually input an invalid date format in the Start Date or End Date field.
+6. Click the Update button.
+7. Verify that an error message is displayed and no updates are made.
+**CR-UId:** 4f096688-bfba-4650-8463-116433f68b40
+**Test Case UId:** 7604d939-f730-4f8b-8374-b23be91eb96b
+
+### TC-014: Verify Backend Validation for Overlapping Date Ranges
+**Test Description:** Ensure that overlapping date ranges for the same record are rejected by backend validation.
+**Expected Result:** An error message is displayed, and the update is blocked for overlapping date ranges.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impacts page.
+3. Open the Bulk Edit Modal.
+4. Select multiple records with overlapping date ranges.
+5. Use the date picker to set overlapping Start Date and End Date values.
+6. Click the Update button.
+7. Verify that an error message is displayed and no updates are made.
+**CR-UId:** 4f096688-bfba-4650-8463-116433f68b40
+**Test Case UId:** 1da2fcb3-5e10-4948-80a7-672f5017a740
+
+### TC-015: Validate Performance of Bulk Edit for Large Number of Records
+**Test Description:** Ensure that the Bulk Edit Modal performs efficiently when updating a large number of records.
+**Expected Result:** The Bulk Edit operation completes successfully within an acceptable time frame without performance degradation.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impacts page.
+3. Open the Bulk Edit Modal.
+4. Select a large number of records (e.g., 1000).
+5. Use the date picker to set valid Start Date and End Date values.
+6. Click the Update button.
+7. Measure the time taken for the operation to complete and verify no performance issues.
+**CR-UId:** 4f096688-bfba-4650-8463-116433f68b40
+**Test Case UId:** 94674f3d-815c-4933-92cb-70784b592f9c
+
+### TC-016: Verify Undo Functionality for Bulk Date Updates
+**Test Description:** Ensure that users can undo bulk date updates and revert to the previous state.
+**Expected Result:** The selected records are reverted to their previous Start Date and End Date values.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impacts page.
+3. Open the Bulk Edit Modal.
+4. Select multiple records.
+5. Use the date picker to set new Start Date and End Date values.
+6. Click the Update button.
+7. Click the Undo button and verify that the records revert to their previous values.
+**CR-UId:** 4f096688-bfba-4650-8463-116433f68b40
+**Test Case UId:** 5a669ecc-88ce-46cb-8167-dee6f2fd1cac
+
+### TC-017: Validate Date Picker UI for Accessibility Compliance
+**Test Description:** Ensure that the date picker in the Bulk Edit Modal meets accessibility standards.
+**Expected Result:** The date picker is accessible via keyboard navigation and screen readers, and all elements are labeled appropriately.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impacts page.
+3. Open the Bulk Edit Modal.
+4. Navigate through the date picker using the keyboard.
+5. Verify that all elements are accessible and labeled for screen readers.
+**CR-UId:** 4f096688-bfba-4650-8463-116433f68b40
+**Test Case UId:** 42278d08-c3ab-4a59-bf0d-07ca545a31ac
+
+### TC-018: Verify Audit Logging for Bulk Date Updates
+**Test Description:** Ensure that all bulk date updates are logged in the audit trail with details of the changes made.
+**Expected Result:** The audit log contains entries for each bulk update, including the user, timestamp, and updated values.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impacts page.
+3. Open the Bulk Edit Modal.
+4. Select multiple records.
+5. Use the date picker to set valid Start Date and End Date values.
+6. Click the Update button.
+7. Navigate to the audit log and verify the entries for the bulk update.
+**CR-UId:** 4f096688-bfba-4650-8463-116433f68b40
+**Test Case UId:** 540889fa-6665-4188-bc57-77bef48b52e3
+
+### TC-019: Validate System Behavior for Empty Date Fields
+**Test Description:** Ensure that leaving the Start Date or End Date field empty triggers an appropriate error message.
+**Expected Result:** An error message is displayed, and the update is blocked until the missing fields are filled.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impacts page.
+3. Open the Bulk Edit Modal.
+4. Select multiple records.
+5. Leave the Start Date or End Date field empty.
+6. Click the Update button.
+7. Verify that an error message is displayed and no updates are made.
+**CR-UId:** 4f096688-bfba-4650-8463-116433f68b40
+**Test Case UId:** 34af00b5-6a2f-4dd9-9c1d-421fdf18123f
+
+### TC-020: Verify Integration with Backend for Date Validation
+**Test Description:** Ensure that the frontend date validation is consistent with backend validation rules.
+**Expected Result:** The frontend and backend validations are consistent, and no discrepancies occur during the update process.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impacts page.
+3. Open the Bulk Edit Modal.
+4. Select multiple records.
+5. Use the date picker to set valid and invalid date combinations.
+6. Click the Update button.
+7. Verify that the frontend and backend validations produce consistent results.
+**CR-UId:** 4f096688-bfba-4650-8463-116433f68b40
+**Test Case UId:** 331b1599-5bbf-4bee-a0ac-1efda0fbaa0d
+
+---
+
+## Test Case 3: Change Impact Multi-Select Field Handling
+
+### TC-021: Validate Add Operation Appends New Values to Multi-Select Field Without Duplicates
+**Test Description:** Ensure that selecting the Add operation appends new values to the existing values for each record, ignoring duplicates.
+**Expected Result:** New values are appended to the existing values for each record, and duplicates are ignored.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impact page for a program or project.
+3. Open the Bulk Edit Modal for Change Impact records.
+4. Select a multi-select field and choose the Add operation.
+5. Select new values and click Update.
+6. Verify that the new values are appended to the existing values without duplicates.
+**CR-UId:** 4f7351a9-0ea5-4acb-96e0-74a13f06e994
+**Test Case UId:** 6ab67e7d-f679-4ba3-8cbb-60363b1c52ce
+
+### TC-022: Validate Remove Operation Removes Selected Values from Multi-Select Field
+**Test Description:** Ensure that selecting the Remove operation removes the selected values from each record, leaving records with no matching values unchanged.
+**Expected Result:** Selected values are removed from each record, and records with no matching values remain unchanged.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impact page for a program or project.
+3. Open the Bulk Edit Modal for Change Impact records.
+4. Select a multi-select field and choose the Remove operation.
+5. Select values to remove and click Update.
+6. Verify that the selected values are removed from each record.
+**CR-UId:** 4f7351a9-0ea5-4acb-96e0-74a13f06e994
+**Test Case UId:** b2ca3d20-6435-4e19-92a4-f16cf8696ef6
+
+### TC-023: Validate Replace Operation Replaces All Current Values in Multi-Select Field
+**Test Description:** Ensure that selecting the Replace operation replaces all current values in the multi-select field with the new values for each record.
+**Expected Result:** All current values in the multi-select field are replaced with the new values for each record.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impact page for a program or project.
+3. Open the Bulk Edit Modal for Change Impact records.
+4. Select a multi-select field and choose the Replace operation.
+5. Select new values and click Update.
+6. Verify that all current values are replaced with the new values.
+**CR-UId:** 4f7351a9-0ea5-4acb-96e0-74a13f06e994
+**Test Case UId:** beaa2d02-ee49-4151-9f28-9f679aa30c73
+
+### TC-024: Verify Error Handling for Invalid Multi-Select Field Values
+**Test Description:** Ensure that an error message is displayed and submission is blocked when invalid values are selected in a multi-select field.
+**Expected Result:** An error message is displayed, and submission is blocked when invalid values are selected in a multi-select field.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impact page for a program or project.
+3. Open the Bulk Edit Modal for Change Impact records.
+4. Select a multi-select field and choose invalid values.
+5. Attempt to save changes and verify that an error message is displayed and submission is blocked.
+**CR-UId:** 4f7351a9-0ea5-4acb-96e0-74a13f06e994
+**Test Case UId:** b87493a2-0714-46e9-a540-db64cc4e410a
+
+### TC-025: Validate Mandatory Field Rules Enforcement During Bulk Edit
+**Test Description:** Ensure that all mandatory field rules are enforced during bulk editing of multi-select fields.
+**Expected Result:** Mandatory field rules are enforced, and submission is blocked if any mandatory field is left incomplete.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impact page for a program or project.
+3. Open the Bulk Edit Modal for Change Impact records.
+4. Select a multi-select field and leave a mandatory field incomplete.
+5. Attempt to save changes and verify that submission is blocked with an appropriate error message.
+**CR-UId:** 4f7351a9-0ea5-4acb-96e0-74a13f06e994
+**Test Case UId:** 1f15ae2e-98d8-4812-9207-4e36053ac511
+
+### TC-026: Verify Atomicity of Bulk Edit Operations for Multi-Select Fields
+**Test Description:** Ensure that all updates made via the Bulk Edit Modal are committed atomically, with no partial updates in case of errors.
+**Expected Result:** All updates are committed atomically, and no partial updates occur. An error banner is displayed in the UI if the operation fails.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impact page for a program or project.
+3. Open the Bulk Edit Modal for Change Impact records.
+4. Perform valid Add, Remove, and Replace operations on multiple records.
+5. Simulate a backend error during the update process.
+6. Verify that no partial updates are made, and an error banner is displayed in the UI.
+**CR-UId:** 4f7351a9-0ea5-4acb-96e0-74a13f06e994
+**Test Case UId:** 6103cb88-47a2-43e9-9e18-e58de918a86c
+
+### TC-027: Validate UI and Backend Consistency After Bulk Edit
+**Test Description:** Ensure that all changes made via the Bulk Edit Modal are consistently reflected in the UI and backend, including related mapping and scoring tables.
+**Expected Result:** All changes are consistently reflected in the UI and backend, including related mapping and scoring tables.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impact page for a program or project.
+3. Open the Bulk Edit Modal for Change Impact records.
+4. Perform valid Add, Remove, and Replace operations on multiple records.
+5. Click the Update button and verify that all changes are reflected in the UI.
+6. Verify that the backend, including related mapping and scoring tables, reflects the same changes.
+**CR-UId:** 4f7351a9-0ea5-4acb-96e0-74a13f06e994
+**Test Case UId:** ccb106a9-08c3-419e-841b-0c06348f5581
+
+### TC-028: Verify Error Handling for Backend Validation Failure
+**Test Description:** Ensure that an error banner is displayed, and no partial updates are made when a backend validation failure occurs during bulk editing.
+**Expected Result:** An error banner is displayed, and no partial updates are made when a backend validation failure occurs. All selected records remain unchanged.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impact page for a program or project.
+3. Open the Bulk Edit Modal for Change Impact records.
+4. Perform a bulk edit operation on multiple records.
+5. Simulate a backend validation failure.
+6. Verify that an error banner is displayed and no partial updates are made.
+**CR-UId:** 4f7351a9-0ea5-4acb-96e0-74a13f06e994
+**Test Case UId:** a7501a5d-3809-450d-9afc-d98046034bca
+
+### TC-029: Validate Performance of Bulk Edit Modal with Large Data Sets
+**Test Description:** Ensure that the Bulk Edit Modal performs efficiently when handling a large number of Change Impact records.
+**Expected Result:** The Bulk Edit Modal performs efficiently, with no significant delays or performance issues when handling a large number of records.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impact page for a program or project.
+3. Open the Bulk Edit Modal for Change Impact records.
+4. Select a large number of records for bulk editing.
+5. Perform Add, Remove, and Replace operations on the selected records.
+6. Verify that the operations are completed efficiently without performance issues.
+**CR-UId:** 4f7351a9-0ea5-4acb-96e0-74a13f06e994
+**Test Case UId:** b7166ab0-db22-48aa-945f-159a60ca6333
+
+### TC-030: Verify Accessibility Compliance of Bulk Edit Modal
+**Test Description:** Ensure that the Bulk Edit Modal meets accessibility standards, including keyboard navigation and screen reader support.
+**Expected Result:** The Bulk Edit Modal meets accessibility standards, allowing users to navigate and interact using a keyboard and screen reader.
+**Test Steps:**
+1. Login to the application with edit permissions.
+2. Navigate to the Change Impact page for a program or project.
+3. Open the Bulk Edit Modal for Change Impact records.
+4. Use keyboard navigation to interact with the modal.
+5. Use a screen reader to verify that all elements are accessible and properly labeled.
+6. Verify that the modal meets accessibility standards.
+**CR-UId:** 4f7351a9-0ea5-4acb-96e0-74a13f06e994
+**Test Case UId:** f02cc40a-7e2a-4c0e-9fb8-8a25b0b5028f
+
+---
+
+## Summary
+- **Total Test Cases:** 30
+- **Coverage Areas:** 
+  - Single-Select Field Handling (10 test cases)
+  - Date Field Handling and Validation (10 test cases)
+  - Multi-Select Field Handling (10 test cases)
+- **Test Types:** Functional, Negative, Boundary, Integration, Performance, Accessibility
+- **Mapped User Stories:** 3 comprehensive user stories covering all bulk edit scenarios
+- **Clear Traceability:** Each test case is linked to its corresponding Change Request UID for proper tracking
+
+All test cases include detailed acceptance criteria validation and ensure comprehensive coverage of the bulk management functionality requirements.

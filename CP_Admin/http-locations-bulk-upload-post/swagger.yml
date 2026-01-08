@@ -1,0 +1,91 @@
+paths:
+  /v1/locations/bulk-upload:
+    post:
+      description: |
+        This API will be used to upload locations data in bulk
+        
+        **Change Log**
+        <details>
+            <summary>**10/10/2024 - US25837 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 10/10/2024 | Made changes for joi validation to restrict various patterns     | Implementedcustom joi validation from common library|
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extention that exist in the blob storage
+                clientId:
+                  type: string
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+      responses:
+        '200':
+          $ref: '#/components/responses/bulkupload-success'
+        '400':
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/bad-request'
+                  - $ref: '#/components/schemas/file-size'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'
+        '500':
+          $ref: '#/components/responses/server-error'
+        '404':
+          $ref: '#/components/responses/file-not-found'
+components:
+  schemas:
+    success:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            totalRecordToBeInserted:
+              type: number
+              example: 2
+            totalRecordInserted:
+              type: number
+              example: 1
+            totalFailedInserted:
+              type: number
+              example: 1
+            errorFileName:
+              type: string
+              example: 'error-file-name.csv'
+              nullable: true
+      required:
+        - success
+        - data
+    blobfilenotfound:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        data:
+          type: string
+          example: null
+          nullable: true
+      required:
+        - success
+        - data

@@ -1,0 +1,130 @@
+paths:
+  /v1/datavalidation-error:
+    get:
+      description: This API will be used to get data validation error for changeImpact bulk upload
+      parameters:
+        - name: fileProcessingDetailUId
+          in: query
+          description: it should be fileProcessingDetailUId from ChangeImpactBulkUploadError table (required)
+          required: true
+          schema:
+            type: 'string'
+            format: 'uuid'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    required:
+                      - fileProcessingDetailId
+                      - errorFileName
+                      - error
+                    properties:
+                      fileProcessingDetailId:
+                        type: string
+                        format: uuid
+                      errorFileName:
+                        type: string
+                      error:
+                        type: string
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: If programId / projectId not found
+          content:
+            application/json:
+              example:
+                success: false
+                error: Not Found
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+                    enum:
+                      - Invalid data provided.
+                      - Unknown data provided
+                required:
+                  - success
+                  - error
+        '500':
+          $ref: '#/components/responses/server-error'
+
+components:
+  responses:
+    bad-request:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+              error:
+                type: string
+            required:
+              - success
+              - error
+    unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+              error:
+                type: string
+            required:
+              - success
+              - error
+    forbidden:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+              error:
+                type: string
+            required:
+              - success
+              - error
+    server-error:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+              error:
+                type: string
+            required:
+              - success
+              - error

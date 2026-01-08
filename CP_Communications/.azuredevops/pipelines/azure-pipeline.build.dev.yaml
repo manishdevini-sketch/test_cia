@@ -1,0 +1,47 @@
+# Continuous integration triggers.
+trigger:
+  batch: true # Batch changes if multiple CI triggers occur in a short period of time.
+  branches:
+    include:
+      - 'dev_Feature'
+
+parameters:
+  - name: image
+    displayName: Pool Image
+    default: 'ubuntu-latest'
+    values:
+      - windows-latest
+      - ubuntu-latest
+      - macOS-latest
+  - name: isApiSchemaBreakingChange
+    displayName: Does the API schema contain a breaking change?
+    type: boolean
+    default: false
+  - name: generateSonarReport
+    displayName: Generate SonarQube report?
+    type: boolean
+    default: false
+
+variables:
+  - group: npm-registry
+
+name: $(date:yyyyMMdd)$(rev:.r)
+
+extends:
+  template: azure-pipeline.build.shared.yaml
+  parameters:
+    image: ${{ parameters.image }}
+    buildSteps:
+      - template: azure-pipeline.install.template.yaml
+#      - template: azure-pipeline.coverage.template.yaml
+      - ${{ if eq(parameters.generateSonarReport, true) }}:
+#          - template: azure-pipeline.code-quality.template.yaml
+      - template: azure-pipeline.openapi-schema.template.yaml
+      - ${{ if eq(parameters.isApiSchemaBreakingChange, false) }}:
+          - task: Npm@1
+            displayName: 'Check for API schema breaking changes'
+            inputs:
+              command: custom
+              customCommand: 'run swagger:changes'
+              verbose: false
+      - template: azure-pipeline.publish-artifact.template.yaml

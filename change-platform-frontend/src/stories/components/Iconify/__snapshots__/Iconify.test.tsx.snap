@@ -1,0 +1,11 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Iconify Component should match the snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="MuiBox-root css-gp7vi8"
+    data-testid="iconify-component"
+    icon="sample-icon"
+  />
+</DocumentFragment>
+`;

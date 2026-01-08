@@ -1,0 +1,58 @@
+paths:
+  /v1/delete-program-project:
+    post:
+      description: |
+        This API will be used to delete a program or project
+        
+        **Change Log**
+         <details>
+          <summary>**04/09/2024 -US: 23191 API PT Fixes**</summary>
+
+          | Date       | Description                                                                                                 | Changes                                                                                         |
+          | ---------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------|
+          | 04/09/2024 | Created http-program-project-admin-delete-post by replicating http-program-project-delete delete method     | Changed the method from delete to post
+
+        </details>
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                level:
+                   type: string
+                   enum:
+                    - PROGRAM
+                    - PROJECT
+              required:
+                - id
+                - level
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                properties:
+                  success:
+                    type: boolean
+                  body:
+                    type: string
+                    nullable: true
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

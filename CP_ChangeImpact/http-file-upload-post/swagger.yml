@@ -1,0 +1,79 @@
+paths:
+  /v1/file-upload:
+    post:
+      description: |
+        This API will be used to upload file details
+
+        **Change Log**
+        <details>
+          <summary>**21/11/2024 -task: 27924  file upload details in CIFileProcessingDetail**</summary>
+
+          | Date       | Description                                                                    | Changes                                                                                         |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------|
+          | 25/07/2024 | Created file upload details in CIFileProcessingDetail table                    | Created file upload details in CIFileProcessingDetail table                                     |
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extension that exist in the blob storage
+                clientId:
+                  type: string
+                  description: Accept guid of clientId
+                  format: uuid
+                projectId:
+                  type: string
+                  description: Accept guid of projectId
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+                - projectId
+      responses:
+        '200':
+          description: When at least one record is inserted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                required:
+                  - success
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: If file not found on blob
+          content:
+            application/json:
+              example:
+                success: false
+                error: File not found
+        '422':
+          description: 'Invalid params, payload, file format'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  error:
+                    type: string
+                    example: Invalid file Format
+                required:
+                  - success
+                  - error
+        '500':
+          $ref: '#/components/responses/server-error'

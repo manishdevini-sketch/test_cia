@@ -1,0 +1,30 @@
+paths:
+  /v1/communications/template/date:
+    get:
+      summary: GetCommTemplateDate
+      description: GetCommTemplateDate
+      operationId: get-getcommtemplatedate
+      parameters:
+        - name: templateName
+          in: query
+          description: Name of the template.
+          required: true
+          schema:
+            type: ''
+      responses:
+        '200':
+          description: Last updated date of the template
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  updatedAt: '2023-12-04T13:44:41.8270000+00:00'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

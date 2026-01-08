@@ -1,0 +1,18 @@
+steps:
+  - checkout: self
+    displayName: 'Clone repository'
+    fetchDepth: 1 # Shallow clone
+    clean: true # Ensures that the working directory is clean before checkout
+
+  - task: NodeTool@0
+    displayName: 'Install Node 20.x'
+    inputs:
+      versionSpec: '20.x'
+
+  - task: Npm@1
+    displayName: 'Install dependencies'
+    inputs:
+      command: ci
+      customRegistry: useFeed
+      customFeed: '$(npmFeedId)'
+      verbose: false

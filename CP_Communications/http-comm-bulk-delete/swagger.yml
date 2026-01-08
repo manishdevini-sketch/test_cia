@@ -1,0 +1,62 @@
+paths:
+  /v1/bulk-delete:
+    post:
+      description: |
+        This API will be used for bulk delete of communication data.
+
+        **Change Log**
+        <details>
+        <summary>**05/12/2024 - US28643 Implement endpoint for bulk delete**</summary>
+
+        | Date       | Description                                                | Changes                                           |
+        | ---------- | ---------------------------------------------------------- | ------------------------------------------------- |
+        | 05/12/2024 | Created new endpoint for bulk delete                       | Added new endpoint for bulk delete                |
+        
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - level
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                level:
+                  type: string
+                  enum:
+                    - PROJECT
+                    - PROGRAM
+                communicationIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - body
+                properties:
+                  success:
+                    type: boolean
+                  body:
+                    nullable: true
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

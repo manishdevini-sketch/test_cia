@@ -1,0 +1,60 @@
+paths:
+    '/v1/bulk-upload':
+        post:
+            deprecated: true 
+            description: | 
+                This API will be used to upload stakeholder data in bulk
+                **Change Log**
+                <details>
+                <summary>**17/07/2024 - BUG_20748 The uploaded SG is not showing in downloaded CI and Comms template **</summary>
+
+                | Date       | Description                                                       | Changes                                          |
+                | ---------- | ----------------------------------------------------------------- | ------------------------------------------------ |
+                | 17/07/2024 | The uploaded SG is not showing in downloaded CI and Comms template| Added changes to remove the cache from communications and CI templates|
+
+                </details>
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                fileName:
+                                    type: string
+                                clientId:
+                                    type: string
+                                    format: uuid
+                                projectId:
+                                    type: string
+                                    format: uuid
+                            required:
+                                - fileName
+                                - clientId
+                                - projectId
+            responses:
+                '200':
+                    description: 'Response contains stakeholder group information'
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    success:
+                                        type: boolean
+                                    error:
+                                        type: string
+                                        nullable: true
+                                required:
+                                    - success
+                '400':
+                    $ref: '#/components/responses/bad-request'
+                '401':
+                    $ref: '#/components/responses/unauthorized'
+                '403':
+                    $ref: '#/components/responses/forbidden'
+                '404':
+                    $ref: '#/components/responses/file-not-found'
+                '422':
+                    $ref: '#/components/responses/unprocessable-entity'
+                '500':
+                    $ref: '#/components/responses/server-error'

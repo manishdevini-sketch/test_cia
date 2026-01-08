@@ -1,0 +1,62 @@
+paths:
+  '/v1/stakeholder-table-update':
+    post:
+      requestBody:
+        description: ""
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                level04UId:
+                  type: string
+                  format: uuid
+                name:
+                  type: string
+                groupDesc:
+                  type: string
+                motivationsDesc:
+                  type: string
+                concernsDesc:
+                  type: string
+                tgpsMapZone:
+                  type: string
+                tgpsLink:
+                  type: string
+                estNumOfEmp:
+                  type: string
+                influenceLevel:
+                  type: string
+                involvement:
+                  type: string
+                modifiedBy:
+                  type: string
+                  format: uuid
+                projectId:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: "Response contains stakeholder group information\n"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message: 
+                        type: string
+        '400':
+          $ref: "#/components/responses/bad-request"
+        '401':
+          $ref: "#/components/responses/unauthorized"
+        '403':
+          $ref: "#/components/responses/forbidden"
+        '404':
+          $ref: "#/components/responses/unprocessable-content"
+        '500':
+          $ref: "#/components/responses/server-error"

@@ -1,0 +1,64 @@
+paths:
+  /v1/communications/download/{id}/{level}:
+    get:
+      summary: CommunicationDownload
+      description: CommunicationDownload
+      operationId: get-communicationdownload
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: ''
+        - name: level
+          in: path
+          required: true
+          schema:
+            type: ''
+      responses:
+        '200':
+          description: Success Response
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - communicationId: 056122EB-A76B-445A-A848-027ACD198C89
+                    title: Workday Cutover
+                    description: Announce Workday changes to impacted employees
+                    status: Not started
+                    channel: Email
+                    content: Article
+                    level04: >-
+                      S&C Sustainability Strategy Practitioners - MU - CEO &
+                      ES|S&C Sustainability Strategy Practitioners - New Hire from
+                      Acquisitions|S&C Global Growth & Strategic Services - S&C
+                      Aligned Practitioners|S&C Sustainability Strategy
+                      Practitioners - Other Practitioners
+                    workstreams: S&C Sustainability Services
+                    startDate: '2027-01-01'
+                    endDate: '1900-01-01'
+                    priority: 'Yes'
+                    location1: EMEA|Growth Markets|North America
+                    location2: Africa|ANZ|ASG|Canada|Gallia|Greater
+                    location3: Argentina|Australia|Austria|Belgium|Brazil|Bulgaria
+                    changeImpacts: "Growth Market Org Design - Global Hub- Sustainability S&C Aligned move to S&C Sustainability Services\",\" deployed to priority MUs|North America Org Design - Global Hub- Sustainability S&C Aligned move to Market-wide Sustainability Services in S&C|Growth Market Org Design - Sustainability Services from V&A move to S&C Sustainability  Services\",\" deployed to priority Mus|EMEA Org Design - Sustainability Services V&A move to Market-wide Sustainability Services in S&C|North America Org Design - Global Hub-Song Aligned move to Song Studio Aligned|North America Org Design - CEO&ES- Sustainability Strategy people (in MUs) move to Market-wide Sustainability Services in S&C|Growth Market Org Design - S&C Sustainability move to S&C Sustainability Services\",\" deployed to priority MUs|North America Org Design - Global Hub- Resources Aligned move to Energy\",\" Utilities & CNR – Resources NA S&C|EMEA Org Design - Global Hub- Sustainability S&C Aligned move to Market-wide Sustainability Services in S&C|EMEA Org Design - Global Hub-Song Aligned move to Song- Market Wide Sustainability Services|Growth Market Org Design - Global Hub-Technology Aligned move to Technology|EMEA Org Design - CEO&ES- Sustainability\_Strategy people (in MUs)\_move to Market-wide\_Sustainability\_Services in S&C"
+                    frequency: ''
+                    owner: HR
+                    approver: Stephanie Jamison
+                    sender: HR
+                    legalContact: ''
+                    internalOrExternal: null
+                    languages: null
+                    contentSources: ''
+                    engagementLevel: null
+                    projectId: 0D640685-8498-4704-A1C0-021E2693A705
+                    projectName: S&C Reinvention
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

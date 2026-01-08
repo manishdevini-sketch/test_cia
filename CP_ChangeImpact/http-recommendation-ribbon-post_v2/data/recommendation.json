@@ -1,0 +1,1208 @@
+[
+    {
+        "title": "Explore the change assets",
+        "recommendations": [
+            {
+                "title": "Competitive Organizational Agility Assessment",
+                "description": "This asset helps change practitioners measure an organization’s ability to sustain performance over time. Leverage insights from the Velocity and Adaptiveness Index, as well as the Scale and Stability Index, to respond effectively to opportunities.",
+                "whyUseIt": "Uncover internal and external factors that either accelerate or hinder organizational change.",
+                "attributes": {
+                    "Process": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/7b2c4663-7686-4ba7-a434-305301030a90",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - timothy.i.gobran@accenture.com Asset POC - cameron.peake@accenture.com"
+            },
+            {
+                "title": "Transformation GPS",
+                "description": "Transformation GPS establishes a baseline to help identify trouble spots and prioritize areas for improvement, providing input for planning, managing, and guiding a transformation program.",
+                "whyUseIt": "Rapidly generate actionable feedback for both performance and capability risks, enabling management to make timely, informed decisions.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ]
+                },
+                "link": "https://reinventionconsole.accenture.com/explore/asset-details/MDAxMDAwNzAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw/MDAxMDAwNzAtMDAxMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset POC - timothy.i.gobran@accenture.com"
+            },
+            {
+                "title": "Benchmarking Analytics Tool",
+                "description": "This web-based performance benchmarking tool aggregates business outcome indicators and Key Performance Indicators (KPIs), enabling practitioners to visualize real-time data. It also provides usage guidelines and ensures contract compliance.",
+                "whyUseIt": "Gain insights into key performance metrics, identify areas for improvement, and benchmark the organization's performance against industry standards.",
+                "attributes": {
+                    "DataAnalytics": [
+                        "Very High",
+                        "High"
+                    ],
+                    "InsightsReporting": [
+                        "Very High",
+                        "High"
+                    ],
+                    "Governance": [
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://in.accenture.com/technologyforoperations/toolsnavigator/data-analytics/foundation-tools/benchmarking-analytics-tool/",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset POC - gail.k.fernandes@accenture.com , nikko.jay.l.reototar@accenture.com"
+            },
+            {
+                "title": "Synops 360 Value Meter",
+                "description": "The Synops 360 Value Meter sets 360-degree value tracking by establishing key performance indicators (KPIs) and timelines across five dimensions: financial, experience, sustainability, talent, and inclusion & diversity.",
+                "whyUseIt": "Set clear KPIs with defined targets and measurable outcomes to track progress and impact across your change initiatives.",
+                "attributes": {
+                    "InsightsReporting": [
+                        "Medium"
+                    ]
+                },
+                "link": "https://reinventionconsole.accenture.com/explore/asset-details/ZjA4ZjEyMDgtZmU3NC00NTQ4LWFhNGUtYTViYWUzZjBkYTM1/ZDBlOTFjZWQtZGQ3Ni00YmFhLWJiNmItODM2ZWM0MDg2M2Rl",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - anil.kumar.bhardwaj@accenture.com Asset POC - vivek.krishnan-cdc@accenture.com"
+            },
+            {
+                "title": "Culture DNA",
+                "description": "This organizational culture assessment enables leaders to evaluate their culture across eight cultural elements. Quantifying employee behaviors, actions, and practices allows practitioners to benchmark their organization against 350+ companies.",
+                "whyUseIt": "Gain a clear understanding of the organization's current culture and subcultures, and compare them to high-performing organizations that align with business strategy and aspirations.",
+                "attributes": {
+                    "CultureBehaviorChange": [
+                        "Low",
+                        "Medium",
+                        "High",
+                        "Very High"
+                    ],
+                    "People": [
+                        "Medium"
+                    ],
+                    "Leadership": [
+                        "Medium",
+                        "High",
+                        "Very High"
+                    ]
+                },
+                "link": "https://oneasset.accenture.com/explore/asset-details/MDAxMDAxMTAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw/MDAxMDAxMTAtMDAxMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - timothy.i.gobran@accenture.com Asset POC - cameron.peake@accenture.com"
+            },
+            {
+                "title": "Culture MRI",
+                "description": "Culture MRI is a validated, outside-in assessment that scans organizational culture in a no-touch manner. It provides a scientific view of an organization’s structure while generating deep insights into its culture.",
+                "whyUseIt": "Assess the organization's culture through a touchless, data-driven approach to understand it in a deeper way and in the context of other organizations.",
+                "attributes": {
+                    "Leadership": [
+                        "High",
+                        "Very High",
+                        "Medium"
+                    ],
+                    "CultureBehaviorChange": [
+                        "High",
+                        "Very High",
+                        "Medium"
+                    ],
+                    "People": [
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://reinventionconsole.accenture.com/explore/asset-details/NTU0Nzc4MGQtYWIxZC00YzIxLWE1MjctOTI4MmQwZWIwYzlk/N2ZjMGVkYzgtYzU5Mi00N2E2LWIwZGQtMTcxNGRmZDVmMTlh",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - s.mohan.udagani@accenture.com Asset POC - harshdeep.banga@accenture.com"
+            },
+            {
+                "title": "InsightScan",
+                "description": "This team performance tool measures perceived levels of psychological safety and motivation. It helps practitioners assess nine drivers of team effectiveness across four performance zones while providing AI-powered recommendations for behavioral change.",
+                "whyUseIt": "More effectively manage employee retention, burnout, and engagement. While also fostering a culture of inclusion, belonging, and team alignment.",
+                "attributes": {
+                    "EmployeeExperience": [
+                        "Medium"
+                    ],
+                    "Leadership": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ],
+                    "CultureBehaviorChange": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ],
+                    "WorkingWays": [
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://reinventionconsole.accenture.com/explore/asset-details/OGNlODc2YTktNzZjZC00YzdjLWI2OGUtMGVkNDlhMWE2NDZm/NzM2YjdiN2MtZmUyNS00NTA2LWEyOWMtYzRhMDYxNzc2MzU0",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - ilhan.scheer@accenture.com Asset POC - ansgar.nanke@accenture.com"
+            },
+            {
+                "title": "Intelligent Org Accelerator and Orgvue",
+                "description": "This is an organizational analytics platform designed to support operating model and organizational design work across enterprise functions such as Global Business Service, Cost and Productivity Reinvention, Zero-Based Organization, and Mergers and Acquisitions use cases.",
+                "whyUseIt": "Effectively understand the current organizational structure and identify areas of opportunity to create new organizational structures and process models and determine their value.",
+                "attributes": {
+                    "Process": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ],
+                    "ProcessProcedure": [
+                        "Medium"
+                    ],
+                    "OpModel": [
+                        "Very High",
+                        "High"
+                    ],
+                    "OrgDesign": [
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://reinventionconsole.accenture.com/explore/asset-details/MDAxMDAwNjAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw/MDAxMDAwNjAtMDAxMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - rajat.l.srivastava@accenture.com Asset POC - arijit.sur@accenture.com"
+            },
+            {
+                "title": "People Value Proposition",
+                "description": "This analytics asset leverages text analytics to assess public perception of an organization's Employee Value Proposition (EVP). It helps practitioners identify key talent drivers that attract or retain talent, evaluate the organization's digital footprint, and gain a more diverse and balanced perspective.",
+                "whyUseIt": "Understand the factors that shape the work environment, employee experience, employee engagement, and define the employer's standing in the market.",
+                "attributes": {
+                    "EmployeeExperience": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ],
+                    "StakeholderPerception": [
+                        "Negative"
+                    ]
+                },
+                "link": "https://reinventionconsole.accenture.com/explore/asset-details/ODZhZjkxNTUtMmViNS00MjczLThiZDMtNzhmODI5YTdkN2Mx/ODQ2MTdmZmEtMjVlOC00MTg3LTg1NGEtNjA5NWY3OTBhY2Vm",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - timothy.i.gobran@accenture.com Asset POC - jojo.acharya@accenture.com"
+            },
+            {
+                "title": "Skills.AI",
+                "description": "Skills.AI is an AI-powered analytics tool that helps organizations understand their existing skills, identify what they need, assess skills gaps, and recommend interventions by providing AI-based scans of publicly available data, followed by proprietary role and skills ontology and proximity analysis.",
+                "whyUseIt": "Understand the current skills, desired skills, skill gaps, and what actions can be taken to address them.",
+                "attributes": {
+                    "LearningSkilling": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://oneasset.accenture.com/explore/asset-details/Mzk3YTU3MzktYWEwNy00OTlhLWFiM2YtZGQ2MGJhMzA4MmFl/YmM2YzBmY2QtMjViOS00ZmVmLWJhNWYtZDA0NWQzMjY1YTdk",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - nitu.nivedita@accenture.com Asset POC - abhishek.ch@accenture.com"
+            },
+            {
+                "title": "Sustainable Org Diagnostic and Responsible Leadership",
+                "description": "This asset indexes your organization on sustainability practices against nearly 8000 other organizations. It measures how organizations can lead more sustainably and responsibly, uncovering blind spots within the organization and identifying concrete ways to support stakeholder-centric decision-making, conversations with the C-suite, workshops with leadership, and sourcing data for organization levels or segments.",
+                "whyUseIt": "Gain insights into the organization's internal and external perceptions of sustainability.",
+                "attributes": {
+                    "Sustainability": [
+                        "Low",
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ],
+                    "Leadership": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ],
+                    "DataAnalytics": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ],
+                    "OrgDesign": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://reinventionconsole.accenture.com/explore/asset-details/MzRjNzhhNTEtYzVkOS00MjU2LThjZWYtMmNiY2NjOTU4MWQx/ODQ3N2YzZjUtOTFhYS00OGZiLWJjNTItYzM2MThkNWUyZDE5",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - cyrus.suntook@accenture.com Asset POC - abhishek.ch@accenture.com"
+            },
+            {
+                "title": "Talent Analytics Dashboard",
+                "description": "This analytics dashboard provides a suite of on-demand talent insights for select industries. It draws out insights on skills and behavior, jobs, automation potential, talent flow, employee value proposition, and culture.",
+                "whyUseIt": "Assess the impact of organizational culture and employer brand on financial performance; compare culture and employer brand dimensions; measure employee sentiment; and identify in-demand jobs and skills in the industry.",
+                "attributes": {
+                    "People": [
+                        "Low",
+                        "Medium"
+                    ],
+                    "CultureBehaviorChange": [
+                        "Low",
+                        "Medium"
+                    ],
+                    "LearningSkilling": [
+                        "Low",
+                        "Medium"
+                    ],
+                    "StakeholderPerception": [
+                        "Negative"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/37c7059f-0aa8-461e-bd10-12332019ec68",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset POCs - jennifer.m.riebli@accenture.com, nicholas.brenner@accenture.com"
+            },
+            {
+                "title": "Tech Talent Engine",
+                "description": "This AI-powered tool predicts future technology needs and enables practitioners to tailor role profiles, mapping current employees to future roles.",
+                "whyUseIt": "Forecast and align tech talent supply with business demands, evaluate adaptability, and identify opportunities for internal upskilling.",
+                "attributes": {
+                    "Technology": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ],
+                    "RolesResponsibilities": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/dc653f46-43f3-4e66-b498-60c95c0ff61f",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset POCs - cynthia.m.robben@accenture.com, miracle.okoli@accenture.com"
+            },
+            {
+                "title": "ThinkTank",
+                "description": "This digital engagement platform enables asynchronous workshops through a range of interactive tools such as presentations, group brainstorming powered by GenAI analytics, group polls, and energizers. It also helps collect and prioritize workshop input.",
+                "whyUseIt": "Optimize workshop experiences, enhance collaboration, and improve productivity.",
+                "attributes": {
+                    "WorkingWays": [
+                        "Very Low",
+                        "Low",
+                        "Medium"
+                    ]
+                },
+                "link": "https://reinventionconsole.accenture.com/explore/asset-details/MDU5ZWY1ZTAtZmQ1NC00YWU2LTgyOTEtNmNjMmM3MDk4OWQ4/MzM0NTY2OWQtNGYwYy00ZGFlLWJlM2ItNGRmYzI4MzU0ZjA3",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - tim.lidman@accenture.com Asset POC - christopher.bricker@accenture.com"
+            },
+            {
+                "title": "Remesh",
+                "description": "Remesh is an AI-powered listening tool that enables live, large-scale conversations and analyzes and organizes audience responses in real time.",
+                "whyUseIt": "Quickly gather and interpret audience feedback to inform data-driven change strategies.",
+                "attributes": {
+                    "StakeholderPerception": [
+                        "Negative"
+                    ],
+                    "People": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/9798a22a-9e1d-43e6-8da4-9814d9e32fa8",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": ""
+            },
+            {
+                "title": "Cognician",
+                "description": "Cognician's employee activation platform is built to activate behavior change in diverse, targeted groups across the organization. It enables the delivery of expertly designed challenges underpinned by sound behavioral science.",
+                "whyUseIt": "Deliver assessments, learning, and behavior change at scale.",
+                "attributes": {
+                    "CultureBehaviorChange": [
+                        "Very High",
+                        "High",
+                        "Medium",
+                        "Low"
+                    ],
+                    "Leadership": [
+                        "Very High",
+                        "High",
+                        "Medium",
+                        "Low"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/194c43f8-f3eb-4c95-89d9-c91bf05a5cb4",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": ""
+            },
+            {
+                "title": "Digital Adoption Platforms",
+                "description": "The Digital Adoption Platform is a seamless overlay on underlying digital platforms. It offers adoption and learning support through contextual, interactive, step-by-step walkthroughs, guidance, and insights.",
+                "whyUseIt": "Equip users with the right resources to maximize platform utilization effectively.",
+                "attributes": {
+                    "Technology": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ],
+                    "SystemPlatform": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/3b9947a6-880a-47ba-9bcd-4c736fff6318",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": ""
+            }
+        ]
+    },
+    {
+        "title": "Scale up with accelerators",
+        "recommendations": [
+            {
+                "title": "Leadership Assessment",
+                "description": "Leadership Assessment Stage 0 provides relevant and actionable insights to deliver leadership strategy and inform leadership development. The assessments are grounded in both human psychology and the realities of modern leadership.",
+                "whyUseIt": "Assess how leaders rethink their leadership to meet the demands of an ever-changing context and how leaders identify what needs to change when as part of the current reality.",
+                "attributes": {
+                    "Leadership": [
+                        "Low",
+                        "Medium",
+                        "High",
+                        "Very High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/09618b9d-53ef-4d0e-815e-18fec4bedc74",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Asset Owner - timothy.i.gobran@accenture.com Asset POC - jojo.acharya@accenture.com"
+            },
+            {
+                "title": "Behavioral Science Toolkit",
+                "description": "This is a comprehensive toolkit to leverage tailored, data-driven behavioral science in change management initiatives.",
+                "whyUseIt": "Define and assess the behaviors that will enable faster value realization, design and run randomized control trials, and track experiments from ideation to completion.",
+                "attributes": {
+                    "CultureBehaviorChange": [
+                        "Very High",
+                        "High",
+                        "Medium"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/83c6102c-ea79-475f-8bae-836cc78bb93e",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - andrew.s.young@accenture.com, jacqueline.t.sager@accenture.com"
+            },
+            {
+                "title": "Message Map",
+                "description": "Message Map helps standardize communication messaging for different stakeholder groups. It also helps change practitioners define key program or project messaging, so it aligns with business, change, behavioral, and cultural goals.",
+                "whyUseIt": "Equip practitioners with context-specific communication templates and messaging to help them create more effective communications efficiently.",
+                "attributes": {
+                    "StakeholderPerception": [
+                        "Negative"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/0a7ce04e-b480-42ab-a2ff-003f3bf5214a",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - madison.cooke@accenture.com, zuleyma.ramirez@accenture.com"
+            },
+            {
+                "title": "Accenture Academy",
+                "description": "This skilling service transforms talent for evolving work and roles by providing skill-based content tailored to assessments and needs and gamified social learning through certifications, badges, and collaboration tools. Additionally, it offers analytics and insights into learner progress and capability development.",
+                "whyUseIt": "Understand, provide, and accelerate the skilling needed to meet organizational change goals and to assess and accelerate learning.",
+                "attributes": {
+                    "SystemPlatform": [
+                        "All Cases"
+                    ],
+                    "LearningSkilling": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://in.accenture.com/accentureacademy/",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POC - angelina.e.vilouta@accenture.com"
+            },
+            {
+                "title": "Behavioral Experimentation",
+                "description": "This methodology enables practitioners to create the conditions that encourage people to try new behaviors and shift mindsets through storytelling.",
+                "whyUseIt": "To test, learn, and scale change projects more effectively by exploring behaviors and identifying those best suited to champion change.",
+                "attributes": {
+                    "CultureBehaviorChange": [
+                        "Low",
+                        "Medium"
+                    ]
+                },
+                "link": "https://collections.accenture.com/collections/3bab6a6b-531a-ea11-8186-0a360102099e",
+                "contact": "Accelerator POC - joe.hildebrand@accenture.com",
+                "shortFramedActivities": [],
+                "longFramedActivities": []
+            },
+            {
+                "title": "Change Maturity Model",
+                "description": "This methodology helps assess the maturity of an organization’s change capability across change deployment, oversight, measurement, staffing, journey management, alignment, and more.",
+                "whyUseIt": "Assess the organization's current capability and maturity in change, ensuring that capabilities align with change requirements.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/2b8bf076-93ad-40d7-a074-bfa48088fe45",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - shannon.adkins@accenture.com, wendy.k.cohen@accenture.com"
+            },
+            {
+                "title": "Human Centered Nudges",
+                "description": "This methodology helps change practitioners embed motivation theories into human-centered nudges to create non-financial incentives tailored to employee personas, motivating behavior change.",
+                "whyUseIt": "Develop more clarity, motivation, uniqueness, and sustainable growth journeys for employees.",
+                "attributes": {
+                    "Ide": [
+                        "Low",
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/ada01b24-c37b-4ce0-a1c9-8264b708b917",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - steven.m.howard@accenture.com, wing.yan.ho@accenture.com"
+            },
+            {
+                "title": "Inclusion + Culture Survey",
+                "description": "The Inclusion + Culture Survey is an assessment that provides visibility into the critical building blocks for a more inclusive culture. It also lets change practitioners analyze results to determine your organization’s inclusiveness against competitors.",
+                "whyUseIt": "Understand employee inclusion and diversity experiences to help identify critical areas for improvement.",
+                "attributes": {
+                    "Ide": [
+                        "Low",
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/2a44565e-96d4-476e-af9a-7040a719a297",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - timothy.i.gobran@accenture.com, lili.duan@accenture.com"
+            },
+            {
+                "title": "Leadership & Culture Playbook",
+                "description": "This playbook guides practitioners in shaping leadership and culture strategies, developing and assessing leaders, and embedding culture into change initiatives.",
+                "whyUseIt": "Leverage proven practices, methods, and frameworks to craft a leadership and culture strategy aligned with Accenture's approach.",
+                "attributes": {
+                    "Leadership": [
+                        "Very Low",
+                        "Low"
+                    ],
+                    "CultureBehaviorChange": [
+                        "Very Low",
+                        "Low"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/199ac25a-96ea-46ce-850a-166bb0cf8a45",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - wendy.k.cohen@accenture.com, emily.woollaston@accenture.com"
+            },
+            {
+                "title": "OKR Playbook",
+                "description": "The OKR Playbook helps change practitioners define and scale OKRs (Objectives and Key Results) across the organization. It sets the right context for change, crafts core principles, educates and drives change, aligns leadership, and promotes enterprise adoption.",
+                "whyUseIt": "Achieve a solid change strategy through localized goals, help leaders prioritize what matters most, and increase employee engagement with a shared purpose.",
+                "attributes": {
+                    "DataAnalytics": [
+                        "Very Low",
+                        "Low"
+                    ],
+                    "WorkingWays": [
+                        "Very Low",
+                        "Low",
+                        "Medium"
+                    ],
+                    "Governance": [
+                        "Very Low",
+                        "Low",
+                        "Medium"
+                    ],
+                    "ProcessProcedure": [
+                        "Low",
+                        "Very Low"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/2abd4913-7fca-4776-a87c-d13e16a591d8",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POC - kathy.h.krumpe@accenture.com"
+            },
+            {
+                "title": "Operating Model and Organizational Design Asset Library",
+                "description": "This asset library is a collection of proven enterprise operating models, optimized and innovative models, designed functions and shared services models, and activated new operating models.",
+                "whyUseIt": "Find the right methodology and assets to evaluate the current organizational model, envision its future state, and strategically bridge the gap between the two.",
+                "attributes": {
+                    "OpModel": [
+                        "Very Low",
+                        "Low",
+                        "Medium"
+                    ],
+                    "OrgDesign": [
+                        "Very Low",
+                        "Low",
+                        "Medium"
+                    ]
+                },
+                "link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b4dc8ec0-bc76-4395-a880-a925929220a8/preview-how/methods-data?mode=reader",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POC - paul.e.jeruchimowitz@accenture.com, sanam.gill@accenture.com"
+            },
+            {
+                "title": "Organizational Experimentation",
+                "description": "This framework enables practitioners to experiment within the organizational ecosystem. It enables the application of design thinking principles through ideation to identify barriers (and potential solutions), pilot ideas, and scale the most successful ones.",
+                "whyUseIt": "To activate an organizational ecosystem that fosters a more innovative culture.",
+                "attributes": {
+                    "OrgDesign": [
+                        "Low",
+                        "Medium"
+                    ],
+                    "CultureBehaviorChange": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/f56e16c3-e887-4242-9b2f-2cab6625783d",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POC - joe.hildebrand@accenture.com"
+            },
+            {
+                "title": "Persona Guidebook",
+                "description": "This template helps change practitioners outline persona overviews and provides a step-by-step guide for persona creation using the accelerator repository.",
+                "whyUseIt": "Create a user or group’s profile to better understand their needs, preferences, interests, and demographics.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ],
+                    "SystemPlatform": [
+                        "All Cases"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/1d5f4b56-edd1-425a-bc30-2de5b63ac780",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - pallav.anavatti@accenture.com, swati.rohatgi@accenture.com"
+            },
+            {
+                "title": "Talent Equity",
+                "description": "This is a part of Diversity, Equity, and Inclusion that focuses on providing fair and supportive career pathways by assessing trends and perceptions of diversity and equity. It uses insights and leading practices to create a more DEI-focused organization.",
+                "whyUseIt": "Create a culture of diversity, equity, and inclusion for more sustainable growth, value, and social impact.",
+                "attributes": {
+                    "Ide": [
+                        "Very Low",
+                        "Low",
+                        "Medium"
+                    ],
+                    "Sustainability": [
+                        "Very Low",
+                        "Low",
+                        "Medium"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/9162e3f0-45c3-4ef3-8f54-5f0e7a3616e1",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - kristina.m.parker@accenture.com, edward.utter@accenture.com"
+            },
+            {
+                "title": "Talent Mobility",
+                "description": "This accelerator helps change practitioners optimize talent sourcing by determining whether to develop skills internally or acquire them externally. It guides in defining the work, identifying the best fit for the task (humans, machines, or both), and building an informed talent-sourcing strategy.",
+                "whyUseIt": "Discover internal talent opportunities and promote career and role growth within the walls of the organization.",
+                "attributes": {
+                    "RolesResponsibilities": [
+                        "Very Low",
+                        "Low",
+                        "Medium"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/eec92b9a-724d-4e6d-9cb6-46cbd8bbecfb",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - elizabeth.hansen@accenture.com, sarah.lobo@accenture.com"
+            },
+            {
+                "title": "Talent Strategy Overview and Playbook",
+                "description": "This accelerator is a set of collaborative activities designed to fast-track talent strategy development and activation. It guides change practitioners through assessing the current state, researching emerging trends, defining talent ambition and strategy, building a talent roadmap, and planning activation.",
+                "whyUseIt": "Effectively assess, create, and unlock the potential of talent through strategic investments that drive talent growth and ambition.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/9404ffbc-1e13-4da2-b577-d10da88441e4",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - jacob.d.brumfield@accenture.com, emily.woollaston@accenture.com"
+            },
+            {
+                "title": "Talent Transformation Accelerator Workshop",
+                "description": "This immersive, data-driven workshop fosters collaborative problem-solving to define the talent implications of business strategy. It accelerates alignment, informs investment decisions, sparks innovative talent solutions, and showcases the \"Accenture way\".",
+                "whyUseIt": "Gain clarity on talent needs, drive alignment, make smarter investment decisions, and accelerate solution development.",
+                "attributes": {
+                    "People": [
+                        "Low",
+                        "Medium"
+                    ],
+                    "Process": [
+                        "Low",
+                        "Medium"
+                    ],
+                    "OpModel": [
+                        "Low"
+                    ],
+                    "OrgDesign": [
+                        "Low"
+                    ],
+                    "RolesResponsibilities": [
+                        "Low"
+                    ],
+                    "WorkingWays": [
+                        "Low"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/bf1af2fa-6730-4f22-827d-af61aae7f3a7",
+                "shortFramedActivities": [],
+                "longFramedActivities": [],
+                "contact": "Accelerator POCs - allison.m.horn@accenture.com, emily.woollaston@accenture.com"
+            }
+        ]
+    },
+    {
+        "title": "Activate change through action",
+        "recommendations": [
+            {
+                "title": "Understand Change and Comms Maturity",
+                "description": "Assess the maturity and effectiveness of the change and communication capabilities, including existing communication channels.",
+                "whyUseIt": "Identify strengths and weaknesses in change communication practices to enable targeted improvements that align with business goals.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/c408c36e-3bdf-4919-b2ac-bf5c33182cc8",
+                "shortFramedActivities": [
+                     "Business and change strategy maturity: Evaluate how well your business and change strategies are developed and aligned with your overall goals.",
+                     "Change and communication discovery: Assess the effectiveness of your current change and communication practices to identify areas for improvement.",
+                     "Leader advocacy: Determine the level of support and advocacy from leadership for change initiatives.",
+                     "Engagement and communications: Examine how well you engage with stakeholders and communicate changes throughout the organization.",
+                     "Change implementation: Review the processes and methods used to implement changes and ensure they are effective and efficient."
+                ],
+                "longFramedActivities": [],
+                "contact": ""
+            },
+            {
+                "title": "Clarify Business Strategy",
+                "description": "Refine business and change strategies by identifying intent through stakeholder interviews and evaluating existing tools and resources.",
+                "whyUseIt": "Develop a shared clarity and alignment for formulating the change strategy.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ]
+                },
+                "link": "",
+                "shortFramedActivities": [
+                     "Engage with sponsors to understand and review the existing enterprise context.", 
+                     "Assess key elements such as strategy, vision, structure, charter, brand platform, communications, standards, processes, policies, and lessons learned.",
+                     "Evaluate ongoing strategic initiatives focused on delivering 360° value.",
+                     "Analyze successful approaches within the organization for insights and best practices."
+                ],
+                "longFramedActivities": [],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Assess the Organization with an Outside-In and Inside-Out Scan",
+                "description": "Outside-in and inside-out scans guide you through scanning organizational culture, identifying internal and external barriers, assessing leadership acumen, and conducting employee listening activities.",
+                "whyUseIt": "Build a deep understanding of the project context to formulate an appropriate change strategy.",
+                "attributes": {
+                    "Leadership": [
+                        "Low",
+                        "Medium"
+                    ],
+                    "OrgDesign": [
+                        "Low",
+                        "Medium"
+                    ],
+                    "CultureBehaviorChange": [
+                        "Low",
+                        "Medium"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/8463999a-8ded-4a1b-80c3-79b637e98ef5",
+                "shortFramedActivities": [],
+                "longFramedActivities": [
+                    {
+                        "label": "Inside-Out Initial Discovery",
+                        "description": [
+                            "Conduct structured interviews with impacted stakeholders to understand organizational culture and change history.",
+                            "Explore listening tools (e.g., InsightsScan, Org Agility Assessment, Culture DNA, Remesh, Transformation GPS) to gather actional insights on stakeholder motivations, attitudes, behaviors, inclusivity, diversity, concerns, and needs.",
+                            "Analyze collected data, summarize findings, and incorporate relevant metrics from assessment tools.",
+                            "Based on insights, identify critical improvement areas and plan change interventions to mitigate concerns."
+                        ]
+                    },
+                    {
+                        "label": "Outside-In Initial Discovery",
+                        "description": [
+                            "Conduct external research to understand market trends leveraging Culture MRI, public research reports, and CXO-reported business trends.", 
+                            "Explore new age outside-in discovery techniques such as touchless web-scraping to assess customer and employee perception.",
+                            "Apply natural language processing to job community portals and leadership speeches, translating insights into business strategies.",
+                            "Gather and analyze data, summarize results, and incorporate relevant assessment metrics."
+                        ]
+                    }
+                ],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Develop the Transformation Story",
+                "description": "Craft the transformation story, align leadership, energize the organization, and build momentum for the change journey ahead.",
+                "whyUseIt": "To discover and develop a solid, consistent, and compelling vision and narrative for the enterprise, program, or project.",
+                "attributes": {
+                    "Leadership": [
+                        "Very Low",
+                        "Low",
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/e4886c67-032c-4336-97e1-44b772630634",
+                "shortFramedActivities": [
+                    "Conduct Vision and Ambition workshops to determine a North Star that provides a tangible current state, future state, and the steps needed to bridge the gap.",
+                    "Develop shared clarity on how to begin executing the strategy, building greater ownership, and communicating the change.",
+                    "Illustrate and convey a compelling narrative of the future purpose, values, culture, employee experience, and ways of working to support the transformation.",
+                    "Consider bringing in external experts to show \"how others did it\" and inspire organization leaders.",
+                    "Analyze the outputs from workshops and research to identify what matters most, why, and to whom which helps in shaping the prioritization approach for future initiatives.",
+                    "Outline the narrative and craft the reinvention story to align leadership, energize the organization, and build momentum for the journey ahead.",
+                    "Pilot the reinvention story to test leadership alignment and refine messaging before a broader rollout.",
+                    "Finalize the reinvention story with the top teams and key stakeholders."
+                ],
+                "longFramedActivities": [],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Leadership Commitments and DNA",
+                "description": "Define leadership commitments, roles, responsibilities, and future attributes within the program and in the organization.",
+                "whyUseIt": "Assess whether the leadership has sufficient buy-in and a clear understanding of their roles in the change journey.",
+                "attributes": {
+                    "CultureBehaviorChange": [
+                        "Very Low",
+                        "Low",
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ],
+                    "Leadership": [
+                        "Very Low",
+                        "Low",
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/Contribution/0a19fff7-d843-4d32-9a1a-d391b022ef0c",
+                "shortFramedActivities": [],
+                "longFramedActivities": [
+                    {
+                        "label": "Conduct a Leadership Workshop where leaders are asked questions such as: \"How will I lead differently in the future?\" and \"How can I enable the organization to pivot its mindset to achieve success?\"",
+                        "description": []
+                    },
+                    {
+                        "label": "Gather reflections on the commitments needed at the individual, team, and leadership levels to realize the future vision.",
+                        "description": []
+                    },
+                    {
+                        "label": "To ensure the commitments are met, develop an action and accountability plan by:",
+                        "description": [
+                            "Brainstorming actions that can be performed to take the next step from messaging change to modeling change.",
+                            "Securing agreement on committed actions with defined timelines and trackable KPIs.",
+                            "Encouraging leaders to create and develop a personal action plan.",
+                            "Conducting periodic check-ins to revisit and reinforce commitments",
+                            "Tracking progress and celebrating milestones."
+                        ]
+                    }
+                ],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Connected Change Strategy and Roadmap",
+                "description": "Create a connected change strategy and roadmap at the individual, team, and enterprise levels.",
+                "whyUseIt": "Enable a more successful and fluid transition from the current state to the desired future state.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/7929ab68-d7cd-40e9-923b-ba197a82dfe0",
+                "shortFramedActivities": [],
+                "longFramedActivities": [
+                    {
+                        "label": "Connected Change Strategy",
+                        "description": [
+                            "Conduct a session or workshop to define the ambition, purpose, principles, outcomes, scope, sequence, and approaches for delivering the change.", 
+                            "Leverage change impacts to shape a Connected Change Strategy, incorporating communications, capabilities, structure, processes, metrics and rewards, brand identity, and people practices."
+                        ]
+                    },
+                    {
+                        "label": "Connected Change Roadmap",
+                        "description": [
+                            "Develop a Connected Change Roadmap outlining priority initiatives and milestones to provide a high-level path for change.",
+                            "Define ownership, messaging at individual, team, and enterprise levels, project details, and deadlines for each initiative."
+                        ]
+                    }
+                ],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "90-Day Activation Plan",
+                "description": "Leverage the change strategy to create an agile 90-day activation plan with exercises that help build a view of change interventions by sprints and timelines.",
+                "whyUseIt": "More effectively and efficiently plan for the change activities that need to be performed over the next 90 days.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/Contribution/3de59c2b-a59b-4da4-baa3-331680375b57",
+                "shortFramedActivities": [
+                    "Leverage the 90-day activation plan template and populate change steps and tasks relevant to your program, aligning them with the key phases: Reimagine the Future, Spark the Movement, and Embed Lasting Change.",
+                    "Map the change steps and tasks to work packages and sprints (1 sprint = 2 weeks).",
+                    "Assign owners, statuses, and deadlines for each task within the sprints.",
+                    "Maintain a sprint backlog with a list of incomplete tasks that will roll over into the next sprint for completion.",
+                    "Track the progress using a dashboard to be able to adapt and accommodate any unforeseen events."
+                ],
+                "longFramedActivities": [],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Identify current & future leadership attributes",
+                "description": "Understand the current state of leadership personas and attributes and then define new leadership commitments and attributes that will lead to success in the change journey.",
+                "whyUseIt": "Identify the new competencies and attributes required for leadership to support long-lasting change.",
+                "attributes": {
+                    "Leadership": [
+                        "Low",
+                        "Medium"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/23a38e1f-4857-4fd6-8318-2a36f5d37e99",
+                "shortFramedActivities": [
+                    "Conduct anonymous employee focus groups (e.g. Remesh for digital focus groups at scale), to understand leadership profiles, change-driving capabilities, and communication effectiveness at scale.",
+                    "Conduct leadership interviews and apply sentiment analysis to understand leadership dynamics and trust.",
+                    "Assess current leadership attributes and behaviors through quantitative and qualitative approaches.",
+                    "Define the desired future culture, mindsets, behaviors, and performance expectations.",
+                    "Determine future leadership commitments, including team and individual attributes, personal mantras, and metrics."
+                ],
+                "longFramedActivities": [],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Assess the culture and understand leadership team dynamics",
+                "description": "The assessment exercise uncovers the current cultural state by using data-driven techniques to evaluate team dynamics, including strengths, acumen, psychological safety, and other factors.",
+                "whyUseIt": "Assess the cultural and behavioral elements that may need interventions.",
+                "attributes": {
+                    "CultureBehaviorChange": [
+                        "Low",
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/611348e9-baca-4d1c-a9e8-3667f59ef8de",
+                "shortFramedActivities": [],
+                "longFramedActivities": [
+                    {
+                        "label": "Culture, mindset, and behavior assessment",
+                        "description": [
+                            "Use data-driven insights (e.g., surveys, walk-in-their-shoes exercises, and sentiment analysis on internal collaboration channels) to understand current behaviors, culture, and baseline performance.",
+                            "Generate culture assessment results leveraging tools like Culture DNA, InsightScan etc."
+                        ]
+                    },
+                    {
+                        "label": "Leadership team dynamics assessment",
+                        "description": [
+                            "Assess team strengths, communication acumen, and capability for change.",
+                            "Assess team psychological safety and motivation through surveys or data-driven tools like InsightScan.",
+                            "Assess team dynamics and organizational agility competencies.",
+                            "Summarize key findings."
+                        ]
+                    }
+                ],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Draft Leadership and Culture Strategy",
+                "description": "Evaluate and develop a leadership and culture engagement strategy and roadmap to transition towards new cultures, mindsets, attributes, and behaviors.",
+                "whyUseIt": "Craft a leadership and culture vision to foster a more engaged and successful transformation journey.",
+                "attributes": {
+                    "Leadership": [
+                        "Very High",
+                        "High",
+                        "Medium",
+                        "Low"
+                    ],
+                    "CultureBehaviorChange": [
+                        "Very High",
+                        "High",
+                        "Medium",
+                        "Low"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/Contribution/8e88a53b-9d88-4835-b5c3-b46854cc7448",
+                "shortFramedActivities": [],
+                "longFramedActivities": [
+                    {
+                        "label": "Definition of Aspirational Leadership and Culture Attributes",
+                        "description": [
+                            "Gather data-driven insights through surveys, interviews, assessment centers, leadership assessments, and tools such as InsightScan.",
+                            "Use these insights to define future leadership profiles, behavioral models, mindsets, motivations, performance, and values based on personas, broken down into tangible actions by role and organization area.",
+                            "Establish desired cultural attributes, including social strategies focused on inclusion, diversity, and equity."
+                        ]
+                    },
+                    {
+                        "label": "Current and Future Leadership and Culture Attribute Gap Analysis",
+                        "description": [
+                            "Conduct a leadership gap analysis by assessing leadership team dynamics, sentiment analysis, and change and communication capabilities.",
+                            "Compare findings with industry competency models and incentive structures.",
+                            "Conduct a culture gap analysis based on mindsets/behaviors by identifying current and desired cultures, and highlighting the key differences."
+                        ]
+                    },
+                    {
+                        "label": "Leadership and Culture Engagement Strategy and Vision Roadmap Development",
+                        "description": [
+                            {
+                                "subLabel": "Identify key inputs to the strategy",
+                                "subDescription": "Future leader attributes and behaviors at all levels that will drive transformation success, Ways of working, communication, governance, and decision-making guidelines, How leadership will pivot the organization, and impact the organization's systems and processes, Methods to enable leaders to adopt new behaviors in their daily activities"
+                            },
+                            {
+                                "subLabel": "Create leadership and culture engagement strategy and vision roadmap",
+                                "subDescription": "Establish Goals, OKRs, KPIs, and success metrics, Define the new culture, mindsets, behaviors, and leadership team dynamics"
+                            }
+                        ]
+                    }
+                ],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Draft Communications and Engagement Strategy",
+                "description": "Assess the current state of engagement and communication, design an engagement activation plan, develop strategic communications, design an employee listening approach, and scale the strategy through pilots and experimentation.",
+                "whyUseIt": "Ensure clear communication and stakeholder engagement to drive effective change adoption.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/328d3013-bc2e-4907-add6-2d89145cea14",
+                "shortFramedActivities": [
+                    "Review the existing communications and engagement methods including channels, processes, templates, and tools to determine what can be leveraged.",
+                    "Assess stakeholder groups through workshops, surveys, focus groups, and other interactive methods to understand their needs, concerns, and expectations.",
+                    "Craft personas based on findings.",
+                    "Develop key themes and messaging tailored to each persona, aligning with their motivations and desired behaviors.",
+                    "Identify the most effective communication channels and messaging based on persona preferences and accessibility (eg., Message Maps).",
+                    "Create a communication timeline that aligns with project milestones and key events.",
+                    "Establish mechanisms for employee listening and feedback using tools such as Remesh, Cognician, Microsoft Forms, etc.",
+                    "Define key performance indicators (KPIs) and other measurable metrics to evaluate the success of your communication and engagement strategies, such as audience reach, engagement levels, and feedback response rates."
+                ],
+                "longFramedActivities": [],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Build and Activate Change Champion Network",
+                "description": "Identify effective change champions through interviews, assess their skills with a change capability diagnostic, recruit and select change champions, co-create values and goals, launch a change network, and facilitate skill building for change champions.",
+                "whyUseIt": "Strengthen change advocacy, amplify key messages, and sustain long-term momentum for successful transformation.",
+                "attributes": {
+                    "People": [
+                        "Very High",
+                        "High",
+                        "Medium",
+                        "Low"
+                    ],
+                    "Technology": [
+                        "Very High",
+                        "High",
+                        "Medium",
+                        "Low"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/6a14e4df-49db-4903-a357-31127fe7921a",
+                "shortFramedActivities": [],
+                "longFramedActivities": [
+                    {
+                        "label": "Change Champion Mobilization",
+                        "description": [
+                            "Determine change champion approach, including value proposition and selection criteria (e.g., attributes, availability, commitment, and influence).",
+                            "Identify and recruit potential change champions through Organizational Network Analysis, leadership nominations, or self-nominations.",
+                            "Select change champions through assessments or interviews.",
+                            "Organize a kick-off session to communicate the need for change, core values, goals, and responsibilities of change champions."
+                        ]
+                    },
+                    {
+                        "label": "Change Champion Activation",
+                        "description": [
+                            "Launch change champion network, outlining key responsibilities and providing adequate support, including skill development.",
+                            "Schedule and conduct regular connects and continual learning opportunities to sustain the engagement."
+                        ]
+                    }
+                ],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Define Future Operating Model",
+                "description": "Design a future operating model and organizational structure that supports transformation, including defining role requirements and decision frameworks.",
+                "whyUseIt": "Develop an operating model that aligns with and promotes transformation, ensuring the organization reaches its desired future state.",
+                "attributes": {
+                    "OpModel": [
+                        "Low",
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/Contribution/40acc583-1699-44c5-b80f-a740a2265a7f?referrerWidget=MoreFromTheseAuthors",
+                "shortFramedActivities": [],
+                "longFramedActivities": [
+                    {
+                        "label": "Business processes and sub-processes review",
+                        "description": [
+                            "Evaluate the existing operating model, assessing the processes and role-based activities to ensure the processes are in alignment with market dynamics and technological innovations.",
+                            "If changes to activities or roles are needed, develop a case for change outlining the rationale and key changes."
+                        ]
+                    },
+                    {
+                        "label": "Capacity Planning",
+                        "description": [
+                            "Estimate the future work effort by role or capability.",
+                            "Develop and validate staffing models with key stakeholders.",
+                            "Create a detailed organizational structure based on the identified changes."
+                        ]
+                    },
+                    {
+                        "label": "Role review and refinement",
+                        "description": [
+                            "Define responsibilities and reporting structures for newly created roles to enable efficient decision-making.",
+                            "Establish high-level criteria to guide the size and structure of each function.",
+                            "Align key roles and accountabilities with KPIs and core business processes in collaboration with leadership.",
+                            "Develop comprehensive job descriptions outlining tasks, responsibilities, and required qualifications."
+                        ]
+                    },
+                    {
+                        "label": "Role, team, and structure reconcilliation",
+                        "description": [
+                            "Review key outputs and decisions with the executive sponsor and other key stakeholders to incorporate necessary changes to role, team, and structure."
+                        ]
+                    }
+                ],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Formulate Talent Strategy and Trajectories",
+                "description": "Harness talent insights and ambitions to define and prioritize both short and long-term talent strategies, ensuring access, development, and maximization of talent potential.",
+                "whyUseIt": "Assess and align with industry talent trends and needs for transformation success and talent growth.",
+                "attributes": {
+                    "People": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/9639d19d-b596-48d6-b712-ab9d279e501b",
+                "shortFramedActivities": [
+                    "Identify current and desired talent capability, benchmarking against market talent trends.",
+                    "Leverage talent insights to assess the current state and define the journey toward future ambitions.",
+                    "Build a multi-year talent roadmap that supports accessing talent, growing talent, and unlocking people’s potential.",
+                    "Create an activation plan to implement the talent strategy, outlining key activities and achievement timeframes while continuously monitoring and refining it as needed."
+                ],
+                "longFramedActivities": [],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Launching and Scaling Talent Interventions",
+                "description": "Formulate and pilot talent interventions before implementing, scaling, and prioritizing them across the enterprise.",
+                "whyUseIt": "Drive talent readiness by executing a strategic approach that supports the organization's vision and change objectives.",
+                "attributes": {
+                    "People": [
+                        "Medium",
+                        "Very High",
+                        "High"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/9639d19d-b596-48d6-b712-ab9d279e501b",
+                "shortFramedActivities": [
+                    "Craft a pilot approach to experiment and test new ideas for talent transformation.",
+                    "Align leaders on pilot priorities, desired outcomes, and implementation plans.",
+                    "Apply learnings from the talent transformation roadmap pilot.",
+                    "Ensure critical stakeholders are aligned with the vision, value case, strategy, and roadmap.",
+                    "Establish governance forums, networks, and communities of practice to drive alignment and adoption.",
+                    "Implement the next phase of the talent transformation roadmap based on planning.",
+                    "Track transformation outcomes to capture value for the workforce and business.",
+                    "Continuously adapt strategic planning and execution.",
+                    "Transition capability to the client, ensuring they can sustain and build upon the transformation."
+                ],
+                "longFramedActivities": [],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Design Change Adoption Plans",
+                "description": "Plan the deployment of personnel, tools, and technology for executing initiatives. Establish support mechanisms for adopting changes, update performance management metrics and incentives, experiment with desired behaviors, embed new ways of working, celebrate successes, recognize role models, and build business capabilities.",
+                "whyUseIt": "Reinforce and measure the adoption of change over time.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/Contribution/facfb865-bf0a-47de-8b7c-3b798d576943",
+                "shortFramedActivities": [
+                    "Leadership must actively champion the change initiative by delivering key messages in public forums such as town halls, newsletters, and organizational communities, cultivating a culture of transparency and a shared understanding of change.",
+                    "Develop personalized nudges for distinct personas, leveraging non-financial incentives to influence beliefs and behaviors to drive meaningful changes.",
+                    "Drive two-way communication to effectively disseminate change information while actively gathering feedback and lessons learned for agile iteration.",
+                    "Provide comprehensive support through various channels. Include content resources and accessible office hours. Additionally, deploy chatbots for immediate assistance, ensuring a seamless and responsive support system.",
+                    "Supporting established change networks to lead the way in change. Encourage sharing of best practices and supporting users on their change journeys.",
+                    "Leverage digital adoption platforms such as WalkMe, Maverick, and WhatFix for smoother and faster adoption in digital transformations.",
+                    "Ensure a shared understanding of the initiative's success criteria and track metrics including user engagement, feature utilization, and overall system integration to measure adoption.",
+                    "Consistently track metrics to gain insights into the effectiveness of the adoption strategy and identify areas for improvement."
+                ],
+                "longFramedActivities": [],
+                "contact": "Not applicable for activities"
+            },
+            {
+                "title": "Refer to the Change Method",
+                "description": "The change method is a human-centric, science-based, and experience-led methodology used to deliver change. It involves three key stages: \"Reimagine your future\", \"Spark a Movement\", and \"Embed Lasting Change\".",
+                "whyUseIt": "Implement change in a more sustainable and value-driven manner.",
+                "attributes": {
+                    "ChangeImpacts": [
+                        "All Cases"
+                    ]
+                },
+                "link": "https://kxdocuments.accenture.com/contribution/9e40facd-db8b-4d52-ab07-23dbf5db1259?preview=1&referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+                "shortFramedActivities": [
+                    "Change activities: These are Detailed, structured activities that outline how to implement change, broken down into tasks and sub-tasks, all aligned with the change method.",
+                    "Change experiences: Immersive, engaging, and impactful enablers that guide client teams through a shared change journey.",
+                    "Assets, accelerators, and ecosystem assets: These are differentiating proprietary solutions that can drive change execution, accelerate implementation, and generate data-driven insights.",
+                    "Key deliverables: These include client work examples and templates that can be used to get inspiration and ideas for project execution."
+                ],
+                "longFramedActivities": [],
+                "contact": "Not applicable for activities"
+            }
+        ]
+    }
+]

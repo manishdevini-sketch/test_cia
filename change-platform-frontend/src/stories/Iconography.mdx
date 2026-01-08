@@ -1,0 +1,192 @@
+import { Meta, IconGallery, IconItem } from '@storybook/blocks';
+
+import AddIcon from 'src/icons/addIcon';
+import AlignedArcsInSquareIcon from 'src/icons/alignedArcsInSquareIcon';
+import ArcsInSquareIcon from 'src/icons/arcsInSquareIcon';
+import CalendarIcon, { CalendarIconDisabled, CalendarIconUnselected } from 'src/icons/calendarIcon';
+import CheckboxCheckedIcon, {
+  CheckboxCheckedIconDropDown,
+  CheckboxCheckedIconDropDownDisabled,
+} from 'src/icons/checkboxCheckedIcon';
+import CheckboxIcon, { CheckboxIconDisabled, CheckboxIconDropDown } from 'src/icons/checkboxIcon';
+import ChipCloseIcon from 'src/icons/chipCloseIcon';
+import CloseIcon from 'src/icons/closeIcon';
+import DeleteIcon from 'src/icons/deleteIcon';
+import {
+  PeopleIcon,
+  PersonIcon,
+  CalendarCheckedIcon,
+  CalendarIconDetail,
+  CheckboxChecked,
+  Checkbox,
+  CheckboxDisabled,
+  RadioButtonChecked,
+  RadioButton,
+  SquareForeshadowIcon,
+  HashIcon,
+  ArrowDropDownIcon,
+} from 'src/icons/detailIcons';
+import EditIcon from 'src/icons/editIcon';
+import EmptyPlaceholderIcon from 'src/icons/emptyPlaceholderIcon';
+import FilterIconButton from 'src/icons/filterIconButton';
+import MorevertIcon from 'src/icons/morevertIcon';
+import RightArrowIcon from 'src/icons/rightArrowIcon';
+import SearchFolderIcon from 'src/icons/searchFolderIcon';
+import SortIcon from 'src/icons/sortIcon';
+import ThreeDotsIcon from 'src/icons/threedotsIcon';
+import TickIcon from 'src/icons/tickIcon';
+import TrendArrowIcon from 'src/icons/trendArrowIcon';
+import TwistedSquareIcon from 'src/icons/twistedSquareIcon';
+import WarningIcon from 'src/icons/warningIcon';
+import * as CustomIcons from 'src/theme/overrides/CustomIcons.tsx';
+import ThemeProvider from 'src/theme';
+import { getTheme } from 'src/theme';
+
+<Meta title="Iconography" />
+
+# Iconography
+
+<ThemeProvider theme={getTheme}>
+  <IconGallery>
+    <IconItem name="Add">
+      <AddIcon color={'#505050'} />
+    </IconItem>
+    <IconItem name="AlignedArcsInSquare">
+      <AlignedArcsInSquareIcon color={'#35AACF'} />
+    </IconItem>
+    <IconItem name="ArcsInSquare">
+      <ArcsInSquareIcon color={'#5694F8'} />
+    </IconItem>
+    <IconItem name="Calendar">
+      <CalendarIcon color={'#3B3944'} />
+    </IconItem>
+    <IconItem name="CalendarDisabled">
+      <CalendarIconDisabled color={'#9F9BA3'} />
+    </IconItem>
+    <IconItem name="CalendarUnselected">
+      <CalendarIconUnselected color={'#9F9BA3'} />
+    </IconItem>
+    <IconItem name="CheckboxChecked">
+      <CheckboxCheckedIcon onlyBorderColor={'#B3B2B5'} borderAndCheckColor={'#3280FC'} />
+    </IconItem>
+    <IconItem name="CheckboxCheckedDropDown">
+      <CheckboxCheckedIconDropDown
+        backgroundColor={'#3280FC'}
+        borderColor={'#0041F0'}
+        color={'white'}
+      />
+    </IconItem>
+    <IconItem name="CheckboxCheckedDropDownDisabled">
+      <CheckboxCheckedIconDropDownDisabled
+        backgroundColor={'#EEEDEB'}
+        borderColor={'#B3B2B5'}
+        color={'#27253061'}
+      />
+    </IconItem>
+    <IconItem name="Checkbox">
+      <CheckboxIcon color={'#B3B2B5'} />
+    </IconItem>
+    <IconItem name="CheckboxDisabled">
+      <CheckboxIconDisabled backgroundColor={'#EEEDEB'} color={'#B3B2B5'} />
+    </IconItem>
+    <IconItem name="CheckboxDropdown">
+      <CheckboxIconDropDown backgroundColor={'white'} color={'#CCCBCE'} />
+    </IconItem>
+    <IconItem name="ChipClose">
+      <ChipCloseIcon color={'#3280FC'} />
+    </IconItem>
+    <IconItem name="Close">
+      <CloseIcon color="black" />
+    </IconItem>
+    <IconItem name="Delete">
+      <DeleteIcon color={'#CCCBCE'} />
+    </IconItem>
+    <IconItem name="People">
+      <PeopleIcon color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="Person">
+      <PersonIcon color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="CalendarChecked">
+      <CalendarCheckedIcon color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="CalendarDetail">
+      <CalendarIconDetail color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="CheckboxChecked">
+      <CheckboxChecked color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="CheckboxFromDetail">
+      <Checkbox color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="CheckboxDisabledFromDetail">
+      <CheckboxDisabled color={'#817D85'} />
+    </IconItem>
+    <IconItem name="RadioButtonChecked">
+      <RadioButtonChecked ballColor={'#0041F0'} borderColor={'#0041F0'} />
+    </IconItem>
+    <IconItem name="RadioButton">
+      <RadioButton borderColor={'#CCCBCE'} />
+    </IconItem>
+    <IconItem name="SquareForeshadow">
+      <SquareForeshadowIcon color={'#817D85'} />
+    </IconItem>
+    <IconItem name="HashIcon">
+      <HashIcon color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="ArrowDropDown">
+      <ArrowDropDownIcon color={'black'} />
+    </IconItem>
+    <IconItem name="Edit">
+      <EditIcon color={'#CCCBCE'} />
+    </IconItem>
+    <IconItem name="EmptyPlaceholder">
+      <EmptyPlaceholderIcon color={'#9F9BA3'} />
+    </IconItem>
+    <IconItem name="FilterButton">
+      <FilterIconButton color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="Morevert">
+      <MorevertIcon color={'black'} />
+    </IconItem>
+    <IconItem name="RightArrow">
+      <RightArrowIcon color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="SearchFolder">
+      <SearchFolderIcon shadowColor={'#FBF8FF'} lineColor={'#562CD9'} />
+    </IconItem>
+    <IconItem name="Sort">
+      <SortIcon colors={['#B3B2B5', '#B3B2B5']} />
+    </IconItem>
+    <IconItem name="ThreeDots">
+      <ThreeDotsIcon color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="Tick">
+      <TickIcon color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="TrendArrow">
+      <TrendArrowIcon color={'#4F4B53'} />
+    </IconItem>
+    <IconItem name="TwistedSquare">
+      <TwistedSquareIcon color={'#7857E0'} />
+    </IconItem>
+    <IconItem name="Warning">
+      <WarningIcon backgroundColor={'#FDEEEE'} color={'#EB5757'} />
+    </IconItem>
+    {Object.values(CustomIcons).map((Icon, index) => {
+      const blackBackground = ['UploadFileButtonIcon'];
+      const fullPadding = blackBackground.includes(Icon.name);
+      return (
+        <IconItem key={index} name={`CustomIcons ${Icon.name.replace('Icon', '')}`}>
+          <Icon
+            style={{
+              background: blackBackground.includes(Icon.name) ? 'black' : 'transparent',
+              padding: fullPadding ? '100%' : '0',
+              position: 'static',
+            }}
+          />
+        </IconItem>
+      );
+    })}
+  </IconGallery>
+</ThemeProvider>

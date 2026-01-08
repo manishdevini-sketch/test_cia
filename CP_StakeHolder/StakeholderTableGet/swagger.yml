@@ -1,0 +1,176 @@
+paths:
+  '/v1/stakeholders/{id}/analysis':
+    get:
+      parameters:
+        - name: id
+          in: path
+          description: "id - can be either program id or project id\n\n"
+          required: true
+          schema:
+            type: string
+            format: UUID
+        - name: level
+          in: query
+          description: level should be PROJECT or PROGRAM
+          required: true
+          schema:
+            type: string
+            enum:
+              - PROGRAM
+              - PROJECT
+      responses:
+        '200':
+          description: "Response contains stakeholder group information\n"
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  orgLevel4: 6EEB7DD9-37C9-4F68-8369-0B2839098DBC
+                  numEmployees: TBD
+                  influence: Low
+                  involvement: Low
+                  ciPeople: Medium
+                  ciProcess: Medium
+                  ciTechnology: Medium
+                  orgLevel1:
+                  - organization: Corporate Functions
+                    organizationuid: 516757D0-B8E6-4101-A33E-7CA61BCD5732
+                  orgLevel2:
+                  - businessArea: CIO
+                    businessAreauid: 746047EF-E398-40CD-A68A-B5BC1AFB64F3
+                  orgLevel3:
+                  - subBusinessArea: Digital Experience
+                    subBusinessAreauid: 2684C7FA-13E6-40BE-AEC3-3BF187ACCB0A
+                  persona:
+                  description: Assets,Senior Leaders who are main decision-makers in optimizing the
+                    nodes across entities and markets,Jack Azagury - S&C Global Lead.
+                  motValueDrivers: '1. Determine the composition and geographical locations of the
+                    impacted individuals: The aim is to gather information about the 1,000 people
+                    in the affected group and understand their geographical distribution, including
+                    high-cost locations and strategic centers.'
+                  barriers: '3. Technological concerns: They are worried about data security, and
+                    the need for additional resources to support the implementation process.'
+                  locationLvl1:
+                  locationLvl2:
+                  locationLvl3:
+                  link:
+                  zoneMap:
+                  numLinkedCI: 5
+                  numLinkedComms:
+                  workstream:
+                  - workstream: Operations
+                    workstreamuid: 30A46A83-4093-4D3B-AC6C-2CD3A997244A
+                  - workstream: Marketing
+                    workstreamuid: '01380450-444B-4D04-A871-81B2778C3686'
+                  - workstream: Technology
+                    workstreamuid: 2BA97BB2-A7BB-4421-B997-8BD454BE26B9
+                  - workstream: Presales
+                    workstreamuid: D9606B6D-C4D6-478E-8520-93B4F4ED0848
+                  - workstream: Sales
+                    workstreamuid: 4BBA0245-B019-4C75-9FF9-A0358CF2CCCC
+                  - workstream: Contact center
+                    workstreamuid: B241606D-E945-485F-978F-E63234B72B5E
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      orgLevel4:
+                        type: string
+                        format: UUID
+                      numEmployees:
+                        type: string
+                      influence:
+                        type: string
+                      involvement:
+                        type: string
+                      ciPeople:
+                        type: string
+                      ciProcess:
+                        type: string
+                      ciTechnology:
+                        type: string
+                      orgLevel1:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            organization:
+                              type: string
+                            organizationuid:
+                              type: string
+                              format: UUID
+                          required:
+                          - organization
+                          - organizationuid
+                      orgLevel2:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            businessArea:
+                              type: string
+                            businessAreauid:
+                              type: string
+                          required:
+                          - businessArea
+                          - businessAreauid
+                      orgLevel3:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            subBusinessArea:
+                              type: string
+                            subBusinessAreauid:
+                              type: string
+                          required:
+                          - subBusinessArea
+                          - subBusinessAreauid
+                      persona:
+                        type: string
+                      description:
+                        type: string
+                      motValueDrivers:
+                        type: string
+                      barriers:
+                        type: string
+                      locationLvl1:
+                        type: string
+                      locationLvl2:
+                        type: string
+                      locationLvl3:
+                        type: string
+                      link:
+                        type: string
+                      zoneMap:
+                        type: string
+                      numLinkedCI:
+                        type: integer
+                      numLinkedComms:
+                        type: integer
+                      workstream:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            workstream:
+                              type: string
+                            workstreamuid:
+                              type: string
+                          required:
+                          - workstream
+                          - workstreamuid
+                        
+        '400':
+          $ref: "#/components/responses/bad-request"
+        '401':
+          $ref: "#/components/responses/unauthorized"
+        '403':
+          $ref: "#/components/responses/forbidden"
+        '500':
+          $ref: "#/components/responses/server-error"

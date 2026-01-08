@@ -1,0 +1,49 @@
+paths:
+  /v1/batch-delete:
+    post:
+      deprecated: true
+      description: This API will be used to delete the batch of change impacts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                changeImpactId:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                  description: List of Change Impacts Ids
+              required:
+                - changeImpactId
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    nullable: true
+                    type: array
+                    items:
+                      type: string
+                    description: List of Change Impacts Ids
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

@@ -1,0 +1,53 @@
+paths:
+  /v1/notification-update:
+    post:
+      description: |
+        This API will be used to update the status of notification for a given project.
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                projectId:
+                  type: string
+                  format: uuid
+                fileProcessingDetailId:
+                  type: string
+                  format: uuid
+                topic:
+                  type: string
+                  enum:
+                  - CHANGEIMPACT
+                  - STAKEHOLDER
+                  - COMMUNICATION
+              required:
+                - projectId
+                - fileProcessingDetailId
+                - topic
+      responses:
+        '200':
+          description: when file will be downloaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/file-not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

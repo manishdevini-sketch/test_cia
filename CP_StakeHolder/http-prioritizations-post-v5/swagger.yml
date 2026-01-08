@@ -1,0 +1,261 @@
+paths:
+  '/v5/prioritizations':
+    post:
+      description: |
+        This API will be used to get graphical data for level 1, 2, 3, Stakeholders and Personas
+        
+        **Change Log**
+        <details>
+          <summary>**11/11/2024 - US:26965 (SG Prioritization Graph (Level3/Level 2/Level 1) in addition to Level 4).**</summary>
+
+          | Date       | Description                                                   | Changes                                          |
+          | ---------- | --------------------------                                    | ------------------------------------------------ |
+          | 11/11/2024 | Added level01,02,03 response in project level   |  Project Level- SG Prioritization Graph (Level3/Level 2/Level 1) in addition to Level 4 |
+        </details>
+        <details>
+          <summary>**25/10/2024 - BUG:26835 (Stakeholder prioritization v5 api).**</summary>
+
+          | Date       | Description                                          | Changes                                          |
+          | ---------- | ----------------------------------------------       | ------------------------------------------------ |
+          | 25/10/2024 | Added level01Ids,level02Ids, level03Ids in payload   | Added level01Ids,level02Ids, level03Ids in payload |
+
+        </details>
+         <details>
+            <summary>**10/09/2024 - US25836 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 10/09/2024 | Made changes for joi validation to restrict various patterns     | Implementedcustom joi validation from common library|
+
+        </details>
+        <details>
+          <summary>**10/07/2024 - US:20069 (Stakeholder prioritization v4 api).**</summary>
+
+          | Date       | Description                                      | Changes                                          |
+          | ---------- | ----------------------------------------------   | ------------------------------------------------ |
+          | 10/07/2024 | Modified Level 1,2,3,Shg,Persona object          | removed key: <br> - `attentionScore` <br> from dataByLevel01,dataByLevel02, dataByLevel03, dataByLevel04, dataByPersona |
+
+        </details>
+        <details>
+          <summary>**04/02/2025 - US:31098 (FUN | Stakeholder Prioritization Graph(Project/Program): Impact Score for stakeholder groups to be calculated by normalization).**</summary>
+
+          | Date       | Description                                      | Changes                                          |
+          | ---------- | ----------------------------------------------   | ------------------------------------------------ |
+          | 10/07/2024 | Impact Score to be calculated by normalization          | updated impact and people process technology score calculation logic for level01-level04 and persona |
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  description: id should be projectId or programId
+                level:
+                  type: string 
+                  enum:
+                   - PROJECT
+                   - PROGRAM
+                workstreamIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                    description: This can be empty array 
+                level04Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array
+                level01Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array
+                level02Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array
+                level03Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array
+                location1Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array 
+                location2Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array  
+                location3Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array  
+                businessProcessLevel1Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array
+                businessProcessLevel2Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array
+                businessProcessLevel3Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array  
+              required:
+               - id
+               - level
+      responses:
+        '200':
+          description: This will return data for level01, level02, level03, level04 and Personas
+          content:
+            application/json:             
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      dataByLevel01:
+                        $ref: '#/components/schemas/dataByLevelSchemaa'    
+                        nullable: true
+                      dataByLevel02:
+                        $ref: '#/components/schemas/dataByLevelSchemaa'    
+                        nullable: true
+                      dataByLevel03:
+                        $ref: '#/components/schemas/dataByLevelSchemaa'    
+                        nullable: true
+                      dataByLevel04:
+                        $ref: '#/components/schemas/dataByLevelSchemaa'    
+                        nullable: true
+                      dataByPersona:
+                        $ref: '#/components/schemas/dataByPersonaSchema'    
+                        nullable: true
+                required: 
+                 - success
+                 - data
+        '400':
+          $ref: "#/components/responses/bad-request"
+        '401':
+          $ref: "#/components/responses/unauthorized"
+        '403':
+          $ref: "#/components/responses/forbidden"
+        '404':
+          $ref: "#/components/responses/unprocessable-content"
+        '500':
+          $ref: "#/components/responses/server-error"
+
+components:
+    schemas:
+        dataByLevelSchemaa:
+            description: dataByLevel01,dataByLevel02,dataByLevel03 will contain data when level = PROGRAM, dataByLevel01,dataByLevel02,dataByLevel03,dataByLevel04 will contain data when level = PROJECT
+            type: array
+            items:
+                type: object
+                properties:
+                    id:
+                        type: string
+                        format: uuid
+                    name:
+                        type: string
+                    influenceLevel:
+                        type: number
+                    estimateNumberOfEmployees:
+                        $ref: '#/components/schemas/est-no-of-employees'
+                    impact:
+                        type: number
+                    averageCategoryScore:
+                        type: object
+                        properties:
+                            peopleAvg:
+                                type: number
+                            technologyAvg:
+                                type: number
+                            processAvg:
+                                type: number
+                            personaIds:
+                                type: string
+                                format: uuid
+                                nullable: true
+                            personaGroup:
+                                type: string
+                                nullable: true
+                        required:
+                            - peopleAvg
+                            - technologyAvg
+                            - processAvg
+                required:
+                    - id
+                    - name
+                    - influenceLevel
+                    - estimateNumberOfEmployees
+                    - impact
+                    - averageCategoryScore
+            nullable: true
+        dataByPersonaSchema:
+            description: dataByPersonas is null when level = PROGRAM, will contain data when level = PROJECT
+            type: array
+            items:
+                type: object
+                properties:
+                    id:
+                        type: string
+                        format: uuid
+                    name:
+                        type: string
+                    influenceLevel:
+                        type: number
+                    impact:
+                        type: number
+                    averageCategoryScore:
+                        type: object
+                        properties:
+                            peopleAvg:
+                                type: number
+                            technologyAvg:
+                                type: number
+                            processAvg:
+                                type: number
+                        required:
+                            - peopleAvg
+                            - technologyAvg
+                            - processAvg
+                    estimateNumberOfEmployees:
+                        $ref: '#/components/schemas/est-no-of-employees'
+                    personaAverage:
+                        type: number
+                required:
+                    - id
+                    - name
+                    - influenceLevel
+                    - impact
+                    - averageCategoryScore
+                    - estimateNumberOfEmployees
+                    - personaAverage
+                nullable: true

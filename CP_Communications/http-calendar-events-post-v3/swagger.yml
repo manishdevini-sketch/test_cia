@@ -1,0 +1,280 @@
+paths:
+  /v3/calendar-events:
+    post:
+      description: |
+        This API will be used get data of communication calender events
+        
+        **Change Log**
+         <details>
+          <summary>**10/10/2024 - US25836 Implement Inherited Custom Joi Validation **</summary>
+
+           | Date       | Description                                                      | Changes                                              |
+           | ---------- | -----------------------------------------------------------------|------------------------------------------------------|
+           | 10/10/2024 | Made changes for joi validation to restrict various patterns     | Implemented custom joi validation from common library|
+
+         </details>
+         <details>
+          <summary>**09/08/2024 -US: 21759 Comms Repo - Swagger and API endpoints validation.**</summary>
+
+          | Date       | Description                                                 | Changes                                                                                         |
+          | ---------- | ------------------------------------------------------------| -----------------------------------------------------------|
+          | 09/08/2024 | Changed startDate and endDate format from date to date-time | Changed startDate and endDate format from date to date-time|
+
+        </details>
+        <details>
+          <summary>**12/07/2024 -US: 20282 Comms Template API- Allow Line Breaks & Tab in Text Fields.**</summary>
+
+          | Date       | Description                                                                    | Changes                                                                                         |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------|
+          | 12/07/2024 | Allowed line break and tab for text field who has 2000 or more character limit | Allowed next line and tabs in response params for : <br> - `description`<br> - `contentSources` |
+
+        </details>
+         <details>
+          <summary>**27/06/2024 -US: 18254 Program/Project - Display the Project ID and name on the Communications Calendar for each communication.**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 27/06/2024 | Added key for Project ID and name   | Added two new keys. <br> - `projectId` `string` <br> - `projectName` `string`|
+
+        </details>
+        <details>
+          <summary>**28/05/2024 -US: 16181 Key consistentency for comms API**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 28/05/2024 | Made key consistent across APIs     | Update key in request body parameters: <br> - `workstreams` -> `workstreamIds` <br>  - `stakeholders` -> `level04Ids`  <br> - `location1` -> `location1Ids` <br> - `location2` -> `location2Ids` <br> - `location3` -> `location3Ids` <br> - `bph1` -> `businessProcessLevel1Ids` <br> - `bph2` -> `businessProcessLevel2Ids`  - `bph3` -> `businessProcessLevel3Ids` <br><br> Update response key parameteres: <br> - `stakeholderGroups` -> `level04Ids` <br> - `locationIds` -> location1Ids |
+
+        </details>
+        
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - level
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                level:
+                  type: string
+                  enum:
+                    - PROJECT
+                    - PROGRAM
+                month:
+                  type: number
+                  minimum: 1
+                  maximum: 12
+                  description: "Numerical month of the year. If a value is not provided, the value will be defaulted to the entire month"
+                year:
+                  type: number
+                  description: "If a value is not provided, the value will be defaulted to the current year"
+                workstreamIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                level04Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location1Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location2Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location3Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel1Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel2Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel3Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        "200":
+          description: "Return calendar events"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - name
+                        - description
+                        - startDate
+                        - status
+                        - extendedProps
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        communicationId:
+                          type: string
+                        name:
+                          type: string
+                        description:
+                          type: string
+                        status:
+                          $ref: "#/components/schemas/status"
+                        startDate:
+                          format: date-time
+                          type: string
+                          description: 'ISO 8601 Standard: YYYY-MM-DDTHH:MM:SS | YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS.SSZ'
+                        endDate:
+                          format: date-time
+                          type: string
+                          description: 'ISO 8601 Standard: YYYY-MM-DDTHH:MM:SS | YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS.SSZ | endDate should be more than startDate'
+                          nullable: true
+                        extendedProps:
+                          type: array
+                          items:
+                            type: object
+                            required:
+                              - channel
+                              - content
+                              - level04Ids
+                              - priority
+                              - sender
+                            properties:
+                              channel:
+                                $ref: "#/components/schemas/channel"
+                              content:
+                                type: array
+                                items:
+                                  type: string
+                                  enum:
+                                    - Audio
+                                    - Video
+                                    - Presentation
+                                    - Article
+                                    - Announcement
+                                    - FAQs / Job Aid
+                                    - Newsletter
+                                    - 1:1 Meeting
+                                    - Small Group Meeting
+                                    - Townhall
+                                    - Other
+                              owner:
+                                type: string
+                                nullable: true
+                              frequency:
+                                type: string
+                                nullable: true
+                              level04Ids:
+                                type: array
+                                items:
+                                  type: string
+                                  format: uuid
+                              changeImpactIds:
+                                type: array
+                                nullable: true
+                                items:
+                                  type: string
+                                  format: uuid
+                              priority:
+                                type: string
+                                enum: [Yes, No]
+                              approver:
+                                type: string
+                                nullable: true
+                              sender:
+                                type: string
+                              location1Ids:
+                                type: array
+                                nullable: true
+                                items:
+                                  type: string
+                                  format: uuid
+                              workstreams:
+                                type: array
+                                nullable: true
+                                items:
+                                  type: object
+                                  required:
+                                    - name
+                                    - id
+                                  properties:
+                                    name:
+                                      type: string
+                                    id:
+                                      type: string
+                                      format: uuid
+                              internalOrExternal:
+                                type: string
+                                nullable: true
+                              legalContact:
+                                type: string
+                                nullable: true
+                              contentSources:
+                                type: string
+                                nullable: true
+                              engagementLevel:
+                                type: number
+                                nullable: true
+                              languageIds:
+                                type: array
+                                nullable: true
+                                items:
+                                  type: string
+                                  format: uuid
+                              personas:
+                                type: array
+                                nullable: true
+                                items:
+                                  type: object
+                                  required:
+                                    - name
+                                    - id
+                                  properties:
+                                    name:
+                                      type: string
+                                    id:
+                                      type: string
+                                      format: uuid
+                              projectId:
+                                type: string
+                                format: uuid
+                              projectName:
+                                type: string                                          
+        "400":
+          $ref: "#/components/responses/bad-request"
+        "401":
+          $ref: "#/components/responses/unauthorized"
+        "403":
+          $ref: "#/components/responses/forbidden"
+        "404":
+          $ref: "#/components/responses/not-found"
+        "500":
+          $ref: "#/components/responses/server-error"

@@ -1,0 +1,11 @@
+{
+    "scriptFile": "../http-bulkupload-process-file-scheduler/index.js",
+    "bindings": [
+      {
+        "name": "myTimer",
+        "type": "timerTrigger",
+        "direction": "in",
+        "schedule": "*/30 * * * * *"
+      }
+    ]
+  }

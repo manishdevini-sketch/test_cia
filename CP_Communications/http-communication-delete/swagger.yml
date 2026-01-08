@@ -1,0 +1,45 @@
+paths:
+  /v1/delete:
+    delete:
+      deprecated: true
+      description: This API will be used to delete the communications
+      parameters:
+        - name: projectUId
+          in: query
+          description: project UUID
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: communicationUIds
+          in: query
+          description: List of communication UUIDs separated by comma
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - body
+                properties:
+                  success:
+                    type: boolean
+                  body :
+                    nullable: true
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

@@ -1,0 +1,97 @@
+paths:
+  /v1/org-shg-details:
+    get:
+      description: |
+        This API will be used to get level 1,2,3,4 , persona model details CI Summary Graph
+
+        **Change Log**
+        <details>
+            <summary>**04/02/2025 - US31432  (Change Summary Graph- Normalization method for Stakeholder and Persona Impact Scores) **</summary>
+
+            | Date       | Description                                                      | Changes                                              |
+            | ---------- | -----------------------------------------------------------------|------------------------------------------------------|
+            | 04/02/2025 | US31432     |                                      Implemented new metric logic for impact score|
+
+        </details>
+      parameters:
+        - name: id
+          in: query
+          description: it should be projectId/programuid (required)
+          required: true
+          schema:
+            type: 'string'
+            format: 'uuid'
+        - name: shgId
+          in: query
+          description: it should be level01/level02/level03/level04/personaUId (required)
+          required: true
+          schema:
+            type: 'string'
+            format: 'uuid'
+        - name: level
+          in: query
+          description: it should be PROGRAM/PROJECT (required)
+          required: true
+          schema:
+            type: 'string'
+        - name: shgLevel
+          in: query
+          description: it should be 1/2/3/4/5 -5 is for persona
+          required: true
+          schema:
+            type: 'number'
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      peopleaverage:
+                        type: number
+                        format: float
+                        example: 2.17
+                      processaverage:
+                        type: number
+                        format: float
+                        example: 1.52
+                      technologyaverage:
+                        type: number
+                        format: float
+                        example: 1.58
+                      cicount:
+                        type: integer
+                        example: 774
+                      commscount:
+                        type: integer
+                        example: 1155
+                      perceptionofchange:
+                        type: string
+                        $ref: '#/components/schemas/perception'
+                      employees:
+                        type: string
+                        $ref: '#/components/schemas/est-no-of-employees'
+
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          description: If unknown data provided in request body
+          content:
+            application/json:
+              example:
+                success: false
+                error: Unknown data provided
+        '500':
+          $ref: '#/components/responses/server-error'

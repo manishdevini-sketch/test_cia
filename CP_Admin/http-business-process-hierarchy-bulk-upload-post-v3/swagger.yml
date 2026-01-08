@@ -1,0 +1,113 @@
+paths:
+  /v3/business-process-hierarchy/bulk-upload:
+    post:
+      description: |
+        This API will be used to upload business process hierarchy in bulk
+        
+        **Change Log**
+        <details>
+          <summary>**13/12/2024 -US: 29126 Endpoint to allow soft delete for bph template**</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------------- | ------------------------------------------------ |
+          | 13/12/2024 | Endpoint to allow soft delete for bph template | Added status column for soft delete              |
+
+        </details>
+         <details>
+          <summary>**26/03/2025 -US: 36336 Chnages to allow bulk upload in 3 steps - uploading, validating and processing**</summary>
+
+          | Date       | Description                                                                  | Changes                                          |
+          | ---------- | ---------------------------------------------------------------------------- | ------------------------------------------------ |
+          | 13/12/2024 | Changes to stop partial insertion and allow step by step bulk-upload details | Added changes to stop partial insertion          |
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extention that exist in the blob storage
+                clientId:
+                  type: string
+                  format: uuid
+                fileProcessingDetailId:
+                  type: string
+                  description: Accept guid of fileProcessingDetailId
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+                - fileProcessingDetailId
+      responses:
+        '200':
+          $ref: '#/components/responses/bulkupload-success'
+        '400':
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/bad-request'
+                  - $ref: '#/components/schemas/file-size'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'
+        '500':
+          $ref: '#/components/responses/server-error'
+        '404':
+          $ref: '#/components/responses/file-not-found'
+components:
+  schemas:
+    success:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            totalRecordToBeInserted:
+              type: number
+              example: 2
+            totalRecordInserted:
+              type: number
+              example: 1
+            totalFailedInserted:
+              type: number
+              example: 1
+            totalRecordToBeDeactivated:
+              type: number
+              example: 1
+            totalRecordDeactivated:
+              type: number
+              example: 1
+            totalRecordFailedToDeactivate:
+              type: number
+              example: 1
+            errorFileName:
+              type: string
+              example: 'error-file-name.csv'
+              nullable: true
+      required:
+        - success
+        - data
+    blobfilenotfound:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        data:
+          type: string
+          example: null
+          nullable: true
+      required:
+        - success
+        - data

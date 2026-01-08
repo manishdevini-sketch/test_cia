@@ -1,0 +1,70 @@
+paths:
+  '/v2/templates':
+    get:
+      description: |
+        This API will be used to Organization template data
+        
+        **Change Log**
+        <details>
+          <summary>**31/05/2024 - US:16625 Key name consistency for admin APIs**</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------------- | ------------------------------------------------ |
+          | 31/05/2024 | Applied Key name consistently for admin APIs   | Update response key parameters: <br> - `level01UId` -> `level01Id` <br> - `level02UId` -> `level02Id` <br> - `level03UId` -> `level03Id` |
+
+        </details>
+      parameters:
+        - name: clientId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: "Response contains oragnizations information\n"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    nullable: true
+                    items:
+                      properties:
+                        level01Id:
+                          type: string
+                          format: uuid
+                        level01Name:
+                          type: string
+                        level02Id:
+                          type: string
+                          format: uuid
+                        level02Name:
+                          type: string
+                        level03Id:
+                          type: string
+                          format: uuid
+                        level03Name:
+                          type: string
+                      required:
+                        - level01Id
+                        - level01Name   
+                        - level02Id
+                        - level02Name  
+                        - level03Id
+                        - level03Name  
+                required: 
+                 - success
+                 - data
+        '400':
+          $ref: "#/components/responses/bad-request"
+        '401':
+          $ref: "#/components/responses/unauthorized"
+        '403':
+          $ref: "#/components/responses/forbidden"
+        '500':
+          $ref: "#/components/responses/server-error"

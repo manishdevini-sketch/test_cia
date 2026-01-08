@@ -1,0 +1,65 @@
+paths:
+  /v2/programs-projects-list:
+    get:
+      description: This API will be used to Get programs and projects of a user which user has access for mega menu
+      responses:
+        '200':
+          description: 'Return list of programs and projects'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      programs:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                            status:
+                              $ref: '#/components/schemas/percentCompleted'
+                            projects:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                                  status:
+                                    $ref: '#/components/schemas/percentCompleted'
+                                required:
+                                  - id
+                                  - name
+                                  - status
+                          required:
+                            - id
+                            - name
+                            - status
+                            - projects
+                    required:
+                      - programs
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

@@ -1,0 +1,221 @@
+paths:
+  /v2/{id}/details:
+    get:
+      description: |
+        This API will be used to get communication details
+        
+        **Change Log**
+        <details>
+           <summary>**30/09/2024 -US: 24864 Comm API- Fetch all date attributes in ISO format**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 30/09/2024 | Consistent format of date      | Consistent format of date                        |
+
+         </details>
+        <details>
+          <summary>**09/08/2024 -US: 21759 Comms Repo - Swagger and API endpoints validation.**</summary>
+
+          | Date       | Description                                | Changes                                                                                         |
+          | ---------- | -------------------------------------------| ------------------------------------------------------------------|
+          | 09/08/2024 | Changed the format of startDate and endDate|Changed the format of startDate and endDate from date to date-time |
+
+        </details>
+        <details>
+          <summary>**28/05/2024 -US: 16181 Key consistentency for comms API**</summary>
+
+          | Date       | Description                             | Changes                                          |
+          | ---------- | --------------------------------------- | ------------------------------------------------ |
+          | 28/05/2024 | Made key consistent for stakeholder     | Update response key parameter: <br> - `stakeholders` -> `level04` |
+
+        </details>
+        <details>
+          <summary>**12/07/2024 -US: 20282 Comms Template API- Allow Line Breaks & Tab in Text Fields.**</summary>
+
+          | Date       | Description                                                                    | Changes                                                                                         |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------|
+          | 12/07/2024 | Allowed line break and tab for text field who has 2000 or more character limit | Allowed next line and tabs in response params for : <br> - `description`<br> - `contentSources` |
+
+        </details>
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Return communication details'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                      communicationId:
+                        type: string
+                      title:
+                        maxLength: 240
+                        type: string
+                      description:
+                        maxLength: 2000
+                        type: string
+                      status:
+                        $ref: '#/components/schemas/status'
+                      channel:
+                        $ref: '#/components/schemas/channel'
+                      content:
+                        type: array
+                        items:
+                          type: string
+                          enum:
+                            - Audio
+                            - Video
+                            - Presentation
+                            - Article
+                            - Announcement
+                            - FAQs/Job Aid
+                            - Newsletter
+                            - '1:1 Meeting'
+                            - Small Group Meeting
+                            - Townhall
+                            - Other
+                      owner:
+                        type: string
+                        nullable: true
+                      startDate:
+                        format: date-time
+                        type: string
+                        description: YYYY-MM-DDTHH:mm:ss.sssZ
+                      endDate:
+                        format: date-time
+                        type: string
+                        description: YYYY-MM-DDTHH:mm:ss.sssZ
+                        nullable: true
+                      frequency:
+                        $ref: '#/components/schemas/frequency'
+                        nullable: true
+                      level04:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            personaIds:
+                              type: array
+                              items:
+                                type: string
+                              nullable: true
+                          required:
+                            - id
+                            - name
+                            - personas
+                      changeImpactIds:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      priority:
+                        type: 'string'
+                        enum: 
+                          - Yes
+                          - No
+                      approver:
+                        type: string
+                        nullable: true
+                      sender:
+                        type: string
+                      location1Ids:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      location2Ids:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      location3Ids:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      workstreamIds:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      internalOrExternal:
+                        $ref: '#/components/schemas/internal-external'
+                        nullable: true
+                      legalContact:
+                        enum:
+                          - Yes
+                          - No
+                          - null
+                        type: string
+                        nullable: true
+                      languageIds:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      contentSources:
+                        maxLength: 2000
+                        type: string
+                        nullable: true
+                      engagementLevel:
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                        nullable: true
+                    required:
+                      - id
+                      - communicationId
+                      - title
+                      - description
+                      - status
+                      - channel
+                      - content
+                      - owner
+                      - startDate
+                      - endDate
+                      - frequency
+                      - level04
+                      - changeImpactIds
+                      - priority
+                      - approver
+                      - sender
+                      - location1Ids
+                      - location2Ids
+                      - location3Ids
+                      - workstreamIds
+                      - internalOrExternal
+                      - legalContact
+                      - languageIds
+                      - contentSources
+                      - engagementLevel
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

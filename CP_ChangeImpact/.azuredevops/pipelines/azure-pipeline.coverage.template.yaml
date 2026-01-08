@@ -1,0 +1,12 @@
+steps:
+  - task: Npm@1
+    displayName: 'Run unit tests'
+    inputs:
+      command: custom
+      customCommand: 'test'
+      verbose: false
+
+  - task: PublishCodeCoverageResults@2
+    displayName: 'Publish code coverage results'
+    inputs:
+      summaryFileLocation: coverage/lcov.info

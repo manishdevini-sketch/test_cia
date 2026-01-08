@@ -1,0 +1,15 @@
+steps:
+  - task: Npm@1
+    displayName: 'Run unit tests'
+    inputs:
+      command: custom
+      customCommand: 'test'
+      verbose: true
+
+  - task: PublishCodeCoverageResults@2
+    condition: succeededOrFailed()
+    displayName: 'Publish code coverage results'
+    inputs:
+      summaryFileLocation: coverage/lcov.info
+      pathToSources: '$(Build.SourcesDirectory)'
+      codeCoverageTool: 'Cobertura'

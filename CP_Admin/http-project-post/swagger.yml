@@ -1,0 +1,133 @@
+paths:
+  /v1/create-project:
+    post:
+      description: |
+        This API will be used to Get projects list
+        
+        **Change Log**
+        <details>
+           <summary>**25/09/2024 -US: 24592 Project API- Fetch all date attributes in UTC format**</summary>
+
+           | Date       | Description                    | Changes                                          
+           | ---------- | ------------------------------ | ------------------------------------------------ 
+           | 25/09/2024 | Consistent format of date      | Consistent format of date                        
+
+         </details>
+         <details>
+            <summary>**10/09/2024 - US25837 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 10/09/2024 | Made changes for joi validation to restrict various patterns     | Implementedcustom joi validation from common library|
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - programId
+                - title
+                - leads
+                - description
+                - status
+                - phases
+              type: object
+              properties:
+                programId:
+                  type: string
+                  format: uuid
+                status:
+                  enum:
+                    - Draft
+                    - null
+                  type: string
+                  nullable: true
+                title:
+                  type: string
+                leads:
+                  maxLength: 240
+                  type: string
+                  description: Leads associated with the project. Names are separated by ;
+                description:
+                  type: string
+                workstreams:
+                  type: array
+                  nullable: true
+                  items:
+                    required:
+                      - name
+                      - identityLead
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      identityLead:
+                        type: string
+                phases:
+                  minItems: 1
+                  type: array
+                  items:
+                    required:
+                      - name
+                      - startDate
+                      - endDate
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      startDate:
+                        format: date-time
+                        type: string
+                        description: YYYY-MM-DDTHH:mm:ss.sssZ
+                      endDate:
+                        format: date-time
+                        type: string
+                        description: YYYY-MM-DDTHH:mm:ss.sssZ
+                      milestones:
+                        nullable: true
+                        type: array
+                        items:
+                          required:
+                            - name
+                            - eventDate
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            eventDate:
+                              format: date-time
+                              type: string
+                              description: YYYY-MM-DDTHH:mm:ss.sssZ
+      responses:
+        '200':
+          description: Return newly created project name & uid
+          content:
+            application/json:
+              schema:
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    required:
+                      - projectId
+                    properties:
+                      projectId:
+                        type: string
+                        format: uuid
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'

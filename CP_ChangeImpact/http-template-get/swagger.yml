@@ -1,0 +1,195 @@
+paths:
+  /v1/template:
+    get:
+      deprecated: true
+      description: This API will be used to get template file data for changeImpact
+      parameters:
+        - name: id
+          in: query
+          description: id should be projectId or programId if queryType is excel it should be projectId
+          required: true
+          schema:
+            type: 'string'
+            format: 'uuid'
+        - name: level
+          in: query
+          description: level should be PROJECT or PROGRAM. level is required if queryType is raw
+          schema:
+            type: 'string'
+            enum:
+              - PROJECT
+              # removed PROGRAM until having addressed the following stories
+              # https://dev.azure.com/Ava-myRnD/240686_ChangePlatform/_workitems/edit/13415
+              # https://dev.azure.com/Ava-myRnD/240686_ChangePlatform/_workitems/edit/13417
+              # - PROGRAM
+            default: PROJECT
+        - name: queryType
+          in: query
+          description: queryType should be raw or excel. Default is raw
+          schema:
+            type: 'string'
+            enum:
+              - raw
+              - excel
+            default: raw
+        - name: clientId
+          in: query
+          description: if queryType is excel clientId is required
+          schema:
+            type: 'string'
+            format: 'uuid'
+        - name: projectName
+          in: query
+          description: if queryType is excel projectName is required. Remove spaces in between.
+          schema:
+            type: 'string'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      properties:
+                        ChangeImpactID:
+                          type: string
+                          format: uuid
+                        Title:
+                          type: string
+                        StartDate:
+                          type: string
+                          format: date
+                          description: YYYY-MM-DD
+                        Level04:
+                          description: This will return list of Level04 semicolon separated
+                          type: string
+                        Notes:
+                          description: This will return list of notes pipe separated
+                          type: string
+                          nullable: true
+                        Location1:
+                          description: This will return list of Location1 semicolon separated
+                          type: string
+                          nullable: true
+                        Location2:
+                          description: This will return list of Location2 semicolon separated
+                          type: string
+                          nullable: true
+                        Location3:
+                          description: This will return list of Location3 semicolon separated
+                          type: string
+                          nullable: true
+                        Workstreams:
+                          description: This will return list of Workstreams semicolon separated
+                          type: string
+                          nullable: true
+                        PerceptionofChangePositive:
+                          type: 'string'
+                          nullable: true
+                        PerceptionofChangeNegative:
+                          type: 'string'
+                          nullable: true
+                        PerceptionofChangeNeutral:
+                          type: 'string'
+                          nullable: true
+                        PerceptionofChangeTBD:
+                          type: 'string'
+                          nullable: true
+                        ChangeSummary:
+                          type: string
+                        CurrentState:
+                          type: string
+                        FutureState:
+                          type: string
+                        Owner:
+                          type: string
+                        RiskLevel:
+                          $ref: '#/components/schemas/risk-level'
+                        RiskLikelihood:
+                          $ref: '#/components/schemas/risk-level'
+                        EndDate:
+                          type: string
+                          format: date
+                          nullable: true
+                          description: YYYY-MM-DD
+                        ProjectDependencies:
+                          description: This will return list of project dependencies semicolon separated
+                          type: string
+                          nullable: true
+                        DegreeofImpactPeople:
+                          type: string
+                        DegreeofImpactProcess:
+                          type: string
+                        DegreeofImpactTechnology:
+                          type: string
+                        processLevel1:
+                          description: This will return list of BPH process level 1 semicolon separated
+                          type: string
+                          nullable: true
+                        processLevel2:
+                          description: This will return list of BPH process level 2 semicolon separated
+                          type: string
+                          nullable: true
+                        processLevel3:
+                          description: This will return list of BPH process level 3 semicolon separated
+                          type: string
+                          nullable: true
+                      required:
+                        - ChangeImpactID
+                        - Title
+                        - StartDate
+                        - Level04
+                        - ChangeSummary
+                        - CurrentState
+                        - FutureState
+                        - Owner
+                        - RiskLevel
+                        - RiskLikelihood
+                        - DegreeofImpactPeople
+                        - DegreeofImpactProcess
+                        - DegreeofImpactTechnology
+            application/vnd.ms-excel:
+              schema:
+                type: string
+                description: encoded string
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: If programId / projectId not found
+          content:
+            application/json:
+              example:
+                success: false
+                error: Not Found
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+                    enum:
+                      - Client does not exists
+                      - Provide valid user
+                required:
+                  - success
+                  - error
+        '500':
+          $ref: '#/components/responses/server-error'

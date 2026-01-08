@@ -1,0 +1,15 @@
+CREATE TABLE Intervention
+(
+    interventionUId UNIQUEIDENTIFIER DEFAULT (newid()) NOT NULL,
+    interventionId INT IDENTITY (1, 1) NOT NULL,
+    Name NVARCHAR(256) NOT NULL,
+    RowStatusUId UNIQUEIDENTIFIER NOT NULL DEFAULT '00100000-0000-0000-0000-000000000000',
+    CorrelationUId UNIQUEIDENTIFIER NOT NULL DEFAULT '00000000-0000-0000-0000-000000000000',
+    CreatedBy UNIQUEIDENTIFIER NULL,
+    CreatedOn DATETIME DEFAULT (getdate()) NOT NULL,
+    ModifiedBy UNIQUEIDENTIFIER NULL,
+    ModifiedOn DATETIME DEFAULT (getdate()) NULL,
+    PRIMARY KEY (interventionUId),
+    FOREIGN KEY ([CreatedBy]) REFERENCES [dbo].[UserInfo] ([UserInfoUId]),
+    FOREIGN KEY ([ModifiedBy]) REFERENCES [dbo].[UserInfo] ([UserInfoUId]),
+);

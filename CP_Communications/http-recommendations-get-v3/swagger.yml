@@ -1,0 +1,77 @@
+paths:
+  /v3/recommendations:
+    get:
+      description: |
+      
+        This API will be used to get comms recommendations details
+
+        **Change Log**
+           <details>
+            <summary>**26/08/2024 -Bug: 23161 Comms Repo - Mismatch between field name in swagger Response and API Response for v3/recommendations endpoint.**</summary>
+
+          | Date       | Description                 | Changes                                                                                                                                                                |
+          | ---------- | ----------------------------| -----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+          | 26/08/2024 | Updated swagger response    | Updated key name in response parameter: <br> - `stakeholderId` -> `level04Id` <br> - `locationUIds` -> `locationIds` <br> - `stakeholderGroupName` -> `level04Groups`  |
+
+        </details> 
+      parameters:
+        - name: id
+          in: query
+          description: ProgramId or ProjectId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: level
+          in: query
+          description: PROGRAM or PROJECT
+          required: true
+          schema:
+            type: string
+            enum:
+              - PROGRAM
+              - PROJECT
+      responses:
+        '200':
+          description: It returns list of communications planned for upcoming month
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        projectId:
+                          format: uuid
+                          type: string
+                        level04Id:
+                          format: uuid
+                          type: string
+                        level04Groups:
+                          type: string
+                        averageCIScore:
+                          type: string
+                        locationIds:
+                          type: string
+                          description: This will return list of location UIds comma separated
+                      required:
+                        - projectId
+                        - level04Id
+                        - level04Groups
+                        - averageCIScore
+                        - locationIds
+                      nullable: true
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

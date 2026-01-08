@@ -1,0 +1,203 @@
+paths:
+  '/v2/prioritizations':
+    post:
+      deprecated: true
+      description: |
+        
+        This API will be used to get graphical data for Stakeholders and Personas
+        
+        **Change Log**
+        <details>
+          <summary>**30/04/2024 - US14284 All the API responses should follow the camel casing standard for all the keys.**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 30/04/2024 | Made changes for key consistency    | Updated key name of request parameters: <br> - `workstreams` -> `workstreamIds` <br>  - `stakeholders` -> `stakeholderIds` <br> - `location1` -> `location1Ids` <br> - `location2` -> `location2Ids` <br> - `location3` -> `location3Ids` <br> - `bph1` -> `businessProcessLevel1Ids` <br> - `bph2` -> `businessProcessLevel2Ids` <br> - `bph3` -> `businessProcessLevel3Ids` |
+
+        </details>
+        <details>
+          <summary>**29/05/2024 - US16231 Key name consistency for stakeholder APIs.**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 29/05/2024 | Made changes for key consistency    | Updated key name of request parameters: <br> - `stakeholderIds` -> `level04Ids` <br><br> Updated key name of response parameters: <br>  - `dataByStakeholder` -> `dataByLevel04` <br> - `personaId` -> `personaIds` <br> - `personaDetail` -> `personaGroup`|
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  description: id should be projectId or programId
+                level:
+                  type: string 
+                  enum:
+                   - PROJECT
+                   - PROGRAM
+                workstreamIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                    description: This can be empty array 
+                level04Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array
+                location1Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array 
+                location2Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array  
+                location3Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array  
+                businessProcessLevel1Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array
+                businessProcessLevel2Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array
+                businessProcessLevel3Ids:
+                  type: array
+                  items: 
+                    type: string
+                    format: uuid
+                    description: This can be empty array  
+              required:
+               - id
+               - level
+      responses:
+        '200':
+          description: This will return data for level04 and Personas
+          content:
+            application/json:             
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      dataByLevel04:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                            influenceLevel:
+                              type: number
+                            estimateNumberOfEmployees:
+                              $ref: '#/components/schemas/est-no-of-employees'                            
+                            attentionScore:
+                              type: number
+                            impact:
+                              type: number
+                            averageCategoryScore:
+                              type: object
+                              properties:
+                                peopleAvg:
+                                  type: number
+                                technologyAvg:
+                                  type: number
+                                processAvg:
+                                  type: number
+                                personaIds:
+                                  type: string
+                                  format: uuid
+                                  nullable: true
+                                personaGroup:
+                                  type: string
+                                  nullable: true
+                          required:
+                            - id
+                            - name
+                            - influenceLevel
+                            - estimateNumberOfEmployees
+                            - attentionScore
+                            - impact
+                            - averageCategoryScore
+                        nullable: true
+                      dataByPersonas:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            name:
+                              type: string
+                            influenceLevel:
+                              type: number
+                            impact:
+                              type: number                            
+                            attentionScore:
+                              type: number
+                            averageCategoryScore:
+                              type: object
+                              properties:
+                                peopleAvg:
+                                  type: number
+                                technologyAvg:
+                                  type: number
+                                processAvg:
+                                  type: number
+                              required:
+                              - peopleAvg
+                              - technologyAvg
+                              - processAvg
+                            estimateNumberOfEmployees:
+                              $ref: '#/components/schemas/est-no-of-employees'
+                          required: 
+                           - id
+                           - name
+                           - influenceLevel
+                           - impact
+                           - attentionScore
+                           - averageCategoryScore
+                           - estimateNumberOfEmployees
+                          nullable: true
+                    required:
+                     - dataByLevel04
+                     - dataByPersona
+                required: 
+                 - success
+        '400':
+          $ref: "#/components/responses/bad-request"
+        '401':
+          $ref: "#/components/responses/unauthorized"
+        '403':
+          $ref: "#/components/responses/forbidden"
+        '404':
+          $ref: "#/components/responses/unprocessable-content"
+        '500':
+          $ref: "#/components/responses/server-error"

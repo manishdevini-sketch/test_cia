@@ -1,0 +1,84 @@
+paths:
+  /v1/BusinessProcessHierarchy/bulk-upload:
+    post:
+      deprecated: true
+      description: This API will be used to upload business process hierarchy in bulk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extention that exist in the blob storage
+                clientId:
+                  type: string
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+      responses:
+        '200':
+          description: "Response contains success message\n"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/success'
+                  - $ref: '#/components/schemas/blobfilenotfound'
+        '400':
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/bad-request'
+                  - $ref: '#/components/schemas/file-size'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          description: 'Invalid params, payload, file format'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  error:
+                    type: string
+                    example: Invalid file Format
+                required:
+                  - success
+                  - error
+        '500':
+          $ref: '#/components/responses/server-error'
+components:
+  schemas:
+    success:
+      type: object
+      properties:
+        success:
+          type: boolean
+        error:
+          type: string
+          nullable: true
+      required:
+        - success
+    blobfilenotfound:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        data:
+          type: string
+          example: null
+          nullable: true
+      required:
+        - success
+        - data

@@ -1,0 +1,85 @@
+paths:
+  /v2/user-info:
+    get:
+      deprecated: true
+      description: |
+        This API will be used to get user info
+        
+        **Change Log**
+        <details>
+          <summary>**27/05/2024 - BUG:14239 changed consent data type in swagger**</summary>
+
+          | Date       | Description                                          | Changes                                    |
+          | ---------- | ---------------------------------------------------- | ------------------------------------------ |
+          | 27/05/2024 | changed consent data type in swagger                 | Changed data type of consent from `string` to `boolean`   |
+
+        </details>
+        <details>
+          <summary>**10/05/2024 - US:13679 API | Endpoint for fetching client subscription/Legal consent from FE**</summary>
+
+          | Date       | Description                                          | Changes                                    |
+          | ---------- | ---------------------------------------------------- | ------------------------------------------ |
+          | 10/05/2024 | Added consent object in response                     | Added `consents` in response parameters with `appName`,`consentGivenDate`,`consentValidDate`,`consentGivenTime`,`consentValidTime` as `string`  |
+
+        </details>
+      responses:
+        '200':
+          description: 'Return list of clients'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - clientUId
+                        - name
+                        - consents
+                      properties:
+                        clientUId:
+                          type: string
+                          format: "uuid"
+                        name:
+                          type: string
+                        consents:
+                          type: array
+                          items:
+                            type: object
+                            required:
+                              - appName
+                              - consent
+                              - consentGivenDate
+                              - consentValidDate
+                              - consentGivenTime
+                              - consentValidTime
+                            properties:
+                              appName:
+                                type: string
+                              consent:
+                                type: boolean
+                              consentGivenDate:
+                                type: string
+                              consentValidDate:
+                                type: string
+                              consentGivenTime:
+                                type: string
+                              consentValidTime:
+                                type: string
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

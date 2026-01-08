@@ -1,0 +1,316 @@
+paths:
+  /v4/update:
+    post:
+      description: |
+
+        This API will be used to update change impact
+
+        **Change Log**
+        <details>
+            <summary>**10/09/2024 - US25836 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                              |
+            | ---------- | -----------------------------------------------------------------|------------------------------------------------------|
+            | 10/09/2024 | Made changes for joi validation to restrict various patterns     | Implemented custom joi validation from common library|
+
+        </details>
+        <details>
+          <summary>**25/07/2024 -US: 19255 CI ADD/Edit/bulkupload API- Allow Line Breaks & Tab in Text Fields**</summary>
+
+          | Date       | Description                                                                    | Changes                                                                                         |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------|
+          | 25/07/2024 | Allowed line break and tab for text field who has 2000 or more character limit | Allowed next line and tabs in request body for : <br> - `summary`<br> - `currentState`<br> - `futureState`<br> - `notes` |
+
+        </details>
+        <details>
+          <summary>**23/05/2024 - US16232 key consistency changes**</summary>
+
+          | Date       | Description                             | Changes                                          |
+          | ---------- | --------------------------------------- | ------------------------------------------------ |
+          | 23/05/2024 | US16232 key consistency changes         | Updated key name of request parameters. <br> - `stakeholders` -> `level04` <br> - `location1UIds` -> `location1Ids` <br> - `location2UIds` -> `location2Ids` <br> - `location3UIds` -> `location3Ids` <br> - `businessProcessLevel1UIds` -> `businessProcessLevel1Ids` <br> - `businessProcessLevel2UIds` -> `businessProcessLevel2Ids` <br> - `businessProcessLevel3UIds` -> `businessProcessLevel3Ids` <br> - `projectDependenciesUIds` -> `projectDependencyIds` <br><br> Updated key name of response parameters: <br> - `stakeholders` -> `level04`, `stakeholderGroup` -> `name`, `stakeholderUId` -> `id`|
+
+        </details>
+        <details>
+          <summary>**26/04/2024 - US12435 Inconsistency in the key name for workstream**</summary>
+
+          | Date       | Description                             | Changes                                          |
+          | ---------- | --------------------------------------- | ------------------------------------------------ |
+          | 26/04/2024 | US12435 Inconsistency key name changes  | Updated key name of request parameter: <br> - `workstreamsUIds` -> `workstreamIds` <br><br> Updated key name of response parameters: <br> - `changeImpactUId` -> `id` <br> - `id` -> `changeImpactId` <br> - `projectDependancies` -> `projectDependencies`, `projectUId` -> `id`, `projectName` -> `name` <br> - `location1UId` -> `id`, `locationLevel1Name` -> `name` <br> - `location2UId` -> `id`, `locationLevel2Name` -> `name` <br> - `location3UId` -> `id`, `locationLevel3Name` -> `name` <br> - `businessProcessHierarchyUId` -> `id`, <br> - `businessProcessHierarchyName` -> `name` <br> - `workstreamUId` -> `id`, `workstreamName` -> `name`|
+
+        </details>
+        <details>
+           <summary>**12/07/2024 -US: 16897 date should be in ISO format for changeImpact APIs**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 12/07/2024 | dates should be in ISO format  | Updates startDate and endDate to accept ISO date format  |
+
+         </details>
+         <details>
+           <summary>**22/08/2024 -US: 22536 CI Add/Edit API- To Support Multiple Owners via Individual Textboxes**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 22/08/2024 | To Support Multiple Owners     | To Support Multiple Owners each owner having 240 characters up to 20 owners |
+
+         </details>
+
+         <details>
+           <summary>**17/09/2024 -US: 24590 CI API- Fetch all date attributes in ISO format**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 17/09/2024 | Consistent format of date      | Consistent format of date                        |
+
+         </details>
+      parameters:
+        - name: projectId
+          in: query
+          description: it should be projectId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: changeImpactId
+          in: query
+          description: it should be changeImpactId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+                - creator
+                - modifications
+                - owner
+                - startDate
+              properties:
+                title:
+                  type: string
+                summary:
+                  type: string
+                currentState:
+                  type: string
+                futureState:
+                  type: string
+                creator:
+                  type: string
+                owner:
+                  type: array
+                  minItems: 1
+                  maxLength: 20
+                  items:
+                    type: string
+                    maxLength: 240
+                startDate:
+                  type: string
+                  format: date-time
+                  description: YYYY-MM-DDTHH:mm:ss.sssZ
+                endDate:
+                  type: string
+                  format: date-time
+                  description: YYYY-MM-DDTHH:mm:ss.sssZ
+                degreeOfImpactPeople:
+                  $ref: '#/components/schemas/impact'
+                degreeOfImpactTechnology:
+                  $ref: '#/components/schemas/impact'
+                degreeOfImpactProcess:
+                  $ref: '#/components/schemas/impact'
+                riskLevel:
+                  $ref: '#/components/schemas/risk-level'
+                riskLikelihood:
+                  $ref: '#/components/schemas/risk-level'
+                projectDependencyIds:
+                  type: string
+                  description: Semicolon separated projectDependencyIds
+                notes:
+                  type: object
+                  properties:
+                    notes:
+                      type: string
+                      maxLength: 4000
+                modifications:
+                  type: string
+                workstreamIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location1Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location2Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location3Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel1Ids:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel2Ids:
+                  type: array
+                  description: businessProcessLevel1Ids are required for businessProcessLevel2Ids
+                  minItems: 1
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel3Ids:
+                  type: array
+                  description: businessProcessLevel2Ids are required for businessProcessLevel3Ids
+                  minItems: 1
+                  items:
+                    type: string
+                    format: uuid
+                level04:
+                  type: array
+                  minItems: 1
+                  description: List of level04 associated with the change impact
+                  items:
+                    type: object
+                    required:
+                      - id
+                      - perceptionOfChange
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        description: stakeholderId
+                      perceptionOfChange:
+                        $ref: '#/components/schemas/perception'
+                people:
+                  type: object
+                  properties:
+                    employeeExperience:
+                      $ref: '#/components/schemas/impact'
+                    leadership:
+                      $ref: '#/components/schemas/impact'
+                    cultureAndBehavior:
+                      $ref: '#/components/schemas/impact'
+                    learningOrSkilling:
+                      $ref: '#/components/schemas/impact'
+                    IDE:
+                      $ref: '#/components/schemas/impact'
+                process:
+                  type: object
+                  properties:
+                    processAndProcedures:
+                      $ref: '#/components/schemas/impact'
+                    rolesAndResponsibilities:
+                      $ref: '#/components/schemas/impact'
+                    waysOfWorking:
+                      $ref: '#/components/schemas/impact'
+                    sustainability:
+                      $ref: '#/components/schemas/impact'
+                    governance:
+                      $ref: '#/components/schemas/impact'
+                    orgDesign:
+                      $ref: '#/components/schemas/impact'
+                    opModel:
+                      $ref: '#/components/schemas/impact'
+                technology:
+                  type: object
+                  properties:
+                    dataAndAnalytics:
+                      $ref: '#/components/schemas/impact'
+                    insightsAndReporting:
+                      $ref: '#/components/schemas/impact'
+                    security:
+                      $ref: '#/components/schemas/impact'
+                    systemsAndPlatforms:
+                      $ref: '#/components/schemas/impact'
+                    toolsAndTemplates:
+                      $ref: '#/components/schemas/impact'
+      responses:
+        '200':
+          description: Returns updated object with change impact details
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: string
+                    example: Change Impact updated successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+                    enum:
+                      - Title already exists
+                      - Title cannot exceed 240 characters
+                      - Change Summary cannot exceed 2000 characters
+                      - Current State exceed 2000 characters
+                      - Future State exceed 2000 characters
+                      - Creator is required
+                      - Creator cannot exceed 255 characters
+                      - Owner cannot exceed 255 characters
+                      - Degree Of Impact People value is not valid
+                      - Degree Of Impact Technology value is not valid
+                      - Degree Of Impact Process value is not valid
+                      - Provide valid project
+                      - Risk Level value is not valid
+                      - Risk Likelihood value is not valid
+                      - Provide valid level04
+                      - Start date should be less than end date
+                      - Provide valid Project Dependencies
+                      - Provide valid Location 1
+                      - Provide valid Location 2
+                      - Provide valid Location 3
+                      - Provide valid workstream
+                      - Provide valid business process level 1
+                      - Provide valid business process level 2
+                      - Provide valid business process level 3
+                      - Date should be between the project start and end date
+                required:
+                  - success
+                  - error
+        '409':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  error:
+                    type: string
+                    example: Change Impact already exists
+                required:
+                  - success
+                  - error
+        '500':
+          $ref: '#/components/responses/server-error'

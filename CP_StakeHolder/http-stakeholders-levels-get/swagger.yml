@@ -1,0 +1,109 @@
+paths:
+  /v1/stakeholders-levels:
+    get:
+      description: This API returns stakeholder groups with level details for a client
+      parameters:
+        - in: query
+          name: clientId
+          description: It should be clientId
+          schema:
+            type: string
+            format: uuid
+          required: true
+      responses:
+        '200':
+          description: Returns stakeholder groups with levels
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      client_lables:
+                        type: object
+                        properties:
+                          Level01:
+                            type: string
+                          Level02:
+                            type: string
+                          Level03:
+                            type: string
+                          Level04:
+                            type: string
+                      stakeholder_data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            level01_shg:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  uuid:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                            level02_shg:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  uuid:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                            level03_shg:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  uuid:
+                                    type: string
+                                    format: uuid
+                                  name:
+                                    type: string
+                            level04_shg:
+                              type: object
+                              properties:
+                                uuid:
+                                  type: string
+                                  format: uuid
+                                name:
+                                  type: string
+                                program:
+                                  type: object
+                                  properties:
+                                    uuid:
+                                      type: string
+                                      format: uuid
+                                    name:
+                                      type: string
+                                project:
+                                  type: object
+                                  properties:
+                                    uuid:
+                                      type: string
+                                      format: uuid
+                                    name:
+                                      type: string
+                        
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

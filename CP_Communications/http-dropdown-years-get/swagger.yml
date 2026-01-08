@@ -1,0 +1,61 @@
+paths:
+  /v1/get-planned-graph-years:
+    get:
+      description: |
+        This API will be used to get years of communication for a project/program for dropdown.
+        
+        **Change Log**
+        <details>
+            <summary>**07/02/2025 - Implement API to get years of communication **</summary>
+
+            | Date       | Description                                                         | Changes                                             |
+            | ---------- | --------------------------------------------------------------------|-----------------------------------------------------|
+            | 07/02/2025 | Added this api to get years of communication for a project/program  | Added this endpoint to get years of communication   |
+
+        </details>
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: level
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - PROJECT
+              - PROGRAM
+      responses:
+        '200':
+          description: Get Communication years
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      associatedCommunicationYears:
+                        type: array
+                        items:
+                          type: integer
+                    required:
+                      - associatedCommunicationYears
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

@@ -1,0 +1,57 @@
+paths:
+  /v2/locations-template:
+    get:
+      description: This API will be used to get location template data        
+      parameters:
+        - name: queryType
+          in: query
+          description: queryType should be raw or excel. Default is raw
+          schema:
+            type: 'string'
+            enum:
+              - raw
+              - excel
+        - name: clientId
+          in: query
+          description: clientId should be a client UUID
+          required: true
+          schema:
+            type: 'string'
+            format: 'uuid'
+      responses:
+        '200':
+          description: "Response contains locations information\n"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      location1Name:
+                        type: string
+                      location2Name:
+                        type: string
+                      location3Name:
+                        type: string
+                    required:
+                      - location1Name
+                required:
+                  - success
+                  - data  
+            application/vnd.ms-excel: 
+              schema:
+                type: string
+                description: encoded string
+        '400':
+          $ref: "#/components/responses/bad-request"
+        '401':
+          $ref: "#/components/responses/unauthorized"
+        '403':
+          $ref: "#/components/responses/forbidden"
+        '500':
+          $ref: "#/components/responses/server-error"

@@ -1,0 +1,27 @@
+{
+  "navigationFallback": {
+    "rewrite": "/cmp-home",
+    "exclude": [
+      "/403/*",
+      "/404/*",
+      "/500/*",
+      "/assets/*",
+      "/auth/*",
+      "/cmp-home/*",
+      "/cmp-login/*",
+      "/coming-soon/*",
+      "/components/*",
+      "/favicon/*",
+      "/fonts/*",
+      "/home/*",
+      "/logo/*",
+      "/maintenance/*",
+      "/static/*",
+      "/test/*",
+      "/404.html",
+      "/index.html",
+      "/login.html",
+      "/login/*"
+    ]
+  }
+}

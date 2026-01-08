@@ -1,0 +1,55 @@
+paths:
+  '/v1/file-upload':
+    post:
+      description: |
+        This API will be used to upload the file for a given project.
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                clientId:
+                  type: string
+                  format: uuid
+                projectId:
+                  type: string
+                  format: uuid
+                status:
+                  type: string
+                fileProcessingDetailId:
+                  type: string
+                  format: uuid
+                errorFileName:
+                  type: string
+              required:
+                - fileName
+                - clientId
+                - projectId
+      responses:
+        '200':
+          description: when file will be downloaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/file-not-found'
+        '422':
+          $ref: '#/components/responses/unprocessable-entity'
+        '500':
+          $ref: '#/components/responses/server-error'

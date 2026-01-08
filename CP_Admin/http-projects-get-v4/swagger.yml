@@ -1,0 +1,107 @@
+paths:
+  /v4/projects:
+    get:
+      description: |
+        This API will be used to Get projects list
+
+        **Change Log**
+        <details>
+          <summary>**29/05/2024 - US:15863 BE | Modify response of CreatedOn / ModifiedOn values**</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------------- | ------------------------------------------------ |
+          | 29/05/2024 | Added datatype and example for modifiedOn      |  Added Datatype for `modifiedOn` as `date-time`  |
+
+        </details>
+        <details>
+          <summary>**25/07/2024 - US:19572  Project ADD/Edit API- Allow Line Breaks & Tab in Text Fields **</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------------- | ------------------------------------------------ |
+          | 25/07/2024 | Added Swagger response                         | Added createdOn to the response                  |
+
+        </details>
+        <details>
+           <summary>**25/09/2024 -US: 24592 Project API- Fetch all date attributes in UTC format**</summary>
+
+           | Date       | Description                    | Changes                                          
+           | ---------- | ------------------------------ | ------------------------------------------------ 
+           | 25/09/2024 | Consistent format of date      | Consistent format of date                        
+
+         </details>
+      parameters:
+        - name: programId
+          in: query
+          description: id should be programId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Return list of projects'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    properties:
+                      totalRecords:
+                        type: number
+                      projects:
+                        type: array
+                        items:
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            title:
+                              type: string
+                            description:
+                              type: string
+                              nullable: true
+                            createdOn:
+                              type: string
+                              format: date-time
+                              description: YYYY-MM-DDTHH:mm:ss.sssZ
+                            modifiedOn:
+                              type: string
+                              format: date-time
+                              description: YYYY-MM-DDTHH:mm:ss.sssZ
+                            riskLevel:
+                              $ref: '#/components/schemas/riskLevel'
+                            percentCompleted:
+                              type: integer
+                            status:
+                              $ref: '#/components/schemas/percentCompleted'
+                          required:
+                            - id
+                            - title
+                            - createdOn
+                            - modifiedOn
+                            - riskLevel
+                            - percentCompleted
+                            - status
+                    required:
+                      - totalRecords
+                      - projects
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'
+        '500':
+          $ref: '#/components/responses/server-error'

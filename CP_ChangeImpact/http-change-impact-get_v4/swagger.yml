@@ -1,0 +1,296 @@
+paths:
+  /v4/{id}/details:
+    get:
+      description: |
+        This API will be used to get individual change impact details
+
+        **Change Log**
+        <details>
+          <summary>**12/07/2024 - Us 20283 CI Template API- Allow Line Breaks & Tab in Text Fields.**</summary>
+
+          | Date       | Description                                                                    | Changes                                          |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------ |
+          | 12/07/2024 | Allowed line break and tab for text field who has 2000 or more character limit | Allowed next line and tabs in response params for : <br> - `summary`<br> - `currentState` <br> - `futureState` <br> - `notes`|
+
+        </details>
+        <details>
+           <summary>**22/08/2024 -US: 22536 CI Add/Edit API- To Support Multiple Owners via Individual Textboxes**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 22/08/2024 | To Support Multiple Owners     | To Support Multiple Owners each owner having 240 characters up to 20 owners |
+
+         </details>
+         
+         <details>
+           <summary>**17/09/2024 -US: 24590 CI API- Fetch all date attributes in ISO format**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 17/09/2024 | Consistent format of date      | Consistent format of date                        |
+
+         </details>
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Return changeImpact details'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                      changeimpactId:
+                        type: string
+                      title:
+                        maxLength: 240
+                        type: string
+                      summary:
+                        type: string
+                        nullable: true
+                      currentState:
+                        type: string
+                        nullable: true
+                      futureState:
+                        type: string
+                        nullable: true
+                      startDate:
+                        format: date-time
+                        type: string
+                        description: YYYY-MM-DDTHH:mm:ss.sssZ
+                      endDate:
+                        format: date-time
+                        type: string
+                        description: YYYY-MM-DDTHH:mm:ss.sssZ
+                        nullable: true
+                      creator:
+                        type: string
+                        nullable: true
+                      owner:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      degreeOfImpactPeople:
+                        type: string
+                        nullable: true
+                      degreeOfImpactProcess:
+                        type: string
+                        nullable: true
+                      degreeOfImpactTechnology:
+                        type: string
+                        nullable: true
+                      riskLevel:
+                        type: string
+                        nullable: true
+                      riskLikelihood:
+                        type: string
+                        nullable: true
+                      projectDependencies:
+                        type: string
+                        nullable: true
+                      level04:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            perceptionOfChange:
+                              type: string
+                              nullable: true
+                            personaIds:
+                              type: array
+                              items:
+                                type: string
+                              nullable: true
+                          required:
+                            - id
+                            - name
+                            - personas
+                      location1Ids:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      location2Ids:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      location3Ids:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      businessProcessLevel1Ids:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      businessProcessLevel2Ids:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      businessProcessLevel3Ids:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      workstreamIds:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true
+                      notes:
+                        type: object
+                        properties:
+                          notes:
+                            type: string
+                            nullable: true
+                          modifiedBy:
+                            type: string
+                          modifiedOn:
+                            type: string
+                            format: date
+                            description: YYYY-MM-DDTHH:mm:ss.sssZ
+                      changeImpactState:
+                        type: string
+                        nullable: true
+                      changeImpactStatus:
+                        type: string
+                      AIGeneratedFields:
+                        type: array
+                        items:
+                          type: string
+                        nullable: true  
+                      assignedInterventions: 
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            interventionUId:
+                              type: string
+                              format: uuid
+                            Name:
+                              type: string  
+                          required:
+                            - interventionUId
+                            - Name
+                      people:
+                        type: object
+                        properties:
+                          employeeExperience:
+                            type: integer
+                            nullable: true
+                          leadership:
+                            type: integer
+                            nullable: true
+                          cultureAndBehaviour:
+                            type: integer
+                            nullable: true
+                          learningSkills:
+                            type: integer
+                            nullable: true
+                          inclusionAndDiversity:
+                            type: integer
+                            nullable: true
+                      process:
+                        type: object
+                        properties:
+                          governance:
+                            type: integer
+                            nullable: true
+                          operationalModel:
+                            type: integer
+                            nullable: true
+                          orgDesign:
+                            type: integer
+                            nullable: true
+                          processProcedure:
+                            type: integer
+                            nullable: true
+                          sustainability:
+                            type: integer
+                            nullable: true
+                          rolesResponsibilities:
+                            type: integer
+                            nullable: true
+                      technology:
+                        type: object
+                        properties:
+                          dataAnalysis:
+                            type: integer
+                            nullable: true
+                          insightAndReporting:
+                            type: integer
+                            nullable: true
+                          security:
+                            type: integer
+                            nullable: true
+                          systemAndPlatform:
+                            type: integer
+                            nullable: true
+                          toolsAndTemplates:
+                            type: integer
+                            nullable: true
+                    required:
+                      - id
+                      - changeimpactId
+                      - title
+                      - summary
+                      - currentState
+                      - futureState
+                      - creator
+                      - owner
+                      - startDate
+                      - endDate
+                      - degreeOfImpactPeople
+                      - degreeOfImpactProcess
+                      - degreeOfImpactTechnology
+                      - riskLevel
+                      - riskLikelihood
+                      - projectDependencies
+                      - level04
+                      - workstreamIds
+                      - location1Ids
+                      - location2Ids
+                      - location3Ids
+                      - businessProcessLevel1Ids
+                      - businessProcessLevel2Ids
+                      - businessProcessLevel3Ids
+                      - notes
+                      - people
+                      - process
+                      - technology
+                      - changeImpactStatus
+                      - assignedInterventions
+                    nullable: true
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

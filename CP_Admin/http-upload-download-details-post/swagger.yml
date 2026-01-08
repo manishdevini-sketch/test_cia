@@ -1,0 +1,62 @@
+paths:
+  /v1/upload-download-details:
+    post:
+      deprecated: true
+      description: This API will be used to Get latest template upload/ download details
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  $ref: '#/components/schemas/fileType'
+              required:
+                - type
+      responses:
+        '200':
+          description: Return latest upload and download details
+          content:
+            application/json:
+              schema:
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    nullable: true
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        fileName:
+                          type: string
+                          nullable: true
+                        lastModifiedBy:
+                          type: string
+                        lastModifiedOn:
+                          type: string
+                        status:
+                          type: string
+                        transactionType:
+                          type: string
+                      required:
+                        - type
+                        - lastModifiedBy
+                        - lastModifiedOn
+                        - status
+                        - transactionType
+                required:
+                  - success
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

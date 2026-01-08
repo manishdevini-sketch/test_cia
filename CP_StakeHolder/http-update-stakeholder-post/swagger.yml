@@ -1,0 +1,108 @@
+paths:
+    /v1/update-stakeholder/{projectUId}/{level04UId}:
+        post:
+          deprecated: true
+          description: This API will be used to update Stakeholder
+          parameters:
+            - name: projectUId
+              in: path
+              required: true
+              schema:
+                type: string
+                format: uuid
+            - name: level04UId
+              in: path
+              required: true
+              schema:
+                type: string
+                format: uuid
+          requestBody:
+                description: 'Update Stakeholder'
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            minProperties: 1
+                            properties:
+                                level04:
+                                    type: 'string'
+                                level03:
+                                    type: 'array'
+                                    items:
+                                        type: 'string'
+                                        format: uuid
+                                persona:
+                                    type: 'array'
+                                    items:
+                                        type: 'string'
+                                description:
+                                    type: 'string'
+                                motivations:
+                                    type: 'string'
+                                barriers:
+                                    type: 'string'
+                                noOfEmployees:
+                                    type: 'string'
+                                locations:
+                                    type: 'object'
+                                    properties:
+                                        level1:
+                                            type: 'array'
+                                            items:
+                                                type: 'string'
+                                                format: uuid
+                                        level2:
+                                            type: 'array'
+                                            items:
+                                                type: 'string'
+                                                format: uuid
+                                            nullable: true
+                                        level3:
+                                            type: 'array'
+                                            items:
+                                                type: 'string'
+                                                format: uuid
+                                            nullable: true
+                                influence:
+                                    type: 'string'
+                                    enum:
+                                    - Low
+                                    - Medium
+                                    - High
+                                involvement:
+                                    type: 'string'
+                                    enum:
+                                    - Low
+                                    - Medium
+                                    - High
+                                    - TBD                                
+          responses:
+                '200':
+                    description: "Response contains stakeholder group information\n"
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    success:
+                                        type: boolean
+                                    data:
+                                        type: object
+                                        properties:
+                                            message:
+                                                type: string
+                                required:
+                                - success
+                                - data
+                '400':
+                    $ref: '#/components/responses/bad-request'
+                '401':
+                    $ref: '#/components/responses/unauthorized'
+                '403':
+                    $ref: '#/components/responses/forbidden'
+                '404':
+                    $ref: '#/components/responses/unprocessable-content'
+                '422':
+                    $ref: '#/components/responses/unprocessable-entity'
+                '500':
+                    $ref: '#/components/responses/server-error'

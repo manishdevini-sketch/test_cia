@@ -1,0 +1,120 @@
+paths:
+  /v2/bulk-upload:
+    post:
+      description: |
+        This API will be used to upload change impact data in bulk
+
+        **Change Log**
+        <details>
+          <summary>**25/07/2024 -US: 19255 CI ADD/Edit/bulkupload API- Allow Line Breaks & Tab in Text Fields**</summary>
+
+          | Date       | Description                                                                    | Changes                                                                                         |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------|
+          | 25/07/2024 | Allowed line break and tab for text field who has 2000 or more character limit | Allowed next line and tabs in request body for : <br> - `Change Summary`<br> - `Current State`<br> - `Future State`<br> - `Notes` |
+
+        </details>
+        <details>
+          <summary>**12/07/2024 - Us 20283 CI Template API- Allow Line Breaks & Tab in Text Fields.**</summary>
+
+          | Date       | Description                                                                    | Changes                                          |
+          | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------ |
+          | 12/07/2024 | Allowed line break and tab for text field who has 2000 or more character limit | Allowed next line and tabs for : <br> - `Change Summary`<br> - `Current State` <br> - `Future State` <br> - `Notes`|
+
+        </details>
+        <details>
+          <summary>**25/06/2024 - US14292 Allow CI bulk upload to insert valid records and reject invalid records.**</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------------- | ------------------------------------------------ |
+          | 25/06/2024 | Added new keys to return success/failure count | Added key in response parameters: <br> - `totalRecordToBeInserted`  `number` <br> - `totalRecordInserted`  `number` <br> - `totalFailedInserted` `number` <br> - `errorFileName`  `string`|
+
+        </details>
+        <details>
+          <summary>**09/07/2024 - US19670 Customization of header and master data writing in error files**</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------------- | ------------------------------------------------ |
+          | 08/07/2024 | Added implementation of master data and customized label writing in error file | Created a new function to process the customization of error files|
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extension that exist in the blob storage
+                clientId:
+                  type: string
+                  description: Accept guid of clientId
+                  format: uuid
+                projectId:
+                  type: string
+                  description: Accept guid of projectId
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+                - projectId
+      responses:
+        '200':
+          description: When at least one record is inserted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      totalRecordToBeInserted:
+                        type: number
+                        example: 2
+                      totalRecordInserted:
+                        type: number
+                        example: 1
+                      totalFailedInserted:
+                        type: number
+                        example: 1
+                      errorFileName:
+                        type: string
+                        example: 'error-file-name.csv'
+                        nullable: true
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: If file not found on blob
+          content:
+            application/json:
+              example:
+                success: false
+                error: File not found
+        '422':
+          description: 'Invalid params, payload, file format'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  error:
+                    type: string
+                    example: Invalid file Format
+                required:
+                  - success
+                  - error
+        '500':
+          $ref: '#/components/responses/server-error'

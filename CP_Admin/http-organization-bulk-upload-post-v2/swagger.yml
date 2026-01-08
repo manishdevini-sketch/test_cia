@@ -1,0 +1,62 @@
+paths:
+  /v2/organization/bulk-upload:
+    post:
+      description: |
+        This API will be used to upload organization (Level 1, 2 & 3) data
+        
+        **Change Log**
+        <details>
+            <summary>**10/10/2024 - US25837 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 10/10/2024 | Made changes for joi validation to restrict various patterns     | Implementedcustom joi validation from common library|
+
+        </details>
+        <details>
+          <summary>**06/05/2024 - US: 14786 Admin Repo-API & SP error code**</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------------- | ------------------------------------------------ |
+          | 06/05/2024 | Added enum and type to error object            |  Added enum and type `string` to error object   |
+
+        </details>
+        <details>
+          <summary>**08/07/2024 - US19670 Customization of header and master data writing in error files**</summary>
+
+          | Date       | Description                                    | Changes                                          |
+          | ---------- | ---------------------------------------------- | ------------------------------------------------ |
+          | 08/07/2024 | Added implementation of master data and customized label writing in error file | Created a new function to process the customization of error files|
+
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extension that exist in the blob storage
+                clientId:
+                  type: string
+                  description: Accept guid of clientId
+                  format: uuid
+              required:
+                - fileName
+                - clientId
+      responses:
+        '200':
+          $ref: '#/components/responses/bulkupload-success'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/file-not-found'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'
+        '500':
+          $ref: '#/components/responses/server-error'

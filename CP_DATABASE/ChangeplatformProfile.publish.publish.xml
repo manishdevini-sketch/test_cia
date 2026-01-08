@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TargetDatabaseName>DatabaseProjectchangeplatform</TargetDatabaseName>
+    <AllowIncompatiblePlatform>True</AllowIncompatiblePlatform>
+    <BlockOnPossibleDataLoss>False</BlockOnPossibleDataLoss>
+    <DropConstraintsNotInSource>True</DropConstraintsNotInSource>
+    <DropDmlTriggersNotInSource>False</DropDmlTriggersNotInSource>
+    <DropExtendedPropertiesNotInSource>False</DropExtendedPropertiesNotInSource>
+    <DropIndexesNotInSource>False</DropIndexesNotInSource>
+    <DropStatisticsNotInSource>False</DropStatisticsNotInSource>
+    <IgnoreKeywordCasing>False</IgnoreKeywordCasing>
+    <IgnoreSemicolonBetweenStatements>False</IgnoreSemicolonBetweenStatements>
+    <AllowDropBlockingAssemblies>True</AllowDropBlockingAssemblies>
+    <IgnoreDatabaseWorkloadGroups>True</IgnoreDatabaseWorkloadGroups>
+    <IgnoreWorkloadClassifiers>True</IgnoreWorkloadClassifiers>
+    <ProfileVersionNumber>1</ProfileVersionNumber>
+  </PropertyGroup>
+</Project>

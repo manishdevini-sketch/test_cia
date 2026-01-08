@@ -1,0 +1,153 @@
+paths:
+  /v4/planned-engagements:
+    post:
+      description: |
+        This API will be used to get planned Communication Engagement details
+        
+        **Change Log**
+        <details>
+          <summary>**10/10/2024 - US25836 Implement Inherited Custom Joi Validation **</summary>
+
+           | Date       | Description                                                      | Changes                                              |
+           | ---------- | -----------------------------------------------------------------|------------------------------------------------------|
+           | 10/10/2024 | Made changes for joi validation to restrict various patterns     | Implemented custom joi validation from common library|
+
+        </details>
+        <details>
+          <summary>**11/04/2024 - US26636 Planned Engagement API for Monthly Date Payloads **</summary>
+
+           | Date       | Description                                                      | Changes                                              |
+           | ---------- | -----------------------------------------------------------------|------------------------------------------------------|
+           | 11/04/2024 | Made changes for parameters remove year and quarter and added a monthly date range    | Made changes for parameters remove year and quarter and added a monthly date range |
+
+        </details>
+      requestBody:
+        description: This will get data of perceptions for each stakeholder
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  description: This can accept multiple ID comma separated [projectUid/programUid]
+                level:
+                  type: string
+                  enum:
+                    - PROJECT
+                    - PROGRAM
+                month:
+                  type: object
+                  additionalProperties:
+                    type: object
+                    properties:
+                      startDate:
+                        type: string
+                        format: date-time
+                        example: "2023-12-31T18:30:000Z"
+                      endDate:
+                        type: string
+                        format: date-time
+                        example: "2024-01-30T18:30:000Z"
+                  description: <*> will be 01, 02, 03, until 12 which will be the determination of Month code
+                content:
+                  type: string
+                  description: content is optional or can be comma separated values
+                channel:
+                  type: string
+                  description: channel is optional or can be comma separated values
+                workstreamIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                level04Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location1Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location2Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                location3Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel1Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel2Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                businessProcessLevel3Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                level01Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                level02Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                level03Ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+              required:
+                - id
+                - level
+                - month
+      responses:
+        '200':
+          description: It returns number of planned and actual communications data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        plannedComms:
+                          type: integer
+                        month:
+                          type: integer
+                        actualComms:
+                          type: integer
+                      required:
+                        - plannedComms
+                        - month
+                        - actualComms
+                    nullable: true
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

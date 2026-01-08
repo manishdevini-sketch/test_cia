@@ -1,0 +1,156 @@
+paths:
+  /v1/update-program:
+    post:
+      description: |
+        This API will be used to update a program
+        
+        **Change Log**
+        <details>
+            <summary>**10/09/2024 - US25837 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 10/09/2024 | Made changes for joi validation to restrict various patterns     | Implementedcustom joi validation from common library|
+
+        </details>
+         <details>
+          <summary>**04/09/2024 -US: 23191 API PT Fixes**</summary>
+
+          | Date       | Description                                                                          | Changes                                                                                         |
+          | ---------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------|
+          | 04/09/2024 | created http-edit-admin-program-post by replicating v1/update-program patch method   | Changed the method from patch to post
+
+        </details>
+        <details>
+          <summary>**08/05/2024 - US: 21904 Include \n and \t in character count of attributes**</summary>
+
+          | Date       | Description                            | Changes                                          |
+          | ---------- | -------------------------------------- | ------------------------------------------------ |
+          | 13/06/2024 | Update Swagger status.                 | Made the description field optional for status 'draft' and required for status 'null'.  |
+
+        </details>
+        <details>
+           <summary>**25/09/2024 -US: 24591 Program API- Fetch all date attributes in UTC format**</summary>
+
+           | Date       | Description                    | Changes                                          |
+           | ---------- | ------------------------------ | ------------------------------------------------ |
+           | 25/09/2024 | Consistent format of date      | Consistent format of date                        |
+
+         </details>
+      parameters:
+        - in: query
+          name: programId
+          schema:
+            format: uuid
+            type: string
+            description : UID of the program
+          required: true
+        - in: query
+          name: clientId
+          schema:
+            type: string
+            format: uuid
+            description : UID of the client
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+                - description
+                - sponsor
+                - leads
+                - programType
+                - phases
+                - status
+              properties:
+                title:
+                  type: string
+                  description: Title of the program
+                description:
+                  type: string
+                  description: Description of the program
+                sponsor:
+                  type: string
+                  description: Sponsor of the program
+                leads:
+                  type: string
+                  description: Semicolon separated program leads
+                programType:
+                  $ref: '#/components/schemas/programType'
+                status:
+                  enum:
+                    - Draft
+                    - null
+                  type: string
+                  nullable: true
+                phases:
+                  type: array
+                  description: List of phases associated with the program
+                  items:
+                    type: object
+                    required:
+                      - name
+                      - startDate
+                      - endDate
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        description: Phase UID
+                      name:
+                        type: string
+                        description: Name of the phase
+                      startDate:
+                        type: string
+                        format: date-time
+                        description: YYYY-MM-DDTHH:mm:ss.sssZ
+                      endDate:
+                        type: string
+                        format: date-time
+                        description: YYYY-MM-DDTHH:mm:ss.sssZ
+                      milestones:
+                        type: array
+                        description: List of milestones associated with the phase
+                        nullable: true
+                        items:
+                          type: object
+                          required:
+                            - name
+                            - eventDate
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                              description: Milestone UID
+                            name:
+                              type: string
+                              description: Milestone name
+                            eventDate:
+                              type: string
+                              format: date-time
+                              description: YYYY-MM-DDTHH:mm:ss.sssZ
+
+      responses:
+        '200':
+          description: Returns success with 200 status | ProgramName already exists | Program doesnot exists | milestoneUID doesnot exists | Milestone already exists | PhaseID doesnot exists | Phase desc already exists | start dates greater than end dates with 500 error code
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                required:
+                  - success
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'

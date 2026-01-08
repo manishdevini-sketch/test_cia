@@ -1,0 +1,106 @@
+paths:
+  /v2/client-labels:
+    post:
+      description: |
+        This API will be used to Insert a new label or update the label for the client
+        
+        **Change Log**
+        <details>
+            <summary>**10/10/2024 - US25837 Implement Inherited Custom Joi Validation **</summary>
+
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 10/10/2024 | Made changes for joi validation to restrict various patterns     | Implementedcustom joi validation from common library|
+
+        </details>
+        <details>
+          <summary>**30/05/2024 - US: 16625 Key name consistency for admin APIs**</summary>
+
+          | Date       | Description                    | Changes                                          |
+          | ---------- | ------------------------------ | ------------------------------------------------ |
+          | 30/05/2024 | Applied key names consistently | Update key name in requestBody parameter: <br> - `clientUId` -> `clientId`|
+
+        </details>
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    properties:
+                      field:
+                        type: string
+                      labelName:
+                        type: string
+                        description: customized label name
+                    required:
+                      - field
+                      - labelName
+                clientId:
+                  type: string
+                  format: uuid
+              required:
+                - clientId
+                - data
+      responses:
+        '200':
+          description: 'Return a status of newly created or updated client labels'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    nullable: true
+                    items:
+                      type: object
+                    properties:
+                      location1:
+                        type: string
+                      location2:
+                        type: string
+                      location3:
+                        type: string
+                      level01:
+                        type: string
+                      level02:
+                        type: string
+                      level03:
+                        type: string
+                      level04:
+                        type: string
+                      processLevel1:
+                        type: string
+                      processLevel2:
+                        type: string
+                      processLevel3:
+                        type: string
+                    required:
+                      - location1
+                      - location2
+                      - location3
+                      - level01
+                      - level02
+                      - level03
+                      - level04
+                      - processLevel1
+                      - processLevel2
+                      - processLevel3
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'

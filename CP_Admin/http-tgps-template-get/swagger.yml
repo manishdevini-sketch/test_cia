@@ -1,0 +1,15 @@
+paths:
+  '/v1/tgps/template':
+    get:
+      deprecated: true
+      description: This API will be used get tgps tempalte with master data
+      parameters:
+        - name: clientId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: "Response contains TGPS Template with masterData"

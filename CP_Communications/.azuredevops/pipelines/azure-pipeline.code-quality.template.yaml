@@ -1,0 +1,39 @@
+steps:
+  - task: Npm@1
+    displayName: 'Run lint'
+    inputs:
+      command: custom
+      customCommand: 'run lint:nofix'
+      verbose: false
+
+  - task: Npm@1
+    displayName: 'Run unit tests'
+    inputs:
+      command: custom
+      customCommand: 'test'
+      verbose: false
+
+  - task: PublishCodeCoverageResults@2
+    displayName: 'Publish code coverage results'
+    inputs:
+      summaryFileLocation: coverage/lcov.info
+  # Prepare SonarQube analysis configuration.
+  - task: SonarQubePrepare@7
+    displayName: 'Prepare analysis on SonarQube'
+    inputs:
+      SonarQube: 'CP_Sonarqube'
+      scannerMode: CLI
+      configMode: manual
+      cliProjectKey: 'CP_API_Communications'
+      cliProjectName: 'CP_API_Communications'
+
+  - task: SonarQubeAnalyze@7
+    displayName: 'Run SonarQube analysis'
+    inputs:
+      jdkversion: 'JAVA_HOME_17_X64'
+
+  # Publish SonarQube's Quality Gate result on the Azure DevOps build result, to be used after the actual analysis.
+  - task: SonarQubePublish@7
+    displayName: 'Publish Quality Gate result'
+    inputs:
+      pollingTimeoutSec: '300'

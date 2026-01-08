@@ -1,0 +1,38 @@
+@media (min-width: 1920px) {
+  .paretos-chat ul > li {
+    margin-left: 20px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1919px) {
+  .paretos-chat ul > li {
+    margin-left: 20px;
+    font-size: 16px;
+  }
+}
+
+.paretos-chat ol > li {
+  margin-left: 25px;
+}
+
+.linear-gradient {
+  position: absolute;
+  bottom: 87px;
+
+  display: block;
+
+  width: 100%;
+  height: 30px;
+
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(255, 255, 255, 1) 100%
+  );
+}
+
+html:has(.chat-component-modal-insights-dashboard) {
+  overflow-y: hidden !important;
+}

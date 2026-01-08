@@ -1,0 +1,85 @@
+paths:
+  /v1/client-consent/bulk-upload:
+    post:
+      description: |
+        This API will be used to upload consent for client data
+       
+        **Change Log**
+        <details>
+            <summary>**28/10/2024 - ADHOC_26961- RBAC implementation for client Consent bulkupload API **</summary>
+ 
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 28/10/2024 | Implementing RBAC for client Consent bulkupload API     | Implemented RBAC for client Consent bulkupload API from common library|
+ 
+        </details>
+        <details>
+            <summary>**25/03/2025 - Task-36315- ClientConsent-template Upload/Data-Validation Changes **</summary>
+ 
+            | Date       | Description                                                      | Changes                                             |
+            | ---------- | -----------------------------------------------------------------|-----------------------------------------------------|
+            | 25/03/2025 | Implemented ClientConsent validation for file upload and data    | New parameter added for status check, also file and data upload validation count implemented|
+ 
+        </details>
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileName:
+                  type: string
+                  description: the filename including the file extention that exist in the blob storage
+                fileProcessingDetailId:
+                  type: string
+                  description: Accept guid of fileProcessingDetailId
+                  format: uuid
+              required:
+                - fileName
+                - fileProcessingDetailId
+      responses:
+        '200':
+          $ref: '#/components/responses/bulkupload-success'
+        '400':
+          description: 'Bad Request'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/bad-request'
+                  - $ref: '#/components/schemas/file-size'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          $ref: '#/components/responses/unprocess-entity'
+        '500':
+          $ref: '#/components/responses/server-error'
+        '404':
+          $ref: '#/components/responses/file-not-found'
+components:
+  schemas:
+    success:
+      type: object
+      properties:
+        success:
+          type: boolean
+        error:
+          type: string
+          nullable: true
+      required:
+        - success
+    blobfilenotfound:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        data:
+          type: string
+          example: null
+          nullable: true
+      required:
+        - success
+        - data

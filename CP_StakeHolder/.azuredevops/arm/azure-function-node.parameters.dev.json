@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "appServicePlanName": {
+      "value": "ASP-cmp-api-test-48c8"
+    },
+    "storageAccountName": {
+      "value": "armenvvarpoc"
+    },
+    "keyVaultName": {
+      "value": "kv-rn-sbx-001"
+    },
+    "functionAppName": {
+      "value": "func-poc-arm-template"
+    },
+    "runtime": {
+      "value": "node"
+    },
+    "nodeVersion": {
+      "value": "~18"
+    },
+    "dbHost": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/dcde8c3a-c691-470d-9b17-500e3327fe86/resourceGroups/rg-nvi-cmp-sbx/providers/Microsoft.KeyVault/vaults/kv-rn-sbx-001"
+        },
+        "secretName": "MiroDBHost"
+      }
+    },
+    "dbUsername": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/dcde8c3a-c691-470d-9b17-500e3327fe86/resourceGroups/rg-nvi-cmp-sbx/providers/Microsoft.KeyVault/vaults/kv-rn-sbx-001"
+        },
+        "secretName": "MiroDBUsername"
+      }
+    },
+    "dbPassword": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/dcde8c3a-c691-470d-9b17-500e3327fe86/resourceGroups/rg-nvi-cmp-sbx/providers/Microsoft.KeyVault/vaults/kv-rn-sbx-001"
+        },
+        "secretName": "MiroDBPassword"
+      }
+    }
+  }
+}

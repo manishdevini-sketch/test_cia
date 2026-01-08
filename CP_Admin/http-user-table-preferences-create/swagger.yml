@@ -1,0 +1,74 @@
+paths:
+  /v1/user-table-preference:
+    post:
+      description: |
+        This API will be used to Create/Update UserTablePreferences
+      requestBody:
+        description: Request body to insert/update table UserTablePreferences
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userInfoUId:
+                  type: string
+                  format: uuid
+                  description: This is userInfoUId
+                table:
+                  type: string
+                  enum:
+                    - Communication
+                    - ChangeImpact
+                    - Stakeholder
+                level:
+                  type: string
+                  enum:
+                    - PROGRAM
+                    - PROJECT
+                columns:
+                  type: object
+                  properties:
+                    activeColumns:
+                      type: array
+                      items:
+                        type: string
+                      description: List of columns that are active for filtering or sorting
+                    sortBy:
+                      type: string
+                      description: The column name to sort by
+                    sortDir:
+                      type: string
+                      enum: [asc, desc]
+                      description: Sort direction, either ascending or descending
+              required:
+                - userInfoUId
+                - table
+                - level
+                - columns
+      responses:
+        "200":
+          description: Insert/Update UserTablePreferences
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+                required:
+                  - success
+                  - data
+        "400":
+          $ref: "#/components/responses/bad-request"
+        "401":
+          $ref: "#/components/responses/unauthorized"
+        "403":
+          $ref: "#/components/responses/forbidden"
+        "500":
+          $ref: "#/components/responses/server-error"

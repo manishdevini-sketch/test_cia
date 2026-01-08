@@ -1,0 +1,14 @@
+steps:
+  - task: Npm@1
+    displayName: 'Build OpenAPI schema'
+    inputs:
+      command: custom
+      customCommand: 'run swagger:build'
+      verbose: false
+
+  - task: Npm@1
+    displayName: 'Verify OpenAPI schema output file'
+    inputs:
+      command: custom
+      customCommand: 'run swagger-verify'
+      verbose: false

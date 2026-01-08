@@ -1,0 +1,60 @@
+paths:
+  /v2/batch-delete:
+    post:
+      description: |
+        
+        This API will be used to delete the batch of change impacts
+
+        **Change Log**
+        <details>
+          <summary>**23/05/2024 - US16232 key consistency changes**</summary>
+
+          | Date       | Description                         | Changes                                          |
+          | ---------- | ----------------------------------- | ------------------------------------------------ |
+          | 23/05/2024 | US16232 key consistency changes     | Updated key name of request parameter: <br> - `changeImpactId` -> `changeImpactIds` |
+
+        </details>
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                changeImpactIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                  description: List of Change Impacts Ids
+              required:
+                - changeImpactIds
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    nullable: true
+                    type: array
+                    items:
+                      type: string
+                    description: List of Change Impacts Ids
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'

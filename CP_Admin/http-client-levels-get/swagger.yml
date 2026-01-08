@@ -1,0 +1,71 @@
+paths:
+  /v1/clients-level-details:
+    get:
+      description: This API will be used to Get levels of a client
+      responses:
+        '200':
+          description: 'Return list of client with level details'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      properties:
+                        clientId:
+                          type: string
+                          format: uuid
+                        clientName:
+                          type: string
+                        level1Label:
+                          type: string
+                        level2Label:
+                          type: string
+                        level01:
+                          type: array
+                          items:
+                            properties:
+                              id:
+                                type: string
+                                format: uuid
+                              name:
+                                type: string
+                              level02:
+                                type: array
+                                items:
+                                  properties:
+                                    id:
+                                      type: string
+                                      format: uuid
+                                    name:
+                                      type: string
+                                  required:
+                                  - id
+                                  - name
+                            required:
+                            - id
+                            - name
+                            - level02
+                      required:
+                       - clientId
+                       - clientName
+                       - level1Label
+                       - level2Label
+                       - level01
+                required:
+                  - success
+                  - data
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'
